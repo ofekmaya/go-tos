@@ -1,202 +1,46 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="go-to's — tried and true recipes, tips, tricks, hacks, facts & whateva.">
-  <title>go-to's ♡</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A little collection of good things shared by friends.">
+  <title>go-to's</title>
   <link rel="stylesheet" href="style.css">
+  <script src="recipes-data.js" defer></script>
   <script src="script.js" defer></script>
 </head>
+<body class="home-page">
+  <main class="desktop">
+    <header class="masthead-window window">
+      <div class="titlebar"><span>go-to's.exe</span><span class="window-controls"><b>_</b><b>□</b><b>×</b></span></div>
+      <div class="masthead-inner">
+        <h1>go-to's <span>✳</span></h1>
+        <div class="masthead-links"><a href="index.html">home</a><span>|</span><a href="submit.html">add a go-to</a></div>
+      </div>
+    </header>
 
-<body>
+    <section class="window recent-window">
+      <div class="titlebar"><span>recently added</span><span class="window-controls"><b>_</b><b>□</b><b>×</b></span></div>
+      <div class="window-body">
+        <ul id="recent-list" class="recent-list"><li>Loading the good stuff...</li></ul>
+        <p class="tiny-note">[ <a href="recipes.html">see all recipes</a> ]</p>
+      </div>
+    </section>
 
-  <header class="site-header">
-    <div class="top-note">
-      a collection of good things, passed around ♡
-    </div>
-
-    <div class="masthead">
-      <a href="index.html" class="logo">go-to's<span>✳</span></a>
-      <p class="tagline">
-        tried and true: recipes, tips, tricks,<br>
-        hacks, facts & whateva.
-      </p>
-    </div>
-
-    <nav class="main-nav">
-      <a href="#latest">THE LATEST</a>
-      <a href="#food">FOOD</a>
-      <a href="#style">STYLE</a>
-      <a href="#beauty">BEAUTY</a>
-      <a href="#travel">TRAVEL</a>
-      <a href="#other">LIFE STUFF</a>
-      <a href="#submit" class="submit-link">+ SHARE SOMETHING</a>
+    <nav class="window directory-window" aria-label="Browse go-to's">
+      <div class="titlebar"><span>where do you want to go?</span><span class="window-controls"><b>_</b><b>□</b><b>×</b></span></div>
+      <div class="window-body directory-grid">
+        <a href="recipes.html"><span class="link-icon">✿</span> recipes</a>
+        <a href="collection.html?type=tips"><span class="link-icon">✎</span> tips & tricks</a>
+        <a href="collection.html?type=style"><span class="link-icon">♡</span> style</a>
+        <a href="collection.html?type=beauty"><span class="link-icon">✧</span> beauty</a>
+        <a href="collection.html?type=travel"><span class="link-icon">✈</span> travel</a>
+        <a href="collection.html?type=home"><span class="link-icon">⌂</span> home</a>
+        <a href="collection.html?type=other"><span class="link-icon">☼</span> other things</a>
+        <a href="submit.html"><span class="link-icon">＋</span> submit something</a>
+      </div>
     </nav>
-  </header>
-
-  <main>
-
-    <section class="welcome">
-      <div class="welcome-text">
-        <p class="eyebrow">A FRIENDLY LITTLE RESOURCE LIBRARY</p>
-        <h1>Good things are<br>meant to be shared.</h1>
-        <p>
-          The recipe you make every week. The jeans you found
-          for $30. The moisturizer that actually works.
-          Little discoveries, big recommendations, and
-          everything in between.
-        </p>
-        <a href="#latest" class="text-link">TAKE A LOOK AROUND →</a>
-      </div>
-
-      <div class="welcome-note">
-        <span class="note-star">✳</span>
-        <p class="note-heading">THE WHOLE IDEA</p>
-        <p>
-          No influencers.<br>
-          No sponsored posts.<br>
-          No mysterious algorithms.
-        </p>
-        <p class="note-bottom">Just things people genuinely love.</p>
-      </div>
-    </section>
-
-    <section class="search-section">
-      <label for="search">LOOKING FOR SOMETHING?</label>
-      <input
-        type="search"
-        id="search"
-        placeholder="try 'pasta', 'jeans', 'packing'..."
-      >
-    </section>
-
-    <section class="content-section" id="latest">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">FRESH OFF THE PRESS</p>
-          <h2>The latest & greatest</h2>
-        </div>
-        <span class="little-decoration">♡ ♡ ♡</span>
-      </div>
-
-      <div class="recommendation-grid" id="recommendations">
-
-        <article class="recommendation-card" data-category="food">
-          <span class="category-label">FOOD & KITCHEN</span>
-          <h3>The pasta I make on repeat</h3>
-          <p class="card-description">
-            An easy weeknight dinner that somehow tastes
-            like you put in way more effort.
-          </p>
-          <p class="submitted-by">from <strong>YOUR FRIEND</strong></p>
-          <a href="#" class="card-link">READ MORE →</a>
-        </article>
-
-        <article class="recommendation-card pink-card" data-category="style">
-          <span class="category-label">STYLE & SHOPPING</span>
-          <h3>Where to find good vintage denim</h3>
-          <p class="card-description">
-            A few secondhand shops worth checking before
-            buying another pair of expensive jeans.
-          </p>
-          <p class="submitted-by">from <strong>YOUR FRIEND</strong></p>
-          <a href="#" class="card-link">READ MORE →</a>
-        </article>
-
-        <article class="recommendation-card blue-card" data-category="beauty">
-          <span class="category-label">BEAUTY</span>
-          <h3>The moisturizer that saved my winter skin</h3>
-          <p class="card-description">
-            Actually hydrating, doesn't feel sticky,
-            and worth every penny.
-          </p>
-          <p class="submitted-by">from <strong>YOUR FRIEND</strong></p>
-          <a href="#" class="card-link">READ MORE →</a>
-        </article>
-
-        <article class="recommendation-card yellow-card" data-category="travel">
-          <span class="category-label">TRAVEL</span>
-          <h3>My never-fail packing list</h3>
-          <p class="card-description">
-            The little things I always bring and
-            the things I stopped bothering with.
-          </p>
-          <p class="submitted-by">from <strong>YOUR FRIEND</strong></p>
-          <a href="#" class="card-link">READ MORE →</a>
-        </article>
-
-      </div>
-
-      <p id="no-results" class="no-results" hidden>
-        Nothing found just yet. Try another search!
-      </p>
-    </section>
-
-    <section class="category-section">
-      <p class="eyebrow">A LITTLE BIT OF EVERYTHING</p>
-      <h2>Browse the good stuff</h2>
-
-      <div class="category-grid">
-        <a href="#food" class="category-tile food-tile">
-          <span>01</span>
-          <h3>Food & kitchen</h3>
-          <p>Recipes, restaurants, groceries & gadgets</p>
-        </a>
-
-        <a href="#style" class="category-tile style-tile">
-          <span>02</span>
-          <h3>Style & shopping</h3>
-          <p>Brands, clothes, vintage & good finds</p>
-        </a>
-
-        <a href="#beauty" class="category-tile beauty-tile">
-          <span>03</span>
-          <h3>Beauty & self care</h3>
-          <p>Skincare, makeup, hair & more</p>
-        </a>
-
-        <a href="#travel" class="category-tile travel-tile">
-          <span>04</span>
-          <h3>Travel</h3>
-          <p>Places, packing, flights & tips</p>
-        </a>
-
-        <a href="#other" class="category-tile home-tile">
-          <span>05</span>
-          <h3>Home & living</h3>
-          <p>Useful things for everyday life</p>
-        </a>
-
-        <a href="#other" class="category-tile other-tile">
-          <span>06</span>
-          <h3>Everything else</h3>
-          <p>Deals, hacks, facts & random wisdom</p>
-        </a>
-      </div>
-    </section>
-
-    <section class="share-section" id="submit">
-      <div>
-        <p class="eyebrow">YOU KNOW SOMETHING GOOD?</p>
-        <h2>Don't gatekeep.<br>Pass it along.</h2>
-        <p>
-          Got a recipe, a favorite brand, a travel hack,
-          or something else everyone should know about?
-          We want to hear it.
-        </p>
-      </div>
-      <a href="submit.html" class="share-button">SHARE YOUR GO-TO →</a>
-    </section>
-
+    <footer class="home-footer">best viewed with a little free time <span>♡</span></footer>
   </main>
-
-  <footer>
-    <a href="index.html" class="footer-logo">go-to's ✳</a>
-    <p>made with love & a little bit of internet nostalgia.</p>
-    <p>no gatekeeping allowed ♡</p>
-  </footer>
-
 </body>
 </html>
