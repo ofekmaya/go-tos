@@ -74,7 +74,7 @@ titlebar.textContent = tip.category || "tip";
     ? fullDescription.slice(0, 170).trim() + "..."
     : fullDescription;
 
-  description.textContent = preview || "A little something worth sharing.";
+  description.textContent = preview || "check it out";
 
   const footer = document.createElement("div");
   footer.className = "home-tip-card-footer";
@@ -118,7 +118,7 @@ async function loadRecentTips() {
     tipsContainer.innerHTML = "";
 
     if (tips.length === 0) {
-      tipsContainer.textContent = "No tips have been added just yet. Check back soon!";
+      tipsContainer.textContent = "no tips just yet - check back soon!";
       return;
     }
 
@@ -128,8 +128,8 @@ async function loadRecentTips() {
     });
 
   } catch (error) {
-    console.error("Could not load recent tips:", error);
-    tipsContainer.textContent = "Couldn't load the latest tips. Please try again later.";
+    console.error("could not load recent tips:", error);
+    tipsContainer.textContent = "couldn't load the latest tips. please try again later.";
   }
 }
 
