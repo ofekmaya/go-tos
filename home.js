@@ -12,17 +12,20 @@ import {
 
 
 // =========================================
-// FAVORITES NAVIGATION
+// ACCOUNT AND FAVORITES NAVIGATION
 // =========================================
 
+const accountLink = document.getElementById("account-nav");
 const favoritesLink = document.getElementById("favorites-nav");
 const favoritesDivider = document.getElementById("favorites-nav-divider");
 
 onAuthStateChanged(auth, (user) => {
   if (user) {
+    accountLink.textContent = "my account ★";
     favoritesLink.hidden = false;
     favoritesDivider.hidden = false;
   } else {
+    accountLink.textContent = "sign in ★";
     favoritesLink.hidden = true;
     favoritesDivider.hidden = true;
   }
@@ -57,8 +60,8 @@ function createTipCard(tip, id) {
   card.href = `tip.html?id=${encodeURIComponent(id)}`;
 
   const titlebar = document.createElement("div");
-titlebar.className = "titlebar";
-titlebar.textContent = tip.category || "tip";
+  titlebar.className = "titlebar";
+  titlebar.textContent = tip.category || "tip";
 
   const body = document.createElement("div");
   body.className = "home-tip-card-body";
