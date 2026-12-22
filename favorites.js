@@ -17,6 +17,7 @@ function showMessage(text) {
   favoritesMessage.textContent = text;
 }
 
+// Display saved recipes.
 function displayFavorites(items) {
   favoritesList.innerHTML = "";
 
@@ -27,24 +28,33 @@ function displayFavorites(items) {
 
   showMessage(`You've saved ${items.length} go-to's ♥`);
 
-  items.forEach((item) => {
+  items.forEach(item => {
     const card = document.createElement("div");
     card.className = "recipe-entry";
 
-    const heading = document.createElement("h3");
-    heading.textContent = item.title || "Saved go-to";
+    const link = document.createElement("a");
+    link.className = "recipe-title-link";
+    link.textContent = item.title || "Saved go-to";
+
+    if (item.type === "recipe" && item.itemId) {
+      link.href = `recipe.html?id=${encodeURIComponent(item.itemId)}`;
+    } else {
+      link.href = "#";
+    }
 
     const category = document.createElement("p");
     category.className = "recipe-meta";
     category.textContent = item.category || "";
 
-    card.appendChild(heading);
+    card.appendChild(link);
     card.appendChild(category);
+
     favoritesList.appendChild(card);
   });
 }
 
-onAuthStateChanged(auth, async (user) => {
+// Check whether someone is signed in.
+onAuthStateChanged(auth, async user => {
   favoritesList.innerHTML = "";
 
   if (!user) {
@@ -70,7 +80,7 @@ onAuthStateChanged(auth, async (user) => {
 
     const snapshot = await getDocs(favoritesRef);
 
-    const items = snapshot.docs.map((favoriteDoc) => ({
+    const items = snapshot.docs.map(favoriteDoc => ({
       id: favoriteDoc.id,
       ...favoriteDoc.data()
     }));
