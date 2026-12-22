@@ -219,3 +219,26 @@ button, input { font: inherit; }
   cursor: wait;
   opacity: 0.5;
 }
+
+.recipe-entry-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+}
+
+.recipe-title-link {
+  color: var(--link);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.recipe-title-link:hover {
+  text-decoration: underline;
+  color: #d00065;
+}
+
+.recipe-entry-heading .recipe-favorite {
+  flex-shrink: 0;
+}
