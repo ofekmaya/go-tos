@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     categories.innerHTML = `
       <button class="${selectedCategory === "all" ? "active" : ""}"
-        data-category="all">all the good stuff</button>
+        data-category="all">all tips & tricks</button>
       ${allCategories.map(category => `
         <button
           class="${selectedCategory === category ? "active" : ""}"
