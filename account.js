@@ -3,6 +3,7 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signInWithPopup,
+  sendPasswordResetEmail,
   signOut,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
@@ -20,6 +21,7 @@ const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
 
 const signupButton = document.getElementById("signup-button");
+const resetButton = document.getElementById("reset-button");
 const googleButton = document.getElementById("google-button");
 const logoutButton = document.getElementById("logout-button");
 
@@ -100,6 +102,23 @@ signupButton.addEventListener("click", async () => {
 
     await saveUserProfile(result.user);
     showMessage("Your account has been created!");
+  } catch (error) {
+    showMessage(getFriendlyError(error));
+  }
+});
+
+// Reset password
+resetButton.addEventListener("click", async () => {
+  const email = emailInput.value.trim();
+
+  if (!email) {
+    showMessage("Please enter your email address first.");
+    return;
+  }
+
+  try {
+    await sendPasswordResetEmail(auth, email);
+    showMessage("Password reset email sent! Check your inbox.");
   } catch (error) {
     showMessage(getFriendlyError(error));
   }
