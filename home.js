@@ -57,8 +57,8 @@ function createTipCard(tip, id) {
   card.href = `tip.html?id=${encodeURIComponent(id)}`;
 
   const titlebar = document.createElement("div");
-  titlebar.className = "titlebar";
-  titlebar.textContent = "go-to's tip";
+titlebar.className = "titlebar";
+titlebar.textContent = tip.category || "tip";
 
   const body = document.createElement("div");
   body.className = "home-tip-card-body";
