@@ -111,11 +111,12 @@ signupButton.addEventListener("click", async () => {
     );
 
     await saveUserProfile(result.user);
-    showMessage("Your account has been created!");
-  } catch (error) {
-    showMessage(getFriendlyError(error));
-  }
-});
+
+await sendEmailVerification(result.user);
+
+showMessage(
+  "Your account has been created! Check your inbox for a verification email."
+);
 
 
 // Reset password
