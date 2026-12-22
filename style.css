@@ -187,3 +187,35 @@ button, input { font: inherit; }
 #account-message {
   margin-top: 12px;
 }
+
+
+.recipe-entry summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.recipe-favorite {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: #a45b83;
+  font-size: 21px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 3px;
+}
+
+.recipe-favorite:hover {
+  color: #d00065;
+}
+
+.recipe-favorite.is-saved {
+  color: #d00065;
+}
+
+.recipe-favorite:disabled {
+  cursor: wait;
+  opacity: 0.5;
+}
