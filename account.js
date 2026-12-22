@@ -4,15 +4,6 @@ import {
   signInWithEmailAndPassword,
   signInWithPopup,
   sendPasswordResetEmail,
-  signOut,
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
-import {
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signInWithPopup,
-  sendPasswordResetEmail,
   sendEmailVerification,
   signOut,
   onAuthStateChanged
@@ -26,6 +17,7 @@ import {
 
 import { auth, db, googleProvider } from "./firebase.js";
 
+// Page elements
 const loginForm = document.getElementById("login-form");
 const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
@@ -41,10 +33,12 @@ const userEmail = document.getElementById("user-email");
 const verificationStatus = document.getElementById("verification-status");
 const resendVerificationButton = document.getElementById("resend-verification-button");
 
+// Display messages
 function showMessage(text) {
   message.textContent = text;
 }
 
+// Friendly error messages
 function getFriendlyError(error) {
   const messages = {
     "auth/email-already-in-use": "An account already exists with this email. Try signing in.",
@@ -52,12 +46,16 @@ function getFriendlyError(error) {
     "auth/weak-password": "Please choose a stronger password.",
     "auth/invalid-credential": "Email or password is incorrect.",
     "auth/popup-closed-by-user": "The Google sign-in window was closed.",
-    "auth/unauthorized-domain": "This website isn't authorized in Firebase yet."
+    "auth/unauthorized-domain": "This website isn't authorized in Firebase yet.",
+    "auth/too-many-requests": "Too many attempts. Please try again later.",
+    "auth/network-request-failed": "Network error. Please check your connection.",
+    "auth/operation-not-allowed": "This sign-in method isn't enabled in Firebase."
   };
 
   return messages[error.code] || "Something went wrong. Please try again.";
 }
 
+// Save user profile
 async function saveUserProfile(user) {
   await setDoc(
     doc(db, "users", user.uid),
@@ -70,7 +68,7 @@ async function saveUserProfile(user) {
   );
 }
 
-// Sign in with email and password
+// SIGN IN WITH EMAIL AND PASSWORD
 loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
@@ -88,16 +86,16 @@ loginForm.addEventListener("submit", async (event) => {
 
     await saveUserProfile(result.user);
     showMessage("You're signed in!");
+
   } catch (error) {
+    console.error("Sign-in error:", error);
     showMessage(getFriendlyError(error));
   }
 });
 
-// Create a new account
+// CREATE ACCOUNT
 signupButton.addEventListener("click", async () => {
   try {
-    showMessage("Creating your account...");
-
     const email = emailInput.value.trim();
     const password = passwordInput.value;
 
@@ -105,6 +103,8 @@ signupButton.addEventListener("click", async () => {
       showMessage("Please enter your email and password first.");
       return;
     }
+
+    showMessage("Creating your account...");
 
     const result = await createUserWithEmailAndPassword(
       auth,
@@ -114,44 +114,48 @@ signupButton.addEventListener("click", async () => {
 
     await saveUserProfile(result.user);
 
-await sendEmailVerification(result.user);
+    await sendEmailVerification(result.user);
 
-showMessage(
-  "Your account has been created! Check your inbox for a verification email."
-);
+    showMessage(
+      "Your account has been created! Check your inbox for a verification email."
+    );
 
+  } catch (error) {
+    console.error("Account creation error:", error);
+    showMessage(getFriendlyError(error));
+  }
+});
 
-// Reset password
-if (resetButton) {
-  resetButton.addEventListener("click", async (event) => {
-    event.preventDefault();
+// RESET PASSWORD
+resetButton.addEventListener("click", async (event) => {
+  event.preventDefault();
 
-    const email = emailInput.value.trim();
+  const email = emailInput.value.trim();
 
-    if (!email) {
-      showMessage("Please enter your email address first.");
-      emailInput.focus();
-      return;
-    }
+  if (!email) {
+    showMessage("Please enter your email address first.");
+    emailInput.focus();
+    return;
+  }
 
+  try {
     resetButton.disabled = true;
     showMessage("Sending password reset email...");
 
-    try {
-      await sendPasswordResetEmail(auth, email);
-      showMessage("Password reset email sent! Check your inbox.");
-    } catch (error) {
-      console.error("Password reset error:", error);
-      showMessage(
-        `${error.code || "Error"}: ${error.message || "Please try again."}`
-      );
-    } finally {
-      resetButton.disabled = false;
-    }
-  });
-}
+    await sendPasswordResetEmail(auth, email);
 
-// Sign in with Google
+    showMessage("Password reset email sent! Check your inbox.");
+
+  } catch (error) {
+    console.error("Password reset error:", error);
+    showMessage(getFriendlyError(error));
+
+  } finally {
+    resetButton.disabled = false;
+  }
+});
+
+// SIGN IN WITH GOOGLE
 googleButton.addEventListener("click", async () => {
   try {
     showMessage("Opening Google sign-in...");
@@ -159,48 +163,65 @@ googleButton.addEventListener("click", async () => {
     const result = await signInWithPopup(auth, googleProvider);
 
     await saveUserProfile(result.user);
+
     showMessage("You're signed in!");
+
   } catch (error) {
+    console.error("Google sign-in error:", error);
     showMessage(getFriendlyError(error));
   }
 });
 
-    // Resend verification email
+// RESEND VERIFICATION EMAIL
 resendVerificationButton.addEventListener("click", async () => {
   const user = auth.currentUser;
 
-  if (!user) return;
+  if (!user) {
+    showMessage("Please sign in first.");
+    return;
+  }
 
   try {
+    resendVerificationButton.disabled = true;
+
     await sendEmailVerification(user);
+
     showMessage("Verification email sent! Check your inbox.");
+
   } catch (error) {
     console.error("Verification email error:", error);
     showMessage(getFriendlyError(error));
+
+  } finally {
+    resendVerificationButton.disabled = false;
   }
 });
-    
-// Sign out
+
+// SIGN OUT
 logoutButton.addEventListener("click", async () => {
   try {
     await signOut(auth);
     showMessage("You've signed out.");
+
   } catch (error) {
+    console.error("Sign-out error:", error);
     showMessage("Couldn't sign out. Please try again.");
   }
 });
 
-// Update the page when authentication changes
-// Update the page when authentication changes
+// UPDATE PAGE WHEN AUTHENTICATION CHANGES
 onAuthStateChanged(auth, async (user) => {
   if (user) {
-    await user.reload();
+    try {
+      await user.reload();
+    } catch (error) {
+      console.error("Could not refresh user information:", error);
+    }
 
     loginForm.hidden = true;
-    signupButton.hidden = true;
     googleButton.hidden = true;
-
     signedInSection.hidden = false;
+
     userEmail.textContent = `Signed in as ${user.email}`;
 
     if (user.emailVerified) {
@@ -213,9 +234,7 @@ onAuthStateChanged(auth, async (user) => {
 
   } else {
     loginForm.hidden = false;
-    signupButton.hidden = false;
     googleButton.hidden = false;
-
     signedInSection.hidden = true;
   }
 });
