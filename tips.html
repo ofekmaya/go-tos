@@ -30,69 +30,65 @@
       </nav>
     </header>
 
-    <section class="window content-window">
-      <div class="titlebar">
-        <span>the little knowledge archive</span>
-        <span class="window-controls"><b>_</b><b>□</b><b>×</b></span>
-      </div>
-
-      <div class="window-body">
-
-        <div class="tips-intro">
-          <h2 class="page-heading">tips, tricks & other useful things</h2>
-          <p class="page-subtitle">
-            little things we've learned along the way.
-            hopefully useful to someone else, too.
-          </p>
-        </div>
-
-        <div class="tips-search-window">
-          <label for="tips-search">SEARCH THE ARCHIVE</label>
-          <div class="tips-search-row">
-            <input
-              id="tips-search"
-              type="search"
-              placeholder="what are you looking for?"
-            >
-            <button id="tips-search-button" type="button">search</button>
-          </div>
-          <p>try a topic, a person, or just a word...</p>
-        </div>
-
-        <div class="tips-layout">
-
-          <aside class="tips-sidebar">
-            <div class="tips-sidebar-heading">BROWSE BY CATEGORY</div>
-            <div id="tips-categories">
-              <button class="active" data-category="all">all the good stuff</button>
-            </div>
-
-            <div class="tips-sidebar-note">
-              <p>♡</p>
-              <p>know something useful?</p>
-              <a href="submit.html">share it with us →</a>
-            </div>
-          </aside>
-
-          <div class="tips-main">
-            <div class="tips-results-heading">
-              <span id="tips-count">loading the good stuff...</span>
-              <span>✳</span>
-            </div>
-
-            <div id="tips-list" class="tips-grid">
-              <p>Loading tips...</p>
-            </div>
-
-            <p id="tips-empty" class="no-results" hidden>
-              Nothing found. Try another search or category.
-            </p>
-          </div>
-
-        </div>
-
-      </div>
+    <section class="tips-intro">
+      <h2 class="page-heading">tips, tricks & other useful things</h2>
+      <p class="page-subtitle">
+        little things we've learned along the way.
+        hopefully useful to someone else, too.
+      </p>
     </section>
+
+    <div class="tips-search-window">
+      <label for="tips-search">SEARCH THE ARCHIVE</label>
+      <div class="tips-search-row">
+        <input
+          id="tips-search"
+          type="search"
+          placeholder="what are you looking for?"
+        >
+        <button id="tips-search-button" type="button">search</button>
+      </div>
+      <p>try a topic, a person, or just a word...</p>
+    </div>
+
+    <div class="tips-layout">
+
+      <aside class="window tips-sidebar">
+        <div class="titlebar">
+          <span>browse</span>
+          <span class="window-controls"><b>_</b><b>□</b><b>×</b></span>
+        </div>
+
+        <div class="tips-sidebar-body">
+          <div class="tips-sidebar-heading">BROWSE BY CATEGORY</div>
+          <div id="tips-categories">
+            <button class="active" data-category="all">all the good stuff</button>
+          </div>
+
+          <div class="tips-sidebar-note">
+            <p>♡</p>
+            <p>know something useful?</p>
+            <a href="submit.html">share it with us →</a>
+          </div>
+        </div>
+      </aside>
+
+      <div class="tips-main">
+        <div class="tips-results-heading">
+          <span id="tips-count">loading the good stuff...</span>
+          <span>✳</span>
+        </div>
+
+        <div id="tips-list" class="tips-grid">
+          <p>Loading tips...</p>
+        </div>
+
+        <p id="tips-empty" class="no-results" hidden>
+          Nothing found. Try another search or category.
+        </p>
+      </div>
+
+    </div>
 
     <footer class="site-footer">
       <a href="index.html">back to go-to's</a>
