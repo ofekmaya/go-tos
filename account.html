@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My go-to's</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html">← back to go-to's</a>
+  </header>
+
+  <main class="account-page">
+    <section class="account-window">
+      <div class="window-titlebar">
+        My go-to's
+      </div>
+
+      <div class="account-content">
+        <h1>Welcome!</h1>
+        <p>Sign in or create an account to save your favorites.</p>
+
+        <form id="login-form">
+          <label for="email">Email address</label>
+          <input type="email" id="email" required>
+
+          <label for="password">Password</label>
+          <input type="password" id="password" required minlength="6">
+
+          <button type="submit" id="login-button">Sign in</button>
+          <button type="button" id="signup-button">Create account</button>
+        </form>
+
+        <div class="account-divider">— or —</div>
+
+        <button type="button" id="google-button">
+          Continue with Google
+        </button>
+
+        <p id="account-message" role="status"></p>
+
+        <div id="signed-in-section" hidden>
+          <p id="user-email"></p>
+          <button type="button" id="logout-button">Sign out</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="account.js"></script>
+
+</body>
+</html>
