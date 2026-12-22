@@ -7,6 +7,120 @@
   <meta name="description" content="Share your tried-and-true recipes, tips, and tricks.">
   <title>submit — go-to's</title>
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* SUBMISSION CHOICES */
+
+    .submit-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .submit-choice {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      width: 100%;
+      padding: 0;
+      border: 1px solid #999;
+      border-radius: 0;
+      background: #fff;
+      color: #222;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 #ccc;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .submit-choice:hover {
+      transform: translateY(-2px);
+      box-shadow: 3px 4px 0 #bbb;
+    }
+
+    .submit-choice.active {
+      outline: 2px solid #777;
+      outline-offset: 2px;
+      background: #f5f3ef;
+    }
+
+    .submit-choice-title {
+      display: block;
+      width: 100%;
+      padding: 7px 9px;
+      background: #d9d9d9;
+      border-bottom: 1px solid #aaa;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .submit-choice-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      width: 100%;
+      padding: 13px;
+      gap: 12px;
+    }
+
+    .submit-choice-description {
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .submit-choice-link {
+      margin-top: auto;
+      font-size: 12px;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    /* SELECTED FORM */
+
+    .submit-form-panel {
+      margin-top: 24px;
+    }
+
+    .submit-form-panel[hidden] {
+      display: none !important;
+    }
+
+    .submit-form-panel .window-body {
+      padding: 15px;
+    }
+
+    .submit-form-panel iframe {
+      display: block;
+      width: 100%;
+      min-height: 1150px;
+      border: none;
+      background: white;
+    }
+
+    .submit-form-note {
+      margin-bottom: 14px;
+      font-size: 12px;
+    }
+
+    /* SMALLER SCREENS */
+
+    @media (max-width: 650px) {
+      .submit-choice-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .submit-choice-body {
+        padding: 12px;
+      }
+
+      .submit-form-panel iframe {
+        min-height: 1250px;
+      }
+    }
+  </style>
 </head>
 
 <body class="inner-page">
@@ -17,7 +131,9 @@
     <header class="window inner-header">
       <div class="titlebar">
         <span>go-to's / submit</span>
-        <span class="window-controls"><b>_</b><b>□</b><b>×</b></span>
+        <span class="window-controls">
+          <b>_</b><b>□</b><b>×</b>
+        </span>
       </div>
 
       <div class="masthead-inner">
@@ -38,7 +154,9 @@
     <section class="window content-window">
       <div class="titlebar">
         <span>a little something to share?</span>
-        <span class="window-controls"><b>_</b><b>□</b><b>×</b></span>
+        <span class="window-controls">
+          <b>_</b><b>□</b><b>×</b>
+        </span>
       </div>
 
       <div class="window-body">
@@ -53,114 +171,203 @@
           The best things are usually the ones passed along
           by a friend. That's what go-to's is all about.
         </p>
+
+        <p class="tiny-note">
+          choose what you'd like to share:
+        </p>
+
+
+        <!-- THREE SUBMISSION CHOICES -->
+
+        <div class="submit-choice-grid">
+
+          <!-- RECIPE -->
+
+          <button
+            type="button"
+            class="submit-choice"
+            data-form="recipe-form"
+            aria-expanded="false"
+          >
+            <span class="submit-choice-title">
+              ✿ add a recipe
+            </span>
+
+            <span class="submit-choice-body">
+              <span class="submit-choice-description">
+                These are the tried-and-true ones. The dish your
+                friend requests for every potluck. The thing you
+                make four times a week and somehow never get sick of.
+                The recipe you swear by.
+
+                <br><br>
+
+                Maybe it's an elaborate Sunday dinner, or maybe
+                it's how you zhuzh up a box of mac 'n' cheese or a
+                frozen Trader Joe's meal. If it's a go-to for a
+                reason, we want it.
+              </span>
+
+              <span class="submit-choice-link">
+                submit a recipe →
+              </span>
+            </span>
+          </button>
+
+
+          <!-- TIPS & TRICKS -->
+
+          <button
+            type="button"
+            class="submit-choice"
+            data-form="tips-form"
+            aria-expanded="false"
+          >
+            <span class="submit-choice-title">
+              ✎ tips & tricks
+            </span>
+
+            <span class="submit-choice-body">
+              <span class="submit-choice-description">
+                The little things that make life easier. How to
+                store fresh herbs so they actually last. How to
+                get an oil stain out in a pinch. A supplement,
+                product, or household trick that changed your life.
+
+                <br><br>
+
+                Big or small, practical or oddly specific —
+                whatever life hack you've got, we want it.
+                Please and thank you.
+              </span>
+
+              <span class="submit-choice-link">
+                submit a tip & trick →
+              </span>
+            </span>
+          </button>
+
+
+          <!-- SOMETHING ELSE -->
+
+          <button
+            type="button"
+            class="submit-choice"
+            data-form="other-form"
+            aria-expanded="false"
+          >
+            <span class="submit-choice-title">
+              ♡ something else?
+            </span>
+
+            <span class="submit-choice-body">
+              <span class="submit-choice-description">
+                Favorite brands, clothing finds, beauty products,
+                travel recommendations, life advice, home finds,
+                or anything else you think your friends should know about.
+
+                <br><br>
+
+                If it's something you love, use, recommend, or
+                can't stop telling people about, we want it.
+                There's room for all the other good stuff, too.
+              </span>
+
+              <span class="submit-choice-link">
+                submit something else →
+              </span>
+            </span>
+          </button>
+
+        </div>
       </div>
     </section>
 
 
-    <!-- RECIPES -->
+    <!-- RECIPE FORM -->
 
-    <section class="window content-window submit-section">
+    <section
+      class="window submit-form-panel"
+      id="recipe-form"
+      hidden
+    >
       <div class="titlebar">
         <span>✿ add a recipe</span>
-        <span class="window-controls"><b>_</b><b>□</b><b>×</b></span>
+        <span class="window-controls">
+          <b>_</b><b>□</b><b>×</b>
+        </span>
       </div>
 
       <div class="window-body">
-        <h2>add a recipe</h2>
-
-        <p>
-          These are the tried-and-true ones. The dish your
-          friend requests for every potluck. The thing you
-          make four times a week and somehow never get sick of.
-          The recipe you swear by.
-        </p>
-
-        <p>
-          Maybe it's an elaborate Sunday dinner, or maybe
-          it's how you zhuzh up a box of mac 'n' cheese or a
-          frozen Trader Joe's meal. Doesn't matter. If it's
-          a go-to for a reason, we want it.
-        </p>
-
-        <p class="tiny-note">
+        <p class="submit-form-note">
           [ favorites for a reason. go-to's :) ]
         </p>
 
         <iframe
           class="form-frame"
           title="Submit a recipe"
-          src="https://docs.google.com/forms/d/e/1FAIpQLScTqsDBIbA0Kc9SJNQHy3f1_By5i_gQ-WoOoKYivf41hM2ZTA/viewform?usp=pp_url&entry.453921786=recipe&embedded=true">
+          loading="lazy"
+          data-src="https://docs.google.com/forms/d/e/1FAIpQLScTqsDBIbA0Kc9SJNQHy3f1_By5i_gQ-WoOoKYivf41hM2ZTA/viewform?usp=pp_url&entry.453921786=recipe&embedded=true">
           Loading...
         </iframe>
       </div>
     </section>
 
 
-    <!-- TIPS AND TRICKS -->
+    <!-- TIPS & TRICKS FORM -->
 
-    <section class="window content-window submit-section">
+    <section
+      class="window submit-form-panel"
+      id="tips-form"
+      hidden
+    >
       <div class="titlebar">
         <span>✎ submit a tip & trick</span>
-        <span class="window-controls"><b>_</b><b>□</b><b>×</b></span>
+        <span class="window-controls">
+          <b>_</b><b>□</b><b>×</b>
+        </span>
       </div>
 
       <div class="window-body">
-        <h2>submit a tip & trick</h2>
-
-        <p>
-          The little things that make life easier. How to
-          store fresh herbs so they actually last. How to
-          get an oil stain out in a pinch. A supplement,
-          product, or household trick that changed your life.
-        </p>
-
-        <p>
-          Big or small, practical or oddly specific —
-          whatever life hack you've got, we want it.
-          Please and thank you.
-        </p>
-
-        <p class="tiny-note">
+        <p class="submit-form-note">
           [ share the wisdom. pass it along. ]
         </p>
 
         <iframe
           class="form-frame"
           title="Submit a tip or trick"
-          src="https://docs.google.com/forms/d/e/1FAIpQLScTqsDBIbA0Kc9SJNQHy3f1_By5i_gQ-WoOoKYivf41hM2ZTA/viewform?usp=pp_url&entry.453921786=tips+%26+tricks&embedded=true">
+          loading="lazy"
+          data-src="https://docs.google.com/forms/d/e/1FAIpQLScTqsDBIbA0Kc9SJNQHy3f1_By5i_gQ-WoOoKYivf41hM2ZTA/viewform?usp=pp_url&entry.453921786=tips+%26+tricks&embedded=true">
           Loading...
         </iframe>
       </div>
     </section>
 
 
-    <!-- SOMETHING ELSE -->
+    <!-- SOMETHING ELSE FORM -->
 
-    <section class="window content-window submit-section">
+    <section
+      class="window submit-form-panel"
+      id="other-form"
+      hidden
+    >
       <div class="titlebar">
         <span>♡ something else?</span>
-        <span class="window-controls"><b>_</b><b>□</b><b>×</b></span>
+        <span class="window-controls">
+          <b>_</b><b>□</b><b>×</b>
+        </span>
       </div>
 
       <div class="window-body">
-        <h2>something else?</h2>
-
-        <p>
-          Favorite brands, clothing finds, beauty products,
-          travel recommendations, life advice, home finds,
-          or anything else you think your friends should know about.
-        </p>
-
-        <p>
-          If it's something you love, use, recommend, or
-          can't stop telling people about, we want it.
-          There's room for all the other good stuff, too.
+        <p class="submit-form-note">
+          [ all the other good stuff. ]
         </p>
 
         <iframe
           class="form-frame"
           title="Submit something else"
-          src="https://docs.google.com/forms/d/e/1FAIpQLScTqsDBIbA0Kc9SJNQHy3f1_By5i_gQ-WoOoKYivf41hM2ZTA/viewform?usp=pp_url&entry.453921786=something+else&embedded=true">
+          loading="lazy"
+          data-src="https://docs.google.com/forms/d/e/1FAIpQLScTqsDBIbA0Kc9SJNQHy3f1_By5i_gQ-WoOoKYivf41hM2ZTA/viewform?usp=pp_url&entry.453921786=something+else&embedded=true">
           Loading...
         </iframe>
       </div>
@@ -174,5 +381,54 @@
     </footer>
 
   </main>
+
+
+  <!-- FORM SELECTION SCRIPT -->
+
+  <script>
+    const choiceButtons = document.querySelectorAll(".submit-choice");
+    const formPanels = document.querySelectorAll(".submit-form-panel");
+
+    choiceButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const selectedFormId = button.dataset.form;
+        const selectedPanel = document.getElementById(selectedFormId);
+
+        // Hide all forms and reset all buttons.
+
+        formPanels.forEach((panel) => {
+          panel.hidden = true;
+        });
+
+        choiceButtons.forEach((choice) => {
+          choice.classList.remove("active");
+          choice.setAttribute("aria-expanded", "false");
+        });
+
+        // Show the selected form.
+
+        selectedPanel.hidden = false;
+
+        button.classList.add("active");
+        button.setAttribute("aria-expanded", "true");
+
+        // Load the Google Form only when it is selected.
+
+        const iframe = selectedPanel.querySelector("iframe");
+
+        if (!iframe.src) {
+          iframe.src = iframe.dataset.src;
+        }
+
+        // Bring the selected form into view.
+
+        selectedPanel.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      });
+    });
+  </script>
+
 </body>
 </html>
