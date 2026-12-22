@@ -32,7 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let authReady = false;
   let savedIds = new Set();
 
-  // Create a consistent ID for each recipe.
+  // Give each recipe a consistent ID.
   function getRecipeId(recipe) {
     const original = [
       recipe.name || "",
@@ -55,6 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return `${slug}-${Math.abs(hash).toString(36)}`;
   }
 
+  // Create category filter buttons.
   const categories = [
     "All",
     ...new Set(recipes.map(recipe => recipe.category).filter(Boolean))
@@ -65,13 +66,15 @@ document.addEventListener("DOMContentLoaded", () => {
     button.type = "button";
     button.textContent = category;
 
-    if (category === "All") button.classList.add("active");
+    if (category === "All") {
+      button.classList.add("active");
+    }
 
     button.addEventListener("click", () => {
       activeCategory = category;
 
-      filters.querySelectorAll("button").forEach(button => {
-        button.classList.toggle("active", button === event.currentTarget);
+      filters.querySelectorAll("button").forEach(item => {
+        item.classList.toggle("active", item === button);
       });
 
       render();
@@ -80,17 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
     filters.appendChild(button);
   });
 
-  function addText(parent, tag, className, value) {
-    const element = document.createElement(tag);
-
-    if (className) element.className = className;
-
-    element.textContent = value || "";
-    parent.appendChild(element);
-
-    return element;
-  }
-
+  // Save or remove a recipe from favorites.
   async function toggleFavorite(recipe, button) {
     if (!authReady) return;
 
@@ -100,6 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const id = getRecipeId(recipe);
+
     const favoriteRef = doc(
       db,
       "users",
@@ -127,19 +121,29 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       button.textContent = savedIds.has(id) ? "♥" : "♡";
-      button.classList.toggle("is-saved", savedIds.has(id));
+
+      button.classList.toggle(
+        "is-saved",
+        savedIds.has(id)
+      );
+
       button.setAttribute(
         "aria-label",
-        savedIds.has(id) ? "Remove from favorites" : "Save to favorites"
+        savedIds.has(id)
+          ? "Remove from favorites"
+          : "Save to favorites"
       );
+
     } catch (error) {
       console.error("Could not update favorite:", error);
       alert("Sorry, we couldn't update your favorites. Please try again.");
+
     } finally {
       button.disabled = false;
     }
   }
 
+  // Display matching recipes.
   function render() {
     const term = search.value.trim().toLowerCase();
 
@@ -172,29 +176,37 @@ document.addEventListener("DOMContentLoaded", () => {
       const entry = document.createElement("article");
       entry.className = "recipe-entry";
 
-      const details = document.createElement("details");
-      const heading = document.createElement("summary");
+      const heading = document.createElement("div");
+      heading.className = "recipe-entry-heading";
 
-      const title = document.createElement("span");
-      title.textContent = recipe.name || "Untitled recipe";
+      // Recipe title links to its individual page.
+      const titleLink = document.createElement("a");
+      titleLink.className = "recipe-title-link";
 
+      titleLink.href =
+        `recipe.html?id=${encodeURIComponent(getRecipeId(recipe))}`;
+
+      titleLink.textContent = recipe.name || "Untitled recipe";
+
+      // Favorite heart.
       const favoriteButton = document.createElement("button");
       favoriteButton.type = "button";
       favoriteButton.className = "recipe-favorite";
-      favoriteButton.textContent = savedIds.has(getRecipeId(recipe))
-        ? "♥"
-        : "♡";
+
+      const id = getRecipeId(recipe);
+
+      favoriteButton.textContent = savedIds.has(id) ? "♥" : "♡";
 
       favoriteButton.classList.toggle(
         "is-saved",
-        savedIds.has(getRecipeId(recipe))
+        savedIds.has(id)
       );
 
       favoriteButton.disabled = !authReady;
 
       favoriteButton.setAttribute(
         "aria-label",
-        savedIds.has(getRecipeId(recipe))
+        savedIds.has(id)
           ? "Remove from favorites"
           : "Save to favorites"
       );
@@ -205,48 +217,18 @@ document.addEventListener("DOMContentLoaded", () => {
         toggleFavorite(recipe, favoriteButton);
       });
 
-      heading.appendChild(title);
+      heading.appendChild(titleLink);
       heading.appendChild(favoriteButton);
-      details.appendChild(heading);
 
-      const detail = document.createElement("div");
-      detail.className = "recipe-detail";
-
-      if (recipe.description) {
-        addText(detail, "p", "", recipe.description);
-      }
-
-      if (recipe.submittedBy) {
-        addText(detail, "p", "recipe-meta", `shared by ${recipe.submittedBy}`);
-      }
-
-      if (recipe.servings) {
-        addText(detail, "p", "recipe-meta", `Servings: ${recipe.servings}`);
-      }
-
-      if (recipe.ingredients) {
-        addText(detail, "h3", "", "Ingredients");
-        addText(detail, "p", "", recipe.ingredients);
-      }
-
-      if (recipe.instructions) {
-        addText(detail, "h3", "", "Instructions");
-        addText(detail, "p", "", recipe.instructions);
-      }
-
-      if (recipe.notes) {
-        addText(detail, "h3", "", "Submitter notes");
-        addText(detail, "p", "", recipe.notes);
-      }
-
-      details.appendChild(detail);
-      entry.appendChild(details);
+      entry.appendChild(heading);
       list.appendChild(entry);
     });
   }
 
+  // Update results as someone types.
   search.addEventListener("input", render);
 
+  // Check whether someone is signed in and load their saved recipes.
   onAuthStateChanged(auth, async user => {
     currentUser = user;
     savedIds = new Set();
@@ -262,7 +244,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const snapshot = await getDocs(favoritesRef);
 
-        savedIds = new Set(snapshot.docs.map(item => item.id));
+        savedIds = new Set(
+          snapshot.docs.map(item => item.id)
+        );
+
       } catch (error) {
         console.error("Could not load favorites:", error);
       }
