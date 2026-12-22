@@ -422,3 +422,124 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 });
 
+
+/* =========================================
+   INDEPENDENT TIP WINDOWS
+========================================= */
+
+.tips-page .content-window {
+  display: none;
+}
+
+.tips-page .tips-intro {
+  margin: 28px 0 18px;
+  padding: 0 5px;
+}
+
+.tips-page .tips-search-window {
+  max-width: 650px;
+  margin: 18px auto 28px;
+  background: #fff;
+}
+
+.tips-page .tips-layout {
+  display: grid;
+  grid-template-columns: 195px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.tips-page .tips-sidebar {
+  padding: 0;
+  overflow: hidden;
+  background: #f0f0f6;
+}
+
+.tips-sidebar-body {
+  padding: 12px;
+}
+
+.tips-page .tips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+  align-items: start;
+}
+
+/* Each tip is its own little window */
+
+.tips-page .tip-window {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #fff;
+  color: #333;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 rgba(80, 80, 110, 0.13);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.tips-page .tip-window:nth-child(3n + 2) {
+  background: #f5f6fc;
+}
+
+.tips-page .tip-window:nth-child(3n) {
+  background: #f8f5fb;
+}
+
+.tips-page .tip-window:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 rgba(80, 80, 110, 0.2);
+  border-color: #77779b;
+}
+
+.tips-page .tip-window .titlebar {
+  font-size: 10px;
+  min-height: 25px;
+}
+
+.tips-page .tip-window-body {
+  padding: 14px;
+}
+
+.tips-page .tip-window-category {
+  color: #77779b;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.tips-page .tip-window h3 {
+  margin: 12px 0 8px;
+  color: #34345e;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.tips-page .tip-window .tip-card-description {
+  font-size: 12px;
+  line-height: 1.65;
+  color: #555;
+}
+
+.tips-page .tip-window .tip-card-footer {
+  margin-top: 15px;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .tips-page .tips-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .tips-page .tips-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tips-page .tips-sidebar {
+    width: 100%;
+  }
+}
