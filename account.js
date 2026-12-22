@@ -38,6 +38,8 @@ const logoutButton = document.getElementById("logout-button");
 const message = document.getElementById("account-message");
 const signedInSection = document.getElementById("signed-in-section");
 const userEmail = document.getElementById("user-email");
+const verificationStatus = document.getElementById("verification-status");
+const resendVerificationButton = document.getElementById("resend-verification-button");
 
 function showMessage(text) {
   message.textContent = text;
@@ -163,6 +165,21 @@ googleButton.addEventListener("click", async () => {
   }
 });
 
+    // Resend verification email
+resendVerificationButton.addEventListener("click", async () => {
+  const user = auth.currentUser;
+
+  if (!user) return;
+
+  try {
+    await sendEmailVerification(user);
+    showMessage("Verification email sent! Check your inbox.");
+  } catch (error) {
+    console.error("Verification email error:", error);
+    showMessage(getFriendlyError(error));
+  }
+});
+    
 // Sign out
 logoutButton.addEventListener("click", async () => {
   try {
@@ -174,14 +191,26 @@ logoutButton.addEventListener("click", async () => {
 });
 
 // Update the page when authentication changes
-onAuthStateChanged(auth, (user) => {
+// Update the page when authentication changes
+onAuthStateChanged(auth, async (user) => {
   if (user) {
+    await user.reload();
+
     loginForm.hidden = true;
     signupButton.hidden = true;
     googleButton.hidden = true;
 
     signedInSection.hidden = false;
     userEmail.textContent = `Signed in as ${user.email}`;
+
+    if (user.emailVerified) {
+      verificationStatus.textContent = "✓ Your email is verified!";
+      resendVerificationButton.hidden = true;
+    } else {
+      verificationStatus.textContent = "Your email hasn't been verified yet.";
+      resendVerificationButton.hidden = false;
+    }
+
   } else {
     loginForm.hidden = false;
     signupButton.hidden = false;
