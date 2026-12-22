@@ -17,7 +17,7 @@ function showMessage(text) {
   favoritesMessage.textContent = text;
 }
 
-// Display saved recipes.
+// Display saved recipes and tips.
 function displayFavorites(items) {
   favoritesList.innerHTML = "";
 
@@ -38,13 +38,24 @@ function displayFavorites(items) {
 
     if (item.type === "recipe" && item.itemId) {
       link.href = `recipe.html?id=${encodeURIComponent(item.itemId)}`;
+
+    } else if (item.type === "tip" && item.itemId) {
+      link.href = `tip.html?id=${encodeURIComponent(item.itemId)}`;
+
     } else {
       link.href = "#";
     }
 
     const category = document.createElement("p");
     category.className = "recipe-meta";
+
+    const typeLabel = document.createElement("span");
+    typeLabel.textContent =
+      item.type === "tip" ? "TIP / " : "RECIPE / ";
+
     category.textContent = item.category || "";
+
+    category.prepend(typeLabel);
 
     card.appendChild(link);
     card.appendChild(category);
