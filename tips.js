@@ -87,21 +87,31 @@ document.addEventListener("DOMContentLoaded", async () => {
       const tipCategories = getCategories(tip);
 
       return `
-        <a class="tip-card" href="tip.html?id=${encodeURIComponent(tip.id)}">
-          <div class="tip-card-top">
-            <span>${escapeHTML(tipCategories.join(" · ") || "miscellaneous")}</span>
-            <span>↗</span>
+        <a class="tip-window window"
+          href="tip.html?id=${encodeURIComponent(tip.id)}">
+
+          <div class="titlebar">
+            <span>${escapeHTML(tipCategories[0] || "a little tip")}</span>
+            <span class="window-controls">
+              <b>_</b><b>□</b><b>×</b>
+            </span>
           </div>
 
-          <h3>${escapeHTML(tip.title)}</h3>
+          <div class="tip-window-body">
+            <div class="tip-window-category">
+              ${escapeHTML(tipCategories.join(" · ") || "miscellaneous")}
+            </div>
 
-          <p class="tip-card-description">
-            ${escapeHTML(shortPreview || "A little something useful.")}
-          </p>
+            <h3>${escapeHTML(tip.title)}</h3>
 
-          <div class="tip-card-footer">
-            <span>from ${escapeHTML(tip.submittedBy || "a friend")}</span>
-            <span>read more →</span>
+            <p class="tip-card-description">
+              ${escapeHTML(shortPreview || "A little something useful.")}
+            </p>
+
+            <div class="tip-card-footer">
+              <span>from ${escapeHTML(tip.submittedBy || "a friend")}</span>
+              <span>read more →</span>
+            </div>
           </div>
         </a>
       `;
@@ -118,7 +128,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   search.addEventListener("input", renderTips);
-
   searchButton.addEventListener("click", renderTips);
 
   try {
