@@ -1,4 +1,14 @@
-/* go-to's — a little old-internet, a little Windows 2000 */
+
+/* ==================================================
+   GO-TO'S
+   A little old-internet, a little Windows 2000
+================================================== */
+
+
+/* --------------------------------------------------
+   1. GLOBAL STYLES
+-------------------------------------------------- */
+
 :root {
   --ink: #292d35;
   --blue: #0000a8;
@@ -12,8 +22,15 @@
   --title-blue: #173b76;
   --title-blue-dark: #0d2855;
 }
-* { box-sizing: border-box; }
-html { min-height: 100%; }
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
 body {
   margin: 0;
   color: var(--ink);
@@ -25,11 +42,30 @@ body {
   background-repeat: repeat;
   background-position: top left;
 }
-a { color: var(--link); text-decoration: underline; }
-a:visited { color: var(--visited); }
-a:hover { color: #d00065; }
-button, input { font: inherit; }
-.desktop { width: min(760px, calc(100% - 28px)); margin: 34px auto 24px; }
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+a:visited {
+  color: var(--visited);
+}
+
+a:hover {
+  color: #d00065;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+
+/* --------------------------------------------------
+   2. SHARED WINDOWS
+-------------------------------------------------- */
+
 .window {
   background: var(--panel);
   border: 1px solid var(--edge-dark);
@@ -38,6 +74,7 @@ button, input { font: inherit; }
   box-shadow: 2px 3px 0 rgba(49, 43, 53, .16);
   margin: 0 0 19px;
 }
+
 .titlebar {
   min-height: 25px;
   padding: 3px 5px 3px 8px;
@@ -50,73 +87,599 @@ button, input { font: inherit; }
   letter-spacing: .1px;
   background: linear-gradient(90deg, var(--title-blue-dark), #4779b7);
 }
-.window-controls { display: flex; gap: 3px; }
+
+.window-controls {
+  display: flex;
+  gap: 3px;
+}
+
 .window-controls b {
-  width: 17px; height: 16px; display: inline-flex; align-items: center; justify-content: center;
-  color: #20242b; background: #deded9; border: 1px solid white; border-right-color: #666; border-bottom-color: #666;
-  font-size: 11px; line-height: 1; font-weight: bold;
+  width: 17px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #20242b;
+  background: #deded9;
+  border: 1px solid white;
+  border-right-color: #666;
+  border-bottom-color: #666;
+  font-size: 11px;
+  line-height: 1;
+  font-weight: bold;
 }
-.window-body { padding: 14px 16px; }
-.masthead-inner { padding: 17px 20px 15px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.masthead-inner h1 { margin: 0; color: #30334b; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(38px, 8vw, 60px); line-height: 1; letter-spacing: -3px; font-weight: normal; }
-.masthead-inner h1 span { color: #8c7ca9; font-size: .58em; vertical-align: top; }
-.masthead-links { white-space: nowrap; font-size: 12px; }
-.masthead-links span { color: #777; margin: 0 7px; }
-.recent-window { max-width: 560px; margin-left: auto; margin-right: 0; }
-.recent-list { list-style: none; padding: 0; margin: 0; }
-.recent-list li { padding: 5px 0; border-bottom: 1px dotted #b7b4b2; }
-.recent-list li:last-child { border-bottom: 0; }
-.tiny-note { margin: 12px 0 0; font-size: 11px; text-align: right; }
-.directory-window { max-width: 560px; margin-left: 0; margin-right: auto; }
-.directory-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
-.directory-grid a { display: flex; align-items: center; gap: 10px; padding: 9px 7px; border-bottom: 1px dotted #b7b4b2; }
-.directory-grid a:nth-last-child(-n+2) { border-bottom: 0; }
-.link-icon { width: 21px; color: #796c9b; text-align: center; font-size: 16px; }
-.home-footer { text-align: center; color: #575363; font-family: Georgia, serif; font-size: 12px; margin-top: 24px; }
-.home-footer span { color: #a16f91; }
-/* Inner pages */
-.inner-page { background-image: url("cirrus_cloud_white.webp"); }
-.inner-desktop { width: min(900px, calc(100% - 28px)); margin: 25px auto; }
-.inner-header { margin-bottom: 15px; }
-.inner-header .masthead-inner { padding: 12px 15px; }
-.inner-header h1 { font-size: 35px; letter-spacing: -1.5px; }
-.inner-nav { padding: 8px 12px; background: #e5e5e5; border-top: 1px solid white; }
-.inner-nav a { margin-right: 15px; }
-.content-window { margin-bottom: 16px; }
-.content-window .window-body { background: rgba(255,255,252,.84); }
-.page-heading { margin: 0 0 5px; font-family: Georgia, 'Times New Roman', serif; font-size: 25px; font-weight: normal; color: #30334b; }
-.page-subtitle { margin: 0; color: #555; font-size: 12px; }
-.recipe-tools { margin: 0 0 14px; }
-.recipe-tools label { display: block; margin-bottom: 4px; font-weight: bold; font-size: 11px; }
-.recipe-tools input { width: 100%; max-width: 430px; padding: 6px 7px; border: 2px inset #ddd; background: white; }
-.recipe-filters { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
-.recipe-filters button, .classic-button {
-  padding: 4px 9px; color: #222; background: #e9e9e9; border: 1px solid #777; border-top-color: white; border-left-color: white;
-  box-shadow: 1px 1px 0 #777; cursor: pointer;
-}
-.recipe-filters button.active { background: #d5e1f4; border: 1px solid #45618b; box-shadow: inset 1px 1px 2px #8c9db7; }
-.recipe-entry { border: 1px solid #b9b9b9; background: #fff; margin: 0 0 9px; }
-.recipe-entry summary { padding: 8px 10px; cursor: pointer; color: var(--link); font-weight: bold; }
-.recipe-entry summary:hover { background: #f0f4fa; }
-.recipe-detail { padding: 2px 12px 12px; border-top: 1px dotted #aaa; }
-.recipe-detail h3 { margin: 11px 0 3px; font-size: 12px; }
-.recipe-detail p { margin: 3px 0 8px; white-space: pre-line; }
-.recipe-meta { color: #666; font-size: 11px; }
-.no-results { padding: 12px; }
-.site-footer { text-align: center; color: #555; font-size: 11px; margin: 22px 0; }
-.form-frame { width: 100%; min-height: 1700px; border: 0; background: white; }
-@media (max-width: 560px) {
-  .desktop { margin-top: 17px; }
-  .masthead-inner { display: block; }
-  .masthead-links { margin-top: 10px; }
-  .recent-window, .directory-window { max-width: none; }
-  .directory-grid { grid-template-columns: 1fr 1fr; }
-  .inner-desktop { margin-top: 14px; }
-  .inner-nav a { display: inline-block; margin: 2px 10px 2px 0; }
+
+.window-body {
+  padding: 14px 16px;
 }
 
 
-/* Account page */
+/* --------------------------------------------------
+   3. SHARED PAGE HEADERS AND NAVIGATION
+-------------------------------------------------- */
+
+.masthead-inner {
+  padding: 17px 20px 15px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.masthead-inner h1 {
+  margin: 0;
+  color: #30334b;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(38px, 8vw, 60px);
+  line-height: 1;
+  letter-spacing: -3px;
+  font-weight: normal;
+}
+
+.masthead-inner h1 span {
+  color: #8c7ca9;
+  font-size: .58em;
+  vertical-align: top;
+}
+
+.masthead-links {
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.masthead-links span {
+  color: #777;
+  margin: 0 7px;
+}
+
+.inner-page {
+  background-image: url("cirrus_cloud_white.webp");
+}
+
+.inner-desktop {
+  width: min(900px, calc(100% - 28px));
+  margin: 25px auto;
+}
+
+.inner-header {
+  margin-bottom: 15px;
+}
+
+.inner-header .masthead-inner {
+  padding: 12px 15px;
+}
+
+.inner-header h1 {
+  font-size: 35px;
+  letter-spacing: -1.5px;
+}
+
+.inner-nav {
+  padding: 8px 12px;
+  background: #e5e5e5;
+  border-top: 1px solid white;
+}
+
+.inner-nav a {
+  margin-right: 15px;
+}
+
+.content-window {
+  margin-bottom: 16px;
+}
+
+.content-window .window-body {
+  background: rgba(255,255,252,.84);
+}
+
+.page-heading {
+  margin: 0 0 5px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 25px;
+  font-weight: normal;
+  color: #30334b;
+}
+
+.page-subtitle {
+  margin: 0;
+  color: #555;
+  font-size: 12px;
+}
+
+.site-footer {
+  text-align: center;
+  color: #555;
+  font-size: 11px;
+  margin: 22px 0;
+}
+
+
+/* --------------------------------------------------
+   4. HOMEPAGE
+-------------------------------------------------- */
+
+.desktop {
+  width: min(760px, calc(100% - 28px));
+  margin: 34px auto 24px;
+}
+
+.recent-window {
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.recent-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.recent-list li {
+  padding: 5px 0;
+  border-bottom: 1px dotted #b7b4b2;
+}
+
+.recent-list li:last-child {
+  border-bottom: 0;
+}
+
+.tiny-note {
+  margin: 12px 0 0;
+  font-size: 11px;
+  text-align: right;
+}
+
+.directory-window {
+  max-width: 560px;
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.directory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+}
+
+.directory-grid a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 7px;
+  border-bottom: 1px dotted #b7b4b2;
+}
+
+.directory-grid a:nth-last-child(-n+2) {
+  border-bottom: 0;
+}
+
+.link-icon {
+  width: 21px;
+  color: #796c9b;
+  text-align: center;
+  font-size: 16px;
+}
+
+.home-footer {
+  text-align: center;
+  color: #575363;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  margin-top: 24px;
+}
+
+.home-footer span {
+  color: #a16f91;
+}
+
+
+/* Homepage: recently added tips */
+
+.home-tips-window {
+  margin-top: 22px;
+}
+
+.home-tips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.home-tip-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  color: #333;
+  text-decoration: none;
+  border: 1px solid #b9b9b9;
+  box-shadow: 3px 3px 0 rgba(80, 80, 110, 0.13);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.home-tip-card:visited {
+  color: #333;
+}
+
+.home-tip-card:nth-child(3n + 2) {
+  background: #f5f6fc;
+}
+
+.home-tip-card:nth-child(3n) {
+  background: #f8f5fb;
+}
+
+.home-tip-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 rgba(80, 80, 110, 0.2);
+}
+
+.home-tip-card .titlebar {
+  min-height: 25px;
+  font-size: 10px;
+}
+
+.home-tip-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 14px;
+}
+
+.home-tip-card h3 {
+  margin: 2px 0 9px;
+  color: #34345e;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.home-tip-preview {
+  margin: 0;
+  color: #555;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.home-tip-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 16px;
+  color: #777;
+  font-size: 10px;
+}
+
+.home-tip-category {
+  color: #77779b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: right;
+}
+
+
+/* --------------------------------------------------
+   5. RECIPES
+-------------------------------------------------- */
+
+.recipe-tools {
+  margin: 0 0 14px;
+}
+
+.recipe-tools label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: bold;
+  font-size: 11px;
+}
+
+.recipe-tools input {
+  width: 100%;
+  max-width: 430px;
+  padding: 6px 7px;
+  border: 2px inset #ddd;
+  background: white;
+}
+
+.recipe-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 9px;
+}
+
+.recipe-filters button,
+.classic-button {
+  padding: 4px 9px;
+  color: #222;
+  background: #e9e9e9;
+  border: 1px solid #777;
+  border-top-color: white;
+  border-left-color: white;
+  box-shadow: 1px 1px 0 #777;
+  cursor: pointer;
+}
+
+.recipe-filters button.active {
+  background: #d5e1f4;
+  border: 1px solid #45618b;
+  box-shadow: inset 1px 1px 2px #8c9db7;
+}
+
+.recipe-entry {
+  border: 1px solid #b9b9b9;
+  background: #fff;
+  margin: 0 0 9px;
+}
+
+.recipe-entry summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  cursor: pointer;
+  color: var(--link);
+  font-weight: bold;
+}
+
+.recipe-entry summary:hover {
+  background: #f0f4fa;
+}
+
+.recipe-detail {
+  padding: 2px 12px 12px;
+  border-top: 1px dotted #aaa;
+}
+
+.recipe-detail h3 {
+  margin: 11px 0 3px;
+  font-size: 12px;
+}
+
+.recipe-detail p {
+  margin: 3px 0 8px;
+  white-space: pre-line;
+}
+
+.recipe-meta {
+  color: #666;
+  font-size: 11px;
+}
+
+.no-results {
+  padding: 12px;
+}
+
+.recipe-favorite {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: #a45b83;
+  font-size: 21px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 3px;
+}
+
+.recipe-favorite:hover {
+  color: #d00065;
+}
+
+.recipe-favorite.is-saved {
+  color: #d00065;
+}
+
+.recipe-favorite:disabled {
+  cursor: wait;
+  opacity: 0.5;
+}
+
+.recipe-entry-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+}
+
+.recipe-title-link {
+  color: var(--link);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.recipe-title-link:hover {
+  text-decoration: underline;
+  color: #d00065;
+}
+
+.recipe-entry-heading .recipe-favorite {
+  flex-shrink: 0;
+}
+
+
+/* --------------------------------------------------
+   6. TIPS & TRICKS
+-------------------------------------------------- */
+
+.tips-page .content-window {
+  display: none;
+}
+
+.tips-page .tips-intro {
+  margin: 28px 0 18px;
+  padding: 0 5px;
+}
+
+.tips-page .tips-search-window {
+  max-width: 650px;
+  margin: 18px auto 28px;
+  background: #fff;
+}
+
+.tips-page .tips-layout {
+  display: grid;
+  grid-template-columns: 195px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.tips-page .tips-sidebar {
+  padding: 0;
+  overflow: hidden;
+  background: #f0f0f6;
+}
+
+.tips-sidebar-body {
+  padding: 12px;
+}
+
+.tips-page .tips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+  align-items: start;
+}
+
+/* Individual tip windows */
+
+.tips-page .tip-window {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #fff;
+  color: #333;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 rgba(80, 80, 110, 0.13);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.tips-page .tip-window:visited {
+  color: #333;
+}
+
+.tips-page .tip-window:nth-child(3n + 2) {
+  background: #f5f6fc;
+}
+
+.tips-page .tip-window:nth-child(3n) {
+  background: #f8f5fb;
+}
+
+.tips-page .tip-window:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 rgba(80, 80, 110, 0.2);
+  border-color: #77779b;
+}
+
+.tips-page .tip-window .titlebar {
+  font-size: 10px;
+  min-height: 25px;
+}
+
+.tips-page .tip-window-body {
+  padding: 14px;
+}
+
+.tips-page .tip-window-category {
+  color: #77779b;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.tips-page .tip-window h3 {
+  margin: 12px 0 8px;
+  color: #34345e;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.tips-page .tip-window .tip-card-description {
+  font-size: 12px;
+  line-height: 1.65;
+  color: #555;
+}
+
+.tips-page .tip-window .tip-card-footer {
+  margin-top: 15px;
+}
+
+
+/* --------------------------------------------------
+   7. INDIVIDUAL TIP / RECIPE PAGE SUPPORT
+-------------------------------------------------- */
+
+.tip-full-category {
+  margin-bottom: 10px;
+  color: #77779b;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.tip-full-byline {
+  margin: 8px 0 18px;
+  color: #777;
+  font-size: 11px;
+}
+
+.tip-full-description {
+  white-space: pre-line;
+  line-height: 1.7;
+}
+
+.tip-full-actions {
+  margin-top: 22px;
+}
+
+.tip-full-actions button {
+  padding: 6px 12px;
+  color: #222;
+  background: #e9e9e9;
+  border: 1px solid #777;
+  border-top-color: white;
+  border-left-color: white;
+  cursor: pointer;
+}
+
+.tip-full-actions button:hover {
+  background: #d5e1f4;
+}
+
+
+/* --------------------------------------------------
+   8. ACCOUNT PAGE
+-------------------------------------------------- */
+
 .account-page {
   width: min(420px, calc(100% - 28px));
   margin: 55px auto;
@@ -189,346 +752,21 @@ button, input { font: inherit; }
 }
 
 
-.recipe-entry summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
+/* --------------------------------------------------
+   9. GOOGLE FORM
+-------------------------------------------------- */
 
-.recipe-favorite {
-  flex-shrink: 0;
-  border: none;
-  background: transparent;
-  color: #a45b83;
-  font-size: 21px;
-  line-height: 1;
-  cursor: pointer;
-  padding: 0 3px;
-}
-
-.recipe-favorite:hover {
-  color: #d00065;
-}
-
-.recipe-favorite.is-saved {
-  color: #d00065;
-}
-
-.recipe-favorite:disabled {
-  cursor: wait;
-  opacity: 0.5;
-}
-
-.recipe-entry-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 10px;
-}
-
-.recipe-title-link {
-  color: var(--link);
-  font-weight: bold;
-  text-decoration: none;
-}
-
-.recipe-title-link:hover {
-  text-decoration: underline;
-  color: #d00065;
-}
-
-.recipe-entry-heading .recipe-favorite {
-  flex-shrink: 0;
+.form-frame {
+  width: 100%;
+  min-height: 1700px;
+  border: 0;
+  background: white;
 }
 
 
-
-import {
-  doc,
-  getDoc,
-  setDoc,
-  deleteDoc
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
-import {
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
-import { auth, db } from "./firebase.js";
-
-document.addEventListener("DOMContentLoaded", async () => {
-  const container = document.getElementById("tip-page");
-
-  const params = new URLSearchParams(window.location.search);
-  const tipId = params.get("id");
-
-  let tip = null;
-  let currentUser = null;
-  let isFavorite = false;
-
-  function escapeHTML(value) {
-    return String(value || "").replace(/[&<>"']/g, character => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    })[character]);
-  }
-
-  function renderFavoriteButton() {
-    const button = document.getElementById("tip-favorite");
-    if (!button) return;
-
-    if (!currentUser) {
-      button.textContent = "♡ sign in to save";
-      button.title = "Sign in to save this tip";
-      return;
-    }
-
-    button.textContent = isFavorite ? "♥ saved" : "♡ save this tip";
-    button.title = isFavorite ? "Remove from favorites" : "Add to favorites";
-  }
-
-  function renderTip() {
-    if (!tip) return;
-
-    const categories = String(tip.category || "")
-      .split(",")
-      .map(category => category.trim())
-      .filter(Boolean);
-
-    container.innerHTML = `
-      <article class="tip-full">
-        <div class="tip-full-category">
-          ${categories.map(escapeHTML).join(" · ") || "miscellaneous"}
-        </div>
-
-        <h2 class="page-heading">${escapeHTML(tip.title)}</h2>
-
-        <p class="tip-full-byline">
-          shared by ${escapeHTML(tip.submittedBy || "a friend")}
-        </p>
-
-        <div class="tip-full-description">
-          ${escapeHTML(tip.description || "No description provided.")}
-        </div>
-
-        <div class="tip-full-actions">
-          <button type="button" id="tip-favorite">
-            ♡ save this tip
-          </button>
-        </div>
-      </article>
-    `;
-
-    renderFavoriteButton();
-
-    document.getElementById("tip-favorite")
-      .addEventListener("click", toggleFavorite);
-  }
-
-  async function toggleFavorite() {
-    if (!currentUser) {
-      window.location.href = "account.html";
-      return;
-    }
-
-    const favoriteRef = doc(
-      db,
-      "users",
-      currentUser.uid,
-      "favorites",
-      tipId
-    );
-
-    try {
-      if (isFavorite) {
-        await deleteDoc(favoriteRef);
-        isFavorite = false;
-      } else {
-        await setDoc(favoriteRef, {
-          itemId: tipId,
-          title: tip.title || "",
-          type: "tip",
-          category: tip.category || "",
-          submittedBy: tip.submittedBy || ""
-        });
-
-        isFavorite = true;
-      }
-
-      renderFavoriteButton();
-
-    } catch (error) {
-      console.error("Could not update favorite:", error);
-      alert("Sorry, we couldn't update your favorites. Please try again.");
-    }
-  }
-
-  if (!tipId) {
-    container.innerHTML = "<p>We couldn't find that tip.</p>";
-    return;
-  }
-
-  try {
-    const tipRef = doc(db, "publishedItems", tipId);
-    const tipSnapshot = await getDoc(tipRef);
-
-    if (!tipSnapshot.exists() || tipSnapshot.data().type !== "tip") {
-      container.innerHTML = "<p>This tip couldn't be found.</p>";
-      return;
-    }
-
-    tip = {
-      id: tipSnapshot.id,
-      ...tipSnapshot.data()
-    };
-
-    renderTip();
-
-    onAuthStateChanged(auth, async user => {
-      currentUser = user;
-      isFavorite = false;
-
-      if (user) {
-        try {
-          const favoriteRef = doc(
-            db,
-            "users",
-            user.uid,
-            "favorites",
-            tipId
-          );
-
-          const favoriteSnapshot = await getDoc(favoriteRef);
-          isFavorite = favoriteSnapshot.exists();
-
-        } catch (error) {
-          console.error("Could not check favorite:", error);
-        }
-      }
-
-      renderFavoriteButton();
-    });
-
-  } catch (error) {
-    console.error("Could not load tip:", error);
-    container.innerHTML = `
-      <p>Something went wrong loading this tip. Please try again later.</p>
-    `;
-  }
-});
-
-
-/* =========================================
-   INDEPENDENT TIP WINDOWS
-========================================= */
-
-.tips-page .content-window {
-  display: none;
-}
-
-.tips-page .tips-intro {
-  margin: 28px 0 18px;
-  padding: 0 5px;
-}
-
-.tips-page .tips-search-window {
-  max-width: 650px;
-  margin: 18px auto 28px;
-  background: #fff;
-}
-
-.tips-page .tips-layout {
-  display: grid;
-  grid-template-columns: 195px minmax(0, 1fr);
-  gap: 20px;
-  align-items: start;
-}
-
-.tips-page .tips-sidebar {
-  padding: 0;
-  overflow: hidden;
-  background: #f0f0f6;
-}
-
-.tips-sidebar-body {
-  padding: 12px;
-}
-
-.tips-page .tips-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 17px;
-  align-items: start;
-}
-
-/* Each tip is its own little window */
-
-.tips-page .tip-window {
-  display: block;
-  min-width: 0;
-  min-height: 0;
-  padding: 0;
-  overflow: hidden;
-  background: #fff;
-  color: #333;
-  text-decoration: none;
-  box-shadow: 3px 3px 0 rgba(80, 80, 110, 0.13);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
-}
-
-.tips-page .tip-window:nth-child(3n + 2) {
-  background: #f5f6fc;
-}
-
-.tips-page .tip-window:nth-child(3n) {
-  background: #f8f5fb;
-}
-
-.tips-page .tip-window:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0 rgba(80, 80, 110, 0.2);
-  border-color: #77779b;
-}
-
-.tips-page .tip-window .titlebar {
-  font-size: 10px;
-  min-height: 25px;
-}
-
-.tips-page .tip-window-body {
-  padding: 14px;
-}
-
-.tips-page .tip-window-category {
-  color: #77779b;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-}
-
-.tips-page .tip-window h3 {
-  margin: 12px 0 8px;
-  color: #34345e;
-  font-size: 17px;
-  line-height: 1.35;
-}
-
-.tips-page .tip-window .tip-card-description {
-  font-size: 12px;
-  line-height: 1.65;
-  color: #555;
-}
-
-.tips-page .tip-window .tip-card-footer {
-  margin-top: 15px;
-}
-
-/* Mobile */
+/* --------------------------------------------------
+   10. RESPONSIVE / MOBILE
+-------------------------------------------------- */
 
 @media (max-width: 650px) {
   .tips-page .tips-layout {
@@ -541,5 +779,41 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   .tips-page .tips-sidebar {
     width: 100%;
+  }
+
+  .home-tips-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .desktop {
+    margin-top: 17px;
+  }
+
+  .masthead-inner {
+    display: block;
+  }
+
+  .masthead-links {
+    margin-top: 10px;
+  }
+
+  .recent-window,
+  .directory-window {
+    max-width: none;
+  }
+
+  .directory-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .inner-desktop {
+    margin-top: 14px;
+  }
+
+  .inner-nav a {
+    display: inline-block;
+    margin: 2px 10px 2px 0;
   }
 }
