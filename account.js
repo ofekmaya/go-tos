@@ -107,22 +107,36 @@ signupButton.addEventListener("click", async () => {
   }
 });
 
+
 // Reset password
-resetButton.addEventListener("click", async () => {
-  const email = emailInput.value.trim();
+if (resetButton) {
+  resetButton.addEventListener("click", async (event) => {
+    event.preventDefault();
 
-  if (!email) {
-    showMessage("Please enter your email address first.");
-    return;
-  }
+    const email = emailInput.value.trim();
 
-  try {
-    await sendPasswordResetEmail(auth, email);
-    showMessage("Password reset email sent! Check your inbox.");
-  } catch (error) {
-    showMessage(getFriendlyError(error));
-  }
-});
+    if (!email) {
+      showMessage("Please enter your email address first.");
+      emailInput.focus();
+      return;
+    }
+
+    resetButton.disabled = true;
+    showMessage("Sending password reset email...");
+
+    try {
+      await sendPasswordResetEmail(auth, email);
+      showMessage("Password reset email sent! Check your inbox.");
+    } catch (error) {
+      console.error("Password reset error:", error);
+      showMessage(
+        `${error.code || "Error"}: ${error.message || "Please try again."}`
+      );
+    } finally {
+      resetButton.disabled = false;
+    }
+  });
+}
 
 // Sign in with Google
 googleButton.addEventListener("click", async () => {
