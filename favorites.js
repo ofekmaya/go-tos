@@ -2,6 +2,10 @@
 import { auth, db } from "./firebase.js";
 
 import {
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
   collection,
   getDocs
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
@@ -36,13 +40,13 @@ function displayFavorites(items) {
 
     card.appendChild(heading);
     card.appendChild(category);
-
     favoritesList.appendChild(card);
   });
 }
 
-// Check whether someone is signed in
-auth.onAuthStateChanged(async (user) => {
+onAuthStateChanged(auth, async (user) => {
+  favoritesList.innerHTML = "";
+
   if (!user) {
     showMessage("Please sign in to see your saved go-to's.");
 
@@ -66,9 +70,9 @@ auth.onAuthStateChanged(async (user) => {
 
     const snapshot = await getDocs(favoritesRef);
 
-    const items = snapshot.docs.map((doc) => ({
-      id: doc.id,
-      ...doc.data()
+    const items = snapshot.docs.map((favoriteDoc) => ({
+      id: favoriteDoc.id,
+      ...favoriteDoc.data()
     }));
 
     displayFavorites(items);
