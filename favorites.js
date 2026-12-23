@@ -17,7 +17,6 @@ function showMessage(text) {
   favoritesMessage.textContent = text;
 }
 
-// Display saved recipes and tips.
 function displayFavorites(items) {
   favoritesList.innerHTML = "";
 
@@ -42,6 +41,9 @@ function displayFavorites(items) {
     } else if (item.type === "tip" && item.itemId) {
       link.href = `tip.html?id=${encodeURIComponent(item.itemId)}`;
 
+    } else if (item.type === "other" && item.itemId) {
+      link.href = `go-to.html?id=${encodeURIComponent(item.itemId)}`;
+
     } else {
       link.href = "#";
     }
@@ -50,25 +52,28 @@ function displayFavorites(items) {
     category.className = "recipe-meta";
 
     const typeLabel = document.createElement("span");
-    typeLabel.textContent =
-      item.type === "tip" ? "TIP / " : "RECIPE / ";
+
+    if (item.type === "tip") {
+      typeLabel.textContent = "TIP / ";
+    } else if (item.type === "other") {
+      typeLabel.textContent = "GO-TO / ";
+    } else {
+      typeLabel.textContent = "RECIPE / ";
+    }
 
     category.textContent = item.category || "";
-
     category.prepend(typeLabel);
 
     card.appendChild(link);
     card.appendChild(category);
-
     favoritesList.appendChild(card);
   });
 }
 
-// Check whether someone is signed in.
 onAuthStateChanged(auth, async user => {
   favoritesList.innerHTML = "";
 
-  if (!user) {
+  if (!user || user.isAnonymous) {
     showMessage("Please sign in to see your saved go-to's.");
 
     const link = document.createElement("a");
