@@ -1,4 +1,3 @@
-
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
@@ -22,6 +21,7 @@ import {
 import { auth, db, googleProvider } from "./firebase.js";
 
 // Page elements
+const authSection = document.getElementById("auth-section");
 const loginForm = document.getElementById("login-form");
 const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
@@ -76,33 +76,51 @@ async function saveUserProfile(user) {
   );
 }
 
-// Create a submission or favorite entry
-function createEntry(title, details, status = "") {
+// Create a submission entry
+function createSubmissionEntry(item) {
   const entry = document.createElement("div");
   entry.className = "account-entry";
 
-  const heading = document.createElement("strong");
-  heading.textContent = title;
+  const titleText = item.name || item.title || "Untitled submission";
+  const isRecipe = item.type === "recipe";
 
+  if (item.status === "approved" && item.id) {
+    const link = document.createElement("a");
+    link.href = isRecipe
+      ? `recipe.html?id=${encodeURIComponent(item.id)}`
+      : `tip.html?id=${encodeURIComponent(item.id)}`;
+    link.textContent = titleText;
+    entry.appendChild(link);
+  } else {
+    const heading = document.createElement("strong");
+    heading.textContent = titleText;
+    entry.appendChild(heading);
+  }
+
+  const typeLabel = isRecipe ? "RECIPE" : "TIP & TRICK";
   const description = document.createElement("p");
-  description.textContent = details;
-
-  entry.appendChild(heading);
+  description.textContent =
+    `${typeLabel} / ${item.category || "uncategorized"} · submitted by ${item.submittedBy || "anonymous"}`;
   entry.appendChild(description);
 
-  if (status) {
-    const statusText = document.createElement("p");
-    statusText.className = "account-entry-status";
-    statusText.textContent = status;
-    entry.appendChild(statusText);
+  let status = "awaiting approval";
+  if (item.status === "approved") {
+    status = "✓ approved";
+  } else if (item.status === "rejected") {
+    status = "not published";
   }
+
+  const statusBadge = document.createElement("span");
+  statusBadge.className = "account-status";
+  statusBadge.textContent = status;
+  entry.appendChild(statusBadge);
 
   return entry;
 }
 
 // Load this user's submissions
 async function loadSubmissions(user) {
-  submissionsList.innerHTML = "<p>Loading your submissions...</p>";
+  submissionsList.innerHTML = "<p>loading your submissions...</p>";
 
   try {
     const submissionsQuery = query(
@@ -116,11 +134,14 @@ async function loadSubmissions(user) {
 
     if (snapshot.empty) {
       submissionsList.textContent =
-        "You haven't submitted anything yet. Send us something good! ♡";
+        "you haven't added anything yet. send us something good! ♡";
       return;
     }
 
-    const submissions = snapshot.docs.map(item => item.data());
+    const submissions = snapshot.docs.map(item => ({
+      id: item.id,
+      ...item.data()
+    }));
 
     submissions.sort((a, b) => {
       const dateA = a.submittedAt?.toMillis?.() || 0;
@@ -129,39 +150,19 @@ async function loadSubmissions(user) {
     });
 
     submissions.forEach(item => {
-      const type = item.type === "recipe"
-        ? "RECIPE"
-        : item.type === "tip"
-          ? "TIP"
-          : "GO-TO";
-
-      let status = "awaiting approval";
-
-      if (item.status === "approved") {
-        status = "✓ approved";
-      } else if (item.status === "rejected") {
-        status = "not published";
-      }
-
-      submissionsList.appendChild(
-        createEntry(
-          item.name || "Untitled submission",
-          `${type} / ${item.category || "uncategorized"} · submitted by ${item.submittedBy || "anonymous"}`,
-          status
-        )
-      );
+      submissionsList.appendChild(createSubmissionEntry(item));
     });
 
   } catch (error) {
     console.error("Could not load submissions:", error);
     submissionsList.textContent =
-      "Sorry, we couldn't load your submissions.";
+      "sorry, we couldn't load your submissions.";
   }
 }
 
 // Load this user's favorites
 async function loadFavorites(user) {
-  favoritesList.innerHTML = "<p>Loading your favorites...</p>";
+  favoritesList.innerHTML = "<p>loading your favorites...</p>";
 
   try {
     const favoritesRef = collection(
@@ -177,7 +178,7 @@ async function loadFavorites(user) {
 
     if (snapshot.empty) {
       favoritesList.textContent =
-        "You haven't saved anything yet. Go explore and give some hearts! ♡";
+        "you haven't saved anything yet. go explore and give some hearts! ♡";
       return;
     }
 
@@ -193,29 +194,17 @@ async function loadFavorites(user) {
 
       if (item.type === "recipe" && item.itemId) {
         link.href = `recipe.html?id=${encodeURIComponent(item.itemId)}`;
-
-      } else if (item.type === "tip" && item.itemId) {
+      } else if (item.itemId) {
         link.href = `tip.html?id=${encodeURIComponent(item.itemId)}`;
-
-      } else if (item.type === "other" && item.itemId) {
-        link.href = `go-to.html?id=${encodeURIComponent(item.itemId)}`;
-
       } else {
         link.href = "#";
       }
 
       const details = document.createElement("p");
-
-      let typeLabel = "GO-TO";
-
-      if (item.type === "recipe") {
-        typeLabel = "RECIPE";
-      } else if (item.type === "tip") {
-        typeLabel = "TIP";
-      }
-
-      details.textContent =
-        `${typeLabel} / ${item.category || ""}`;
+      const typeLabel = item.type === "recipe" ? "RECIPE" : "TIP & TRICK";
+      details.textContent = item.category
+        ? `${typeLabel} / ${item.category}`
+        : typeLabel;
 
       entry.appendChild(link);
       entry.appendChild(details);
@@ -225,7 +214,7 @@ async function loadFavorites(user) {
   } catch (error) {
     console.error("Could not load favorites:", error);
     favoritesList.textContent =
-      "Sorry, we couldn't load your favorites.";
+      "sorry, we couldn't load your favorites.";
   }
 }
 
@@ -234,7 +223,7 @@ loginForm.addEventListener("submit", async event => {
   event.preventDefault();
 
   try {
-    showMessage("Signing in...");
+    showMessage("signing in...");
 
     const email = emailInput.value.trim();
     const password = passwordInput.value;
@@ -250,7 +239,7 @@ loginForm.addEventListener("submit", async event => {
     );
 
     await saveUserProfile(result.user);
-    showMessage("You're signed in! ♡");
+    showMessage("you're signed in! ♡");
 
   } catch (error) {
     console.error("Sign-in error:", error);
@@ -265,11 +254,11 @@ signupButton.addEventListener("click", async () => {
     const password = passwordInput.value;
 
     if (!email || !password) {
-      showMessage("Please enter your email and password first.");
+      showMessage("please enter your email and password first.");
       return;
     }
 
-    showMessage("Creating your account...");
+    showMessage("creating your account...");
 
     if (auth.currentUser?.isAnonymous) {
       await signOut(auth);
@@ -285,7 +274,7 @@ signupButton.addEventListener("click", async () => {
     await sendEmailVerification(result.user);
 
     showMessage(
-      "Your account has been created! Check your inbox for a verification email. ♡"
+      "your account has been created! check your inbox for a verification email. ♡"
     );
 
   } catch (error) {
@@ -301,23 +290,22 @@ resetButton.addEventListener("click", async event => {
   const email = emailInput.value.trim();
 
   if (!email) {
-    showMessage("Please enter your email address first.");
+    showMessage("please enter your email address first.");
     emailInput.focus();
     return;
   }
 
   try {
     resetButton.disabled = true;
-    showMessage("Sending password reset email...");
+    showMessage("sending password reset email...");
 
     await sendPasswordResetEmail(auth, email);
 
-    showMessage("Password reset email sent! Check your inbox.");
+    showMessage("password reset email sent! check your inbox.");
 
   } catch (error) {
     console.error("Password reset error:", error);
     showMessage(getFriendlyError(error));
-
   } finally {
     resetButton.disabled = false;
   }
@@ -326,7 +314,7 @@ resetButton.addEventListener("click", async event => {
 // SIGN IN WITH GOOGLE
 googleButton.addEventListener("click", async () => {
   try {
-    showMessage("Opening Google sign-in...");
+    showMessage("opening google sign-in...");
 
     if (auth.currentUser?.isAnonymous) {
       await signOut(auth);
@@ -338,7 +326,7 @@ googleButton.addEventListener("click", async () => {
     );
 
     await saveUserProfile(result.user);
-    showMessage("You're signed in! ♡");
+    showMessage("you're signed in! ♡");
 
   } catch (error) {
     console.error("Google sign-in error:", error);
@@ -351,21 +339,17 @@ resendVerificationButton.addEventListener("click", async () => {
   const user = auth.currentUser;
 
   if (!user || user.isAnonymous) {
-    showMessage("Please sign in first.");
+    showMessage("please sign in first.");
     return;
   }
 
   try {
     resendVerificationButton.disabled = true;
-
     await sendEmailVerification(user);
-
-    showMessage("Verification email sent! Check your inbox.");
-
+    showMessage("verification email sent! check your inbox.");
   } catch (error) {
     console.error("Verification email error:", error);
     showMessage(getFriendlyError(error));
-
   } finally {
     resendVerificationButton.disabled = false;
   }
@@ -375,11 +359,10 @@ resendVerificationButton.addEventListener("click", async () => {
 logoutButton.addEventListener("click", async () => {
   try {
     await signOut(auth);
-    showMessage("You've signed out.");
-
+    showMessage("you've signed out.");
   } catch (error) {
     console.error("Sign-out error:", error);
-    showMessage("Couldn't sign out. Please try again.");
+    showMessage("couldn't sign out. please try again.");
   }
 });
 
@@ -389,18 +372,17 @@ onAuthStateChanged(auth, async user => {
     try {
       await user.reload();
 
-      loginForm.hidden = true;
-      googleButton.hidden = true;
+      if (authSection) authSection.hidden = true;
       signedInSection.hidden = false;
 
-      userEmail.textContent = `Signed in as ${user.email}`;
+      userEmail.textContent = `signed in as ${user.email}`;
 
       if (user.emailVerified) {
-        verificationStatus.textContent = "✓ Your email is verified!";
+        verificationStatus.textContent = "✓ your email is verified!";
         resendVerificationButton.hidden = true;
       } else {
         verificationStatus.textContent =
-          "Your email hasn't been verified yet.";
+          "your email hasn't been verified yet.";
         resendVerificationButton.hidden = false;
       }
 
@@ -411,12 +393,11 @@ onAuthStateChanged(auth, async user => {
 
     } catch (error) {
       console.error("Account page error:", error);
-      showMessage("Something went wrong loading your account.");
+      showMessage("something went wrong loading your account.");
     }
 
   } else {
-    loginForm.hidden = false;
-    googleButton.hidden = false;
+    if (authSection) authSection.hidden = false;
     signedInSection.hidden = true;
 
     userEmail.textContent = "";

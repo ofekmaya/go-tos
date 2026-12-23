@@ -1,63 +1,82 @@
-
-import { auth, db } from "./firebase.js";
-
+import { db } from "./firebase.js";
 import {
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+  getItemTitle,
+  getRecipeId,
+  loadPublishedItems
+} from "./content.js";
 
-import {
-  collection,
-  getDocs
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
-
-// =========================================
-// ACCOUNT AND FAVORITES NAVIGATION
-// =========================================
-
-const accountLink = document.getElementById("account-nav");
-const favoritesLink = document.getElementById("favorites-nav");
-const favoritesDivider = document.getElementById("favorites-nav-divider");
-
-onAuthStateChanged(auth, (user) => {
-  if (user) {
-    accountLink.textContent = "my account ★";
-    favoritesLink.hidden = false;
-    favoritesDivider.hidden = false;
-  } else {
-    accountLink.textContent = "sign in ★";
-    favoritesLink.hidden = true;
-    favoritesDivider.hidden = true;
-  }
-});
-
-
-// =========================================
-// RECENTLY ADDED TIPS & TRICKS
-// =========================================
-
+const recentRecipesList = document.getElementById("recent-list");
 const tipsContainer = document.getElementById("home-tips-list");
 
-function getPublishedDate(item) {
-  if (item.publishedAt?.toMillis) {
-    return item.publishedAt.toMillis();
+function renderRecentRecipes(publishedRecipes) {
+  if (!recentRecipesList) return;
+
+  const existingRecipes = Array.isArray(window.GOTO_RECIPES)
+    ? window.GOTO_RECIPES
+    : [];
+
+  const seenKeys = new Set();
+  const combined = [];
+
+  const makeKey = (recipe) =>
+    [
+      recipe.name || "",
+      recipe.category || "",
+      recipe.submittedBy || ""
+    ].join("|").toLowerCase();
+
+  // Show newly published / approved recipes first
+  for (const recipe of publishedRecipes) {
+    const key = makeKey(recipe);
+    if (seenKeys.has(key)) continue;
+    seenKeys.add(key);
+    combined.push({ ...recipe, id: recipe.id || getRecipeId(recipe) });
   }
 
-  if (item.publishedAt?.seconds) {
-    return item.publishedAt.seconds * 1000;
+  // Fill remaining slots with recipes from recipes-data.js
+  for (const recipe of existingRecipes) {
+    const key = makeKey(recipe);
+    if (seenKeys.has(key)) continue;
+    seenKeys.add(key);
+    combined.push({ ...recipe, id: getRecipeId(recipe) });
   }
 
-  if (item.publishedAt) {
-    return new Date(item.publishedAt).getTime() || 0;
+  recentRecipesList.innerHTML = "";
+
+  const topRecipes = combined.slice(0, 4);
+
+  if (!topRecipes.length) {
+    recentRecipesList.innerHTML = "<li>no recent recipes just yet.</li>";
+    return;
   }
 
-  return 0;
+  topRecipes.forEach((recipe) => {
+    const item = document.createElement("li");
+
+    const link = document.createElement("a");
+    link.href = `recipe.html?id=${encodeURIComponent(getRecipeId(recipe))}`;
+    link.textContent = getItemTitle(recipe, "Untitled recipe");
+    item.appendChild(link);
+
+    const metaParts = [];
+    if (recipe.category) metaParts.push(recipe.category);
+    if (recipe.submittedBy) metaParts.push(`by ${recipe.submittedBy}`);
+
+    if (metaParts.length) {
+      const meta = document.createElement("span");
+      meta.className = "recipe-meta";
+      meta.textContent = ` — ${metaParts.join(" · ")}`;
+      item.appendChild(meta);
+    }
+
+    recentRecipesList.appendChild(item);
+  });
 }
 
-function createTipCard(tip, id) {
+function createTipCard(tip) {
   const card = document.createElement("a");
   card.className = "home-tip-card";
-  card.href = `tip.html?id=${encodeURIComponent(id)}`;
+  card.href = `tip.html?id=${encodeURIComponent(tip.id)}`;
 
   const titlebar = document.createElement("div");
   titlebar.className = "titlebar";
@@ -67,12 +86,12 @@ function createTipCard(tip, id) {
   body.className = "home-tip-card-body";
 
   const title = document.createElement("h3");
-  title.textContent = tip.title || "Untitled tip";
+  title.textContent = getItemTitle(tip, "Untitled tip");
 
   const description = document.createElement("p");
   description.className = "home-tip-preview";
 
-  const fullDescription = tip.description || "";
+  const fullDescription = String(tip.description || "").replace(/\s+/g, " ").trim();
   const preview = fullDescription.length > 170
     ? fullDescription.slice(0, 170).trim() + "..."
     : fullDescription;
@@ -104,36 +123,40 @@ function createTipCard(tip, id) {
   return card;
 }
 
-async function loadRecentTips() {
+function renderRecentTips(tips) {
+  if (!tipsContainer) return;
+
+  tipsContainer.innerHTML = "";
+
+  const recentTips = tips.slice(0, 4);
+
+  if (!recentTips.length) {
+    tipsContainer.textContent = "no tips just yet - check back soon!";
+    return;
+  }
+
+  recentTips.forEach((tip) => {
+    tipsContainer.appendChild(createTipCard(tip));
+  });
+}
+
+async function loadHomeContent() {
   try {
-    const publishedRef = collection(db, "publishedItems");
-    const snapshot = await getDocs(publishedRef);
+    const items = await loadPublishedItems(db);
 
-    const tips = snapshot.docs
-      .map((document) => ({
-        id: document.id,
-        ...document.data()
-      }))
-      .filter((item) => item.type === "tip")
-      .sort((a, b) => getPublishedDate(b) - getPublishedDate(a))
-      .slice(0, 4);
+    const publishedRecipes = items.filter((item) => item.displayType === "recipe");
+    const publishedTips = items.filter((item) => item.displayType === "tip");
 
-    tipsContainer.innerHTML = "";
-
-    if (tips.length === 0) {
-      tipsContainer.textContent = "no tips just yet - check back soon!";
-      return;
-    }
-
-    tips.forEach((tip) => {
-      const card = createTipCard(tip, tip.id);
-      tipsContainer.appendChild(card);
-    });
-
+    renderRecentRecipes(publishedRecipes);
+    renderRecentTips(publishedTips);
   } catch (error) {
-    console.error("could not load recent tips:", error);
-    tipsContainer.textContent = "couldn't load the latest tips. please try again later.";
+    console.error("could not load recent items:", error);
+    renderRecentRecipes([]);
+
+    if (tipsContainer) {
+      tipsContainer.textContent = "couldn't load the latest tips. please try again later.";
+    }
   }
 }
 
-loadRecentTips();
+loadHomeContent();

@@ -1,39 +1,59 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>my go-to's</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>favorites — go-to's</title>
   <link rel="stylesheet" href="style.css">
+  <script type="module" src="nav.js"></script>
 </head>
-<body>
 
-  <header class="site-header">
-    <a href="index.html">← back to go-to's</a>
-  </header>
+<body class="inner-page">
+  <main class="inner-desktop">
 
-  <main class="account-page">
-
-    <section class="account-window">
-
-      <div class="window-titlebar">
-        my saved go-to's
+    <header class="window site-header">
+      <div class="titlebar">
+        <span>go-to's / favorites</span>
       </div>
 
-      <div class="account-content">
+      <div class="masthead-inner">
+        <h1><a href="index.html">go-to's</a></h1>
+        <p class="masthead-tagline">favorites</p>
+      </div>
 
-        <h1>my faves</h1>
+      <nav class="inner-nav" aria-label="main navigation">
+        <a href="index.html">home</a>
+        <a href="recipes.html">recipes</a>
+        <a href="tips.html">tips &amp; tricks</a>
+        <a href="submit.html">add your go-to</a>
+        <a href="account.html" id="account-nav">my account</a>
+        <a href="favorites.html" id="favorites-nav" hidden>favorites ♥</a>
+      </nav>
+    </header>
 
-        <div id="favorites-message">
+    <section class="window account-window">
+
+      <div class="titlebar">
+        <span>my saved go-to's</span>
+      </div>
+
+      <div class="window-body account-content">
+
+        <h2 class="page-heading">my faves</h2>
+
+        <p id="favorites-message" class="page-subtitle">
           loading your faves...
-        </div>
+        </p>
 
-        <div id="favorites-list"></div>
+        <div id="favorites-list" class="account-list"></div>
 
       </div>
 
     </section>
+
+    <footer class="site-footer">
+      <a href="index.html">back to go-to's</a>
+    </footer>
 
   </main>
 

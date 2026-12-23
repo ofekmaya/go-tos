@@ -1,71 +1,78 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>tips & tricks — go-to's</title>
+  <title>tips &amp; tricks — go-to's</title>
   <link rel="stylesheet" href="style.css">
+  <script type="module" src="nav.js"></script>
   <script type="module" src="tips.js"></script>
 </head>
 
 <body class="inner-page tips-page">
   <main class="inner-desktop">
 
-    <header class="window inner-header">
+    <header class="window site-header">
       <div class="titlebar">
-        <span>go-to's / tips & tricks</span>
-        <span class="window-controls"><b>_</b><b>□</b><b>×</b></span>
+        <span>go-to's / tips &amp; tricks</span>
       </div>
 
       <div class="masthead-inner">
-        <h1><a href="index.html">go-to's</a> / tips & tricks</h1>
+        <h1><a href="index.html">go-to's</a></h1>
+        <p class="masthead-tagline">tips &amp; tricks</p>
       </div>
 
-      <nav class="inner-nav">
+      <nav class="inner-nav" aria-label="main navigation">
         <a href="index.html">home</a>
         <a href="recipes.html">recipes</a>
-        <a href="tips.html">tips & tricks</a>
-        <a href="submit.html">submit</a>
+        <a href="tips.html">tips &amp; tricks</a>
+        <a href="submit.html">add your go-to</a>
+        <a href="account.html" id="account-nav">my account</a>
+        <a href="favorites.html" id="favorites-nav" hidden>favorites ♥</a>
       </nav>
     </header>
 
-    <section class="tips-intro">
-      <h2 class="page-heading">tips, tricks, life hacks, words of wisdom</h2>
-      <p class="page-subtitle">
-        go-to things we've learned along the way. maybe useful to someone else?
-      </p>
-    </section>
-
-    <div class="tips-search-window">
-      <label for="tips-search">SEARCH THE ARCHIVE</label>
-      <div class="tips-search-row">
-        <input
-          id="tips-search"
-          type="search"
-          placeholder="what are you looking for?"
-        >
-        <button id="tips-search-button" type="button">search</button>
+    <section class="window content-window">
+      <div class="titlebar">
+        <span>tips, tricks, life hacks &amp; favorites</span>
       </div>
-    </div>
+
+      <div class="window-body">
+        <h2 class="page-heading">tips, tricks, life hacks, words of wisdom</h2>
+        <p class="page-subtitle">
+          go-to things we've learned along the way. maybe useful to someone else?
+        </p>
+
+        <div class="tips-search-bar">
+          <label for="tips-search">SEARCH THE ARCHIVE</label>
+          <div class="tips-search-row">
+            <input
+              id="tips-search"
+              type="search"
+              placeholder="what are you looking for?"
+            >
+            <button id="tips-search-button" type="button" class="classic-button">search</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <div class="tips-layout">
 
       <aside class="window tips-sidebar">
         <div class="titlebar">
           <span>browse</span>
-          <span class="window-controls"><b>_</b><b>□</b><b>×</b></span>
         </div>
 
         <div class="tips-sidebar-body">
           <div class="tips-sidebar-heading">BROWSE BY CATEGORY</div>
           <div id="tips-categories">
-            <button class="active" data-category="all">all tips & tricks</button>
+            <button type="button" class="active" data-category="all">all tips &amp; tricks</button>
           </div>
 
           <div class="tips-sidebar-note">
             <p>know something?</p>
-            <a href="submit.html">submit a go-to →</a>
+            <a href="submit.html">add your go-to →</a>
           </div>
         </div>
       </aside>

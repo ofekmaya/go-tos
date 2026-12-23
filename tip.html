@@ -1,46 +1,47 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>tip — go-to's</title>
   <link rel="stylesheet" href="style.css">
+  <script type="module" src="nav.js"></script>
   <script type="module" src="tip-page.js"></script>
 </head>
 
 <body class="inner-page">
   <main class="inner-desktop">
 
-    <header class="window inner-header">
+    <header class="window site-header">
       <div class="titlebar">
-        <span>go-to's / tips & tricks</span>
-        <span class="window-controls"><b>_</b><b>□</b><b>×</b></span>
+        <span>go-to's / tips &amp; tricks</span>
       </div>
 
       <div class="masthead-inner">
-        <h1><a href="index.html">go-to's</a> / tips & tricks</h1>
+        <h1><a href="index.html">go-to's</a></h1>
+        <p class="masthead-tagline">tips &amp; tricks</p>
       </div>
 
-      <nav class="inner-nav">
+      <nav class="inner-nav" aria-label="main navigation">
         <a href="index.html">home</a>
         <a href="recipes.html">recipes</a>
-        <a href="tips.html">tips & tricks</a>
-        <a href="submit.html">submit</a>
+        <a href="tips.html">tips &amp; tricks</a>
+        <a href="submit.html">add your go-to</a>
+        <a href="account.html" id="account-nav">my account</a>
+        <a href="favorites.html" id="favorites-nav" hidden>favorites ♥</a>
       </nav>
     </header>
 
     <section class="window content-window">
       <div class="titlebar">
         <span>from the archive</span>
-        <span class="window-controls"><b>_</b><b>□</b><b>×</b></span>
       </div>
 
       <div class="window-body">
-        <p><a href="tips.html">← back to all tips & tricks</a></p>
+        <p class="back-link"><a href="tips.html">← back to all tips &amp; tricks</a></p>
 
         <div id="tip-page">
-          <p>Loading tip...</p>
+          <p>loading tip...</p>
         </div>
       </div>
     </section>

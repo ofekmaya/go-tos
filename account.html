@@ -1,113 +1,49 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>my go-to's</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>my account — go-to's</title>
   <link rel="stylesheet" href="style.css">
-
-  <style>
-    .account-dashboard {
-      margin-top: 22px;
-    }
-
-    .account-section {
-      margin-top: 22px;
-      padding-top: 15px;
-      border-top: 1px solid #ccc;
-    }
-
-    .account-section h2 {
-      font-size: 18px;
-      margin-bottom: 12px;
-    }
-
-    .account-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .account-entry {
-      padding: 12px;
-      border: 1px solid #ccc;
-      background: #fff;
-    }
-
-    .account-entry a {
-      font-weight: bold;
-    }
-
-    .account-entry p {
-      margin: 5px 0 0;
-      font-size: 12px;
-    }
-
-    .account-status {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 3px 7px;
-      border: 1px solid #bbb;
-      font-size: 11px;
-      text-transform: lowercase;
-    }
-
-    .account-empty {
-      font-size: 13px;
-      color: #666;
-    }
-
-    .account-divider {
-      margin: 18px 0;
-      text-align: center;
-    }
-
-    #account-message {
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    #logout-button {
-      margin-top: 15px;
-    }
-
-    .account-content input {
-      display: block;
-      box-sizing: border-box;
-      width: 100%;
-      margin: 6px 0 14px;
-      padding: 8px;
-    }
-
-    .account-content label {
-      font-size: 13px;
-    }
-
-    .account-content button {
-      cursor: pointer;
-    }
-  </style>
+  <script type="module" src="nav.js"></script>
 </head>
 
-<body>
+<body class="inner-page">
+  <main class="inner-desktop">
 
-  <header class="site-header">
-    <a href="index.html">← back to go-to's</a>
-  </header>
-
-  <main class="account-page">
-    <section class="account-window">
-
-      <div class="window-titlebar">
-        my go-to's
+    <header class="window site-header">
+      <div class="titlebar">
+        <span>go-to's / my account</span>
       </div>
 
-      <div class="account-content">
+      <div class="masthead-inner">
+        <h1><a href="index.html">go-to's</a></h1>
+        <p class="masthead-tagline">my account</p>
+      </div>
 
-        <h1>hi ♡</h1>
+      <nav class="inner-nav" aria-label="main navigation">
+        <a href="index.html">home</a>
+        <a href="recipes.html">recipes</a>
+        <a href="tips.html">tips &amp; tricks</a>
+        <a href="submit.html">add your go-to</a>
+        <a href="account.html" id="account-nav">my account</a>
+        <a href="favorites.html" id="favorites-nav" hidden>favorites ♥</a>
+      </nav>
+    </header>
 
-        <p>sign in or create an account to keep track of your fave go-to's and submissions.</p>
+    <section class="window account-window">
+
+      <div class="titlebar">
+        <span>my account</span>
+      </div>
+
+      <div class="window-body account-content">
+
+        <h2 class="page-heading">hi ♡</h2>
+
+        <p class="page-subtitle">
+          sign in or create an account to keep track of your fave go-to's and submissions.
+        </p>
 
         <!-- SIGN IN / CREATE ACCOUNT -->
 
@@ -121,21 +57,20 @@
             <label for="password">password</label>
             <input type="password" id="password" required minlength="6">
 
-            <button type="submit" id="login-button">sign in</button>
-
-            <button type="button" id="signup-button">
-              create account
-            </button>
+            <div class="account-actions">
+              <button type="submit" id="login-button" class="classic-button">sign in</button>
+              <button type="button" id="signup-button" class="classic-button">create account</button>
+            </div>
 
           </form>
 
-          <button type="button" id="reset-button">
+          <button type="button" id="reset-button" class="classic-button">
             forgot password? no problem.
           </button>
 
           <div class="account-divider">— or —</div>
 
-          <button type="button" id="google-button">
+          <button type="button" id="google-button" class="classic-button">
             continue with google
           </button>
 
@@ -158,6 +93,7 @@
           <button
             type="button"
             id="resend-verification-button"
+            class="classic-button"
             hidden
           >
             resend verification email
@@ -174,10 +110,7 @@
               everything you've shared with go-to's.
             </p>
 
-            <div
-              id="my-submissions-list"
-              class="account-list"
-            ></div>
+            <div id="my-submissions-list" class="account-list"></div>
 
           </section>
 
@@ -192,15 +125,12 @@
               all your saved go-to's in one place.
             </p>
 
-            <div
-              id="my-favorites-list"
-              class="account-list"
-            ></div>
+            <div id="my-favorites-list" class="account-list"></div>
 
           </section>
 
 
-          <button type="button" id="logout-button">
+          <button type="button" id="logout-button" class="classic-button">
             sign out
           </button>
 
@@ -209,6 +139,11 @@
       </div>
 
     </section>
+
+    <footer class="site-footer">
+      <a href="index.html">back to go-to's</a>
+    </footer>
+
   </main>
 
   <script type="module" src="account.js"></script>

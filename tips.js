@@ -1,10 +1,9 @@
-
-import {
-  collection,
-  getDocs
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
 import { db } from "./firebase.js";
+import {
+  escapeHTML,
+  getItemTitle,
+  loadPublishedItems
+} from "./content.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
 
@@ -17,36 +16,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   let tips = [];
   let selectedCategory = "all";
-
-  function escapeHTML(value) {
-    return String(value || "").replace(/[&<>"']/g, character => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    })[character]);
-  }
-
-  function getTitle(tip) {
-    return tip.name || tip.title || "Untitled tip";
-  }
-
-  function getPublishedDate(item) {
-    if (item.publishedAt?.toMillis) {
-      return item.publishedAt.toMillis();
-    }
-
-    if (item.publishedAt?.seconds) {
-      return item.publishedAt.seconds * 1000;
-    }
-
-    if (item.publishedAt) {
-      return new Date(item.publishedAt).getTime() || 0;
-    }
-
-    return 0;
-  }
 
   function getCategories(tip) {
     return String(tip.category || "")
@@ -65,11 +34,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     ].sort((a, b) => a.localeCompare(b));
 
     categories.innerHTML = `
-      <button class="${selectedCategory === "all" ? "active" : ""}"
-        data-category="all">all tips & tricks</button>
+      <button type="button" class="${selectedCategory === "all" ? "active" : ""}"
+        data-category="all">all tips &amp; tricks</button>
 
       ${allCategories.map(category => `
         <button
+          type="button"
           class="${selectedCategory === category ? "active" : ""}"
           data-category="${escapeHTML(category)}">
           ${escapeHTML(category)}
@@ -86,13 +56,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     const query = search.value.trim().toLowerCase();
 
     const filteredTips = tips.filter(tip => {
-
       const matchesCategory =
         selectedCategory === "all" ||
         getCategories(tip).includes(selectedCategory);
 
       const searchableText = [
-        getTitle(tip),
+        getItemTitle(tip, ""),
         tip.description,
         tip.category,
         tip.submittedBy
@@ -107,7 +76,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     empty.hidden = filteredTips.length !== 0;
 
     list.innerHTML = filteredTips.map(tip => {
-
       const preview = String(tip.description || "")
         .replace(/\s+/g, " ")
         .trim();
@@ -124,10 +92,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
           <div class="titlebar">
             <span>${escapeHTML(tipCategories[0] || "a little tip")}</span>
-
-            <span class="window-controls">
-              <b>_</b><b>□</b><b>×</b>
-            </span>
           </div>
 
           <div class="tip-window-body">
@@ -136,7 +100,7 @@ document.addEventListener("DOMContentLoaded", async () => {
               ${escapeHTML(tipCategories.join(" · ") || "miscellaneous")}
             </div>
 
-            <h3>${escapeHTML(getTitle(tip))}</h3>
+            <h3>${escapeHTML(getItemTitle(tip, "Untitled tip"))}</h3>
 
             <p class="tip-card-description">
               ${escapeHTML(shortPreview || "A little something useful.")}
@@ -159,11 +123,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   categories.addEventListener("click", event => {
     const button = event.target.closest("button[data-category]");
-
     if (!button) return;
 
     selectedCategory = button.dataset.category;
-
     renderCategories();
     renderTips();
   });
@@ -176,33 +138,18 @@ document.addEventListener("DOMContentLoaded", async () => {
   searchButton.addEventListener("click", renderTips);
 
   // =========================================
-  // LOAD PUBLISHED TIPS
+  // LOAD PUBLISHED & APPROVED TIPS (+ LEGACY "other")
   // =========================================
 
   try {
-
-    const snapshot = await getDocs(
-      collection(db, "publishedItems")
-    );
-
-    tips = snapshot.docs
-      .map(document => ({
-        id: document.id,
-        ...document.data()
-      }))
-      .filter(tip => tip.type === "tip")
-      .sort((a, b) =>
-        getPublishedDate(b) - getPublishedDate(a)
-      );
+    const allItems = await loadPublishedItems(db);
+    tips = allItems.filter(item => item.displayType === "tip");
 
     renderCategories();
     renderTips();
-
   } catch (error) {
     console.error("Could not load tips:", error);
-
     count.textContent = "couldn't load the archive";
-
     list.innerHTML = `
       <p>Something went wrong loading the tips. Please try again later.</p>
     `;

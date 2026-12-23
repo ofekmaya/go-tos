@@ -1,4 +1,3 @@
-
 import {
   doc,
   getDoc,
@@ -12,11 +11,15 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 import { auth, db } from "./firebase.js";
+import {
+  escapeHTML,
+  getItemTitle,
+  loadPublishedItemById
+} from "./content.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
 
   const container = document.getElementById("tip-page");
-
   const params = new URLSearchParams(window.location.search);
   const tipId = params.get("id");
 
@@ -24,27 +27,12 @@ document.addEventListener("DOMContentLoaded", async () => {
   let currentUser = null;
   let isFavorite = false;
 
-  function escapeHTML(value) {
-    return String(value || "").replace(/[&<>"']/g, character => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    })[character]);
-  }
-
-  function getTitle(item) {
-    return item.name || item.title || "Untitled tip";
-  }
-
   // =========================================
   // FAVORITES
   // =========================================
 
   function renderFavoriteButton() {
     const button = document.getElementById("tip-favorite");
-
     if (!button) return;
 
     if (!currentUser) {
@@ -80,11 +68,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (isFavorite) {
         await deleteDoc(favoriteRef);
         isFavorite = false;
-
       } else {
         await setDoc(favoriteRef, {
           itemId: tipId,
-          title: getTitle(tip),
+          title: getItemTitle(tip, "Untitled tip"),
           type: "tip",
           category: tip.category || "",
           submittedBy: tip.submittedBy || "",
@@ -95,10 +82,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
 
       renderFavoriteButton();
-
     } catch (error) {
       console.error("Could not update favorite:", error);
-
       alert("Sorry, we couldn't update your favorites. Please try again.");
     }
   }
@@ -109,6 +94,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   function renderTip() {
     if (!tip) return;
+
+    const title = getItemTitle(tip, "Untitled tip");
+    document.title = `${title} — go-to's`;
 
     const categories = String(tip.category || "")
       .split(",")
@@ -123,7 +111,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         </div>
 
         <h2 class="page-heading">
-          ${escapeHTML(getTitle(tip))}
+          ${escapeHTML(title)}
         </h2>
 
         <p class="tip-full-byline">
@@ -135,7 +123,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         </div>
 
         <div class="tip-full-actions">
-          <button type="button" id="tip-favorite">
+          <button type="button" id="tip-favorite" class="classic-button">
             ♡ save this tip
           </button>
         </div>
@@ -159,52 +147,32 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   try {
+    const remoteItem = await loadPublishedItemById(db, tipId);
 
-    const tipRef = doc(
-      db,
-      "publishedItems",
-      tipId
-    );
-
-    const tipSnapshot = await getDoc(tipRef);
-
-    if (
-      !tipSnapshot.exists() ||
-      tipSnapshot.data().type !== "tip"
-    ) {
+    if (!remoteItem || remoteItem.displayType !== "tip") {
       container.innerHTML = "<p>This tip couldn't be found.</p>";
       return;
     }
 
-    tip = {
-      id: tipSnapshot.id,
-      ...tipSnapshot.data()
-    };
-
+    tip = remoteItem;
     renderTip();
 
-    // =========================================
-    // AUTHENTICATION
-    // =========================================
-
     onAuthStateChanged(auth, async user => {
-      currentUser = user;
+      currentUser = user && !user.isAnonymous ? user : null;
       isFavorite = false;
 
-      if (user) {
+      if (currentUser) {
         try {
           const favoriteRef = doc(
             db,
             "users",
-            user.uid,
+            currentUser.uid,
             "favorites",
             tipId
           );
 
           const favoriteSnapshot = await getDoc(favoriteRef);
-
           isFavorite = favoriteSnapshot.exists();
-
         } catch (error) {
           console.error("Could not check favorite:", error);
         }
@@ -215,7 +183,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   } catch (error) {
     console.error("Could not load tip:", error);
-
     container.innerHTML = `
       <p>Something went wrong loading this tip. Please try again later.</p>
     `;

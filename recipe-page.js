@@ -1,5 +1,10 @@
-
 import { auth, db } from "./firebase.js";
+import {
+  escapeHTML,
+  getItemTitle,
+  getRecipeId,
+  loadPublishedItemById
+} from "./content.js";
 
 import {
   onAuthStateChanged
@@ -16,7 +21,6 @@ import {
 document.addEventListener("DOMContentLoaded", async () => {
 
   const container = document.getElementById("recipe-page");
-
   const params = new URLSearchParams(window.location.search);
   const recipeId = params.get("id");
 
@@ -24,78 +28,18 @@ document.addEventListener("DOMContentLoaded", async () => {
   let currentUser = null;
   let isFavorite = false;
 
-  // =========================================
-  // RECIPE IDS
-  // =========================================
-
-  function getRecipeId(item) {
-    if (item.id) return item.id;
-
-    const original = [
-      item.name || "",
-      item.category || "",
-      item.submittedBy || ""
-    ].join("|").toLowerCase();
-
-    let hash = 0;
-
-    for (let i = 0; i < original.length; i++) {
-      hash = ((hash << 5) - hash) + original.charCodeAt(i);
-      hash |= 0;
-    }
-
-    const slug = original
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "")
-      .slice(0, 70);
-
-    return `${slug}-${Math.abs(hash).toString(36)}`;
-  }
-
-  // =========================================
-  // HTML HELPERS
-  // =========================================
-
-  function escapeHTML(value) {
-    return String(value || "").replace(/[&<>"']/g, character => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    })[character]);
-  }
-
-  function addText(parent, label, value) {
-    if (!value) return;
-
-    const section = document.createElement("section");
-    section.className = "recipe-detail-section";
-
-    const heading = document.createElement("h3");
-    heading.textContent = label;
-
-    const paragraph = document.createElement("p");
-    paragraph.textContent = value;
-
-    section.appendChild(heading);
-    section.appendChild(paragraph);
-
-    parent.appendChild(section);
-  }
-
   function renderIngredients(value) {
     if (!value) return "";
 
-    const items = value
+    const items = String(value)
       .split("\n")
       .map(item => item.trim())
       .filter(Boolean);
 
     return `
       <section class="recipe-detail-section">
-        <h3>ingredients</h3>
-        <ul>
+        <h3 class="recipe-section-heading">ingredients</h3>
+        <ul class="recipe-ingredients-list">
           ${items.map(item => `<li>${escapeHTML(item)}</li>`).join("")}
         </ul>
       </section>
@@ -105,7 +49,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   function renderInstructions(value) {
     if (!value) return "";
 
-    const lines = value
+    const lines = String(value)
       .split("\n")
       .map(line => line.trim())
       .filter(Boolean);
@@ -119,27 +63,25 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       if (isNumbered) {
         if (!inList) {
-          html += "<ol>";
+          html += '<ol class="recipe-instructions-list">';
           inList = true;
         }
 
         html += `<li>${escapeHTML(line.replace(/^\d+[\.\)]\s*/, ""))}</li>`;
-
       } else if (isBullet) {
         if (inList) {
           html += "</ol>";
           inList = false;
         }
 
-        html += `<p>• ${escapeHTML(line.replace(/^[-•*]\s*/, ""))}</p>`;
-
+        html += `<p class="recipe-instruction-note">• ${escapeHTML(line.replace(/^[-•*]\s*/, ""))}</p>`;
       } else {
         if (inList) {
           html += "</ol>";
           inList = false;
         }
 
-        html += `<p>${escapeHTML(line)}</p>`;
+        html += `<p class="recipe-instruction-note">${escapeHTML(line)}</p>`;
       }
     });
 
@@ -147,7 +89,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     return `
       <section class="recipe-detail-section">
-        <h3>instructions</h3>
+        <h3 class="recipe-section-heading">instructions</h3>
         ${html}
       </section>
     `;
@@ -159,7 +101,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   function renderFavoriteButton() {
     const button = document.getElementById("recipe-favorite");
-
     if (!button) return;
 
     if (!currentUser) {
@@ -195,11 +136,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (isFavorite) {
         await deleteDoc(favoriteRef);
         isFavorite = false;
-
       } else {
         await setDoc(favoriteRef, {
           itemId: recipeId,
-          title: recipe.name || "",
+          title: getItemTitle(recipe, "Untitled recipe"),
           type: "recipe",
           category: recipe.category || "",
           submittedBy: recipe.submittedBy || "",
@@ -210,10 +150,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
 
       renderFavoriteButton();
-
     } catch (error) {
       console.error("Could not update favorite:", error);
-
       alert("Sorry, we couldn't update your favorites. Please try again.");
     }
   }
@@ -225,29 +163,33 @@ document.addEventListener("DOMContentLoaded", async () => {
   function renderRecipe() {
     if (!recipe) return;
 
+    const title = getItemTitle(recipe, "Untitled recipe");
+    document.title = `${title} — go-to's`;
+
     container.innerHTML = `
       <article class="recipe-full">
-
-        <h2 class="page-heading">
-          ${escapeHTML(recipe.name)}
-        </h2>
+        <div class="recipe-page-heading">
+          <h2 class="page-heading">${escapeHTML(title)}</h2>
+        </div>
 
         ${recipe.description
-          ? `<p>${escapeHTML(recipe.description)}</p>`
+          ? `<p class="recipe-description">${escapeHTML(recipe.description)}</p>`
           : ""
         }
 
-        <p class="recipe-meta">
-          shared by ${escapeHTML(recipe.submittedBy || "a friend")}
-        </p>
+        <div class="recipe-meta-group">
+          <p class="recipe-meta">
+            shared by ${escapeHTML(recipe.submittedBy || "a friend")}
+          </p>
 
-        <p class="recipe-meta">
-          ${escapeHTML(recipe.category || "")}
-          ${recipe.servings
-            ? ` · serves ${escapeHTML(recipe.servings)}`
-            : ""
-          }
-        </p>
+          <p class="recipe-meta">
+            ${escapeHTML(recipe.category || "")}
+            ${recipe.servings
+              ? ` · serves ${escapeHTML(recipe.servings)}`
+              : ""
+            }
+          </p>
+        </div>
 
         ${renderIngredients(recipe.ingredients)}
 
@@ -256,19 +198,18 @@ document.addEventListener("DOMContentLoaded", async () => {
         ${recipe.notes
           ? `
             <section class="recipe-detail-section">
-              <h3>notes</h3>
-              <p>${escapeHTML(recipe.notes)}</p>
+              <h3 class="recipe-section-heading">notes</h3>
+              <p class="recipe-page-text">${escapeHTML(recipe.notes)}</p>
             </section>
           `
           : ""
         }
 
         <div class="tip-full-actions">
-          <button type="button" id="recipe-favorite">
+          <button type="button" id="recipe-favorite" class="classic-button">
             ♡ save this recipe
           </button>
         </div>
-
       </article>
     `;
 
@@ -288,8 +229,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   try {
-
-    // First check the original recipe collection.
     const existingRecipes = Array.isArray(window.GOTO_RECIPES)
       ? window.GOTO_RECIPES
       : [];
@@ -298,24 +237,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       item => getRecipeId(item) === recipeId
     );
 
-    // If it isn't an original recipe, check Firestore.
     if (!recipe) {
-      const recipeRef = doc(
-        db,
-        "publishedItems",
-        recipeId
-      );
-
-      const recipeSnapshot = await getDoc(recipeRef);
-
-      if (
-        recipeSnapshot.exists() &&
-        recipeSnapshot.data().type === "recipe"
-      ) {
-        recipe = {
-          id: recipeSnapshot.id,
-          ...recipeSnapshot.data()
-        };
+      const remoteItem = await loadPublishedItemById(db, recipeId);
+      if (remoteItem && remoteItem.displayType === "recipe") {
+        recipe = remoteItem;
       }
     }
 
@@ -326,28 +251,22 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     renderRecipe();
 
-    // =========================================
-    // AUTHENTICATION
-    // =========================================
-
     onAuthStateChanged(auth, async user => {
-      currentUser = user;
+      currentUser = user && !user.isAnonymous ? user : null;
       isFavorite = false;
 
-      if (user) {
+      if (currentUser) {
         try {
           const favoriteRef = doc(
             db,
             "users",
-            user.uid,
+            currentUser.uid,
             "favorites",
             recipeId
           );
 
           const favoriteSnapshot = await getDoc(favoriteRef);
-
           isFavorite = favoriteSnapshot.exists();
-
         } catch (error) {
           console.error("Could not check favorite:", error);
         }
@@ -358,7 +277,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   } catch (error) {
     console.error("Could not load recipe:", error);
-
     container.innerHTML = `
       <p>Something went wrong loading this recipe. Please try again later.</p>
     `;

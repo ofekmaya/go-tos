@@ -1,47 +1,48 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>recipe — go-to's</title>
   <link rel="stylesheet" href="style.css">
   <script src="recipes-data.js" defer></script>
+  <script type="module" src="nav.js"></script>
   <script type="module" src="recipe-page.js"></script>
 </head>
 
 <body class="inner-page">
   <main class="inner-desktop">
 
-    <header class="window inner-header">
+    <header class="window site-header">
       <div class="titlebar">
-        <span>go-to's / recipe box</span>
-        <span class="window-controls"><b>_</b><b>□</b><b>×</b></span>
+        <span>go-to's / recipes</span>
       </div>
 
       <div class="masthead-inner">
-        <h1><a href="index.html">go-to's</a> / recipes</h1>
+        <h1><a href="index.html">go-to's</a></h1>
+        <p class="masthead-tagline">recipes</p>
       </div>
 
-      <nav class="inner-nav">
+      <nav class="inner-nav" aria-label="main navigation">
         <a href="index.html">home</a>
         <a href="recipes.html">recipes</a>
-        <a href="tips.html?type=tips">tips & tricks</a>
-        <a href="submit.html">submit</a>
+        <a href="tips.html">tips &amp; tricks</a>
+        <a href="submit.html">add your go-to</a>
+        <a href="account.html" id="account-nav">my account</a>
+        <a href="favorites.html" id="favorites-nav" hidden>favorites ♥</a>
       </nav>
     </header>
 
     <section class="window content-window">
       <div class="titlebar">
         <span>recipe card</span>
-        <span class="window-controls"><b>_</b><b>□</b><b>×</b></span>
       </div>
 
       <div class="window-body">
-        <p><a href="recipes.html">← back to all recipes</a></p>
+        <p class="back-link"><a href="recipes.html">← back to all recipes</a></p>
 
         <div id="recipe-page">
-          <p>Loading recipe...</p>
+          <p>loading recipe...</p>
         </div>
       </div>
     </section>

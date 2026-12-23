@@ -1,4 +1,3 @@
-
 import { auth, db } from "./firebase.js";
 
 import {
@@ -21,15 +20,15 @@ function displayFavorites(items) {
   favoritesList.innerHTML = "";
 
   if (items.length === 0) {
-    showMessage("You haven't saved anything yet. Go explore and give some hearts!");
+    showMessage("you haven't saved anything yet. go explore and give some hearts!");
     return;
   }
 
-  showMessage(`You've saved ${items.length} go-to's ♥`);
+  showMessage(`you've saved ${items.length} ${items.length === 1 ? "go-to" : "go-to's"} ♥`);
 
   items.forEach(item => {
     const card = document.createElement("div");
-    card.className = "recipe-entry";
+    card.className = "account-entry";
 
     const link = document.createElement("a");
     link.className = "recipe-title-link";
@@ -37,13 +36,9 @@ function displayFavorites(items) {
 
     if (item.type === "recipe" && item.itemId) {
       link.href = `recipe.html?id=${encodeURIComponent(item.itemId)}`;
-
-    } else if (item.type === "tip" && item.itemId) {
+    } else if (item.itemId) {
+      // Both "tip" and legacy "other" live in tips & tricks now
       link.href = `tip.html?id=${encodeURIComponent(item.itemId)}`;
-
-    } else if (item.type === "other" && item.itemId) {
-      link.href = `go-to.html?id=${encodeURIComponent(item.itemId)}`;
-
     } else {
       link.href = "#";
     }
@@ -51,18 +46,10 @@ function displayFavorites(items) {
     const category = document.createElement("p");
     category.className = "recipe-meta";
 
-    const typeLabel = document.createElement("span");
-
-    if (item.type === "tip") {
-      typeLabel.textContent = "TIP / ";
-    } else if (item.type === "other") {
-      typeLabel.textContent = "GO-TO / ";
-    } else {
-      typeLabel.textContent = "RECIPE / ";
-    }
-
-    category.textContent = item.category || "";
-    category.prepend(typeLabel);
+    const typeLabel = item.type === "recipe" ? "RECIPE" : "TIP & TRICK";
+    category.textContent = item.category
+      ? `${typeLabel} / ${item.category}`
+      : typeLabel;
 
     card.appendChild(link);
     card.appendChild(category);
@@ -74,18 +61,18 @@ onAuthStateChanged(auth, async user => {
   favoritesList.innerHTML = "";
 
   if (!user || user.isAnonymous) {
-    showMessage("Please sign in to see your saved go-to's.");
+    showMessage("please sign in to see your saved go-to's.");
 
     const link = document.createElement("a");
     link.href = "account.html";
-    link.textContent = "Sign in or create an account";
+    link.textContent = "sign in or create an account";
 
     favoritesList.appendChild(link);
     return;
   }
 
   try {
-    showMessage("Loading your favorites...");
+    showMessage("loading your favorites...");
 
     const favoritesRef = collection(
       db,
@@ -102,9 +89,8 @@ onAuthStateChanged(auth, async user => {
     }));
 
     displayFavorites(items);
-
   } catch (error) {
     console.error("Could not load favorites:", error);
-    showMessage("Sorry, we couldn't load your favorites. Please try again.");
+    showMessage("sorry, we couldn't load your favorites. please try again.");
   }
 });

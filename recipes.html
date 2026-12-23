@@ -1,33 +1,62 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>recipes — go-to's</title>
   <link rel="stylesheet" href="style.css">
- <script src="recipes-data.js" defer></script>
-<script type="module" src="recipes.js"></script>
+  <script src="recipes-data.js" defer></script>
+  <script type="module" src="nav.js"></script>
+  <script type="module" src="recipes.js"></script>
 </head>
+
 <body class="inner-page">
   <main class="inner-desktop">
-    <header class="window inner-header">
-      <div class="titlebar"><span>go-to's / recipes</span><span class="window-controls"><b>_</b><b>□</b><b>×</b></span></div>
-      <div class="masthead-inner"><h1><a href="index.html">go-to's</a> / recipes</h1></div>
-      <nav class="inner-nav"><a href="index.html">home</a><a href="recipes.html">recipes</a><a href="tips.html?type=tips">tips & tricks</a><a href="submit.html">submit</a></nav>
+
+    <header class="window site-header">
+      <div class="titlebar">
+        <span>go-to's / recipes</span>
+      </div>
+
+      <div class="masthead-inner">
+        <h1><a href="index.html">go-to's</a></h1>
+        <p class="masthead-tagline">recipes</p>
+      </div>
+
+      <nav class="inner-nav" aria-label="main navigation">
+        <a href="index.html">home</a>
+        <a href="recipes.html">recipes</a>
+        <a href="tips.html">tips &amp; tricks</a>
+        <a href="submit.html">add your go-to</a>
+        <a href="account.html" id="account-nav">my account</a>
+        <a href="favorites.html" id="favorites-nav" hidden>favorites ♥</a>
+      </nav>
     </header>
+
     <section class="window content-window">
-      <div class="titlebar"><span>recipe box</span><span class="window-controls"><b>_</b><b>□</b><b>×</b></span></div>
+      <div class="titlebar">
+        <span>recipe box</span>
+      </div>
+
       <div class="window-body">
         <h2 class="page-heading">recipes</h2>
         <p class="page-subtitle" id="recipe-count">a collection from our kitchens</p>
+
         <div class="recipe-tools">
           <label for="recipe-search">SEARCH RECIPES</label>
           <input id="recipe-search" type="search" placeholder="recipe, ingredient, person...">
           <div class="recipe-filters" id="recipe-filters"></div>
         </div>
-        <div id="recipe-list"></div><p id="recipe-empty" class="no-results" hidden>Nothing found. Try another search.</p>
+
+        <div id="recipe-list"></div>
+        <p id="recipe-empty" class="no-results" hidden>nothing found. try another search.</p>
       </div>
     </section>
-    <footer class="site-footer"><a href="index.html">back to go-to's</a></footer>
+
+    <footer class="site-footer">
+      <a href="index.html">back to go-to's</a>
+    </footer>
+
   </main>
 </body>
 </html>

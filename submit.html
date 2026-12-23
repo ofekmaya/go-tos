@@ -1,229 +1,61 @@
-
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="share your tried-and-true recipes, tips, and tricks">
-  <title>submit — go-to's</title>
+  <title>add your go-to — go-to's</title>
   <link rel="stylesheet" href="style.css">
-
-  <style>
-    .submit-choice-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 18px;
-    }
-
-    .submit-choice {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
-      width: 100%;
-      padding: 0;
-      border: 1px solid #999;
-      border-radius: 0;
-      background: #fff;
-      color: #222;
-      font-family: inherit;
-      cursor: pointer;
-      box-shadow: 2px 2px 0 #ccc;
-    }
-
-    .submit-choice:hover {
-      background: #f5f3ef;
-    }
-
-    .submit-choice.active {
-      outline: 2px solid #777;
-      outline-offset: 2px;
-      background: #f5f3ef;
-    }
-
-    .submit-choice-title {
-      display: block;
-      width: 100%;
-      padding: 7px 9px;
-      background: #d9d9d9;
-      border-bottom: 1px solid #aaa;
-      font-weight: bold;
-      font-size: 14px;
-    }
-
-    .submit-choice-body {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      width: 100%;
-      padding: 13px;
-      gap: 12px;
-    }
-
-    .submit-choice-description {
-      font-size: 13px;
-      line-height: 1.55;
-    }
-
-    .submit-choice-link {
-      margin-top: auto;
-      font-size: 12px;
-      font-weight: bold;
-      text-decoration: underline;
-    }
-
-    .submit-form-panel {
-      margin-top: 24px;
-    }
-
-    .submit-form-panel[hidden] {
-      display: none !important;
-    }
-
-    .submit-form-panel .window-body {
-      padding: 16px;
-    }
-
-    .submission-form {
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-    }
-
-    .submission-field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .submission-field label {
-      font-size: 13px;
-      font-weight: bold;
-    }
-
-    .submission-field input,
-    .submission-field textarea,
-    .submission-field select {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 9px;
-      border: 1px solid #999;
-      border-radius: 0;
-      background: #fff;
-      color: #222;
-      font-family: inherit;
-      font-size: 14px;
-    }
-
-    .submission-field textarea {
-      min-height: 115px;
-      resize: vertical;
-      line-height: 1.5;
-    }
-
-    .submission-field small {
-      font-size: 11px;
-      color: #666;
-      font-weight: normal;
-    }
-
-    .submit-button {
-      align-self: flex-start;
-      padding: 9px 16px;
-      border: 1px solid #888;
-      border-radius: 0;
-      background: #e5e5e5;
-      color: #222;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 2px 2px 0 #bbb;
-    }
-
-    .submit-button:hover {
-      background: #d8d8d8;
-    }
-
-    .submit-button:disabled {
-      opacity: 0.6;
-      cursor: wait;
-    }
-
-    .submit-message {
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .submit-message:empty {
-      display: none;
-    }
-
-    .required-note {
-      font-size: 11px;
-      color: #666;
-    }
-
-    @media (max-width: 650px) {
-      .submit-choice-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-
-      .submit-choice-body {
-        padding: 12px;
-      }
-    }
-  </style>
+  <script type="module" src="nav.js"></script>
 </head>
 
 <body class="inner-page">
   <main class="inner-desktop">
 
-    <header class="window inner-header">
+    <header class="window site-header">
       <div class="titlebar">
-        <span>go-to's / submit</span>
-        <span class="window-controls"><b>_</b><b>□</b><b>×</b></span>
+        <span>go-to's / add your go-to</span>
       </div>
 
       <div class="masthead-inner">
-        <h1><a href="index.html">go-to's</a> / submit</h1>
+        <h1><a href="index.html">go-to's</a></h1>
+        <p class="masthead-tagline">add your go-to</p>
       </div>
 
-      <nav class="inner-nav">
+      <nav class="inner-nav" aria-label="main navigation">
         <a href="index.html">home</a>
         <a href="recipes.html">recipes</a>
-        <a href="tips.html?type=tips">tips & tricks</a>
-        <a href="submit.html">submit</a>
+        <a href="tips.html">tips &amp; tricks</a>
+        <a href="submit.html">add your go-to</a>
+        <a href="account.html" id="account-nav">my account</a>
+        <a href="favorites.html" id="favorites-nav" hidden>favorites ♥</a>
       </nav>
     </header>
 
-
     <section class="window content-window">
       <div class="titlebar">
-        <span>got something to share?</span>
-        <span class="window-controls"><b>_</b><b>□</b><b>×</b></span>
+        <span>add your go-to</span>
       </div>
 
       <div class="window-body">
-        <h2>add to the archive</h2>
+        <h2 class="page-heading">add your go-to</h2>
 
         <p>
           have something you love to make, swear by using, an
           exciting recommendation, or something everyone should know about?
         </p>
-<p>
-  you can submit anonymously, or
-  <a href="account.html">create an account / sign in</a>
-  first to keep track of your submissions and save your favorite go-to's.
-</p>
 
-        <p class="tiny-note">choose what you'd like to share:</p>
+        <p>
+          you can add anonymously, or
+          <a href="account.html">create an account / sign in</a>
+          first to keep track of your go-to's and save your favorites.
+        </p>
+
+        <p class="submit-prompt">choose what you'd like to share:</p>
 
         <div class="submit-choice-grid">
 
-          <button type="button" class="submit-choice" data-form="recipe-form">
+          <button type="button" class="submit-choice" data-form="recipe-form" aria-expanded="false">
             <span class="submit-choice-title">✿ add a recipe</span>
             <span class="submit-choice-body">
               <span class="submit-choice-description">
@@ -233,12 +65,12 @@
                 elaborate sunday dinner, or maybe it's how you
                 zhuzh up a box of mac 'n' cheese.
               </span>
-              <span class="submit-choice-link">submit a recipe →</span>
+              <span class="submit-choice-link">add a recipe →</span>
             </span>
           </button>
 
-          <button type="button" class="submit-choice" data-form="tips-form">
-            <span class="submit-choice-title">✎ tips & tricks</span>
+          <button type="button" class="submit-choice" data-form="tips-form" aria-expanded="false">
+            <span class="submit-choice-title">✎ tips &amp; tricks</span>
             <span class="submit-choice-body">
               <span class="submit-choice-description">
                 things everyone should know but somehow maybe they
@@ -246,20 +78,20 @@
                 out, a product that changed your life, or a little
                 piece of wisdom.
               </span>
-              <span class="submit-choice-link">submit a tip & trick →</span>
+              <span class="submit-choice-link">add a tip &amp; trick →</span>
             </span>
           </button>
 
-          <button type="button" class="submit-choice" data-form="other-form">
+          <button type="button" class="submit-choice" data-form="other-form" aria-expanded="false">
             <span class="submit-choice-title">♡ something else?</span>
             <span class="submit-choice-body">
               <span class="submit-choice-description">
                 favorite brands, clothing finds, beauty products,
-                travel recommendations, life advice, movies, books,
-                music, weird websites, or anything else your friends
-                should know about.
+                travel recommendations, books, movies, music, weird
+                websites, or anything else. these go in tips &amp; tricks
+                — and you can create your own category!
               </span>
-              <span class="submit-choice-link">submit something else →</span>
+              <span class="submit-choice-link">add to tips &amp; tricks →</span>
             </span>
           </button>
 
@@ -273,7 +105,6 @@
     <section class="window submit-form-panel" id="recipe-form" hidden>
       <div class="titlebar">
         <span>✿ add a recipe</span>
-        <span class="window-controls"><b>_</b><b>□</b><b>×</b></span>
       </div>
 
       <div class="window-body">
@@ -298,10 +129,10 @@
               <option>Breakfast</option>
               <option>Lunch</option>
               <option>Dinner</option>
-              <option>Appetizer & snacks</option>
+              <option>Appetizer &amp; snacks</option>
               <option>Dessert</option>
               <option>Drinks</option>
-              <option>Sauces & condiments</option>
+              <option>Sauces &amp; condiments</option>
               <option>Other</option>
             </select>
           </div>
@@ -327,7 +158,7 @@
             <textarea id="recipe-notes" name="notes"></textarea>
           </div>
 
-          <button class="submit-button" type="submit">send recipe ♡</button>
+          <button class="submit-button classic-button" type="submit">send recipe ♡</button>
           <p class="submit-message" aria-live="polite"></p>
 
         </form>
@@ -339,8 +170,7 @@
 
     <section class="window submit-form-panel" id="tips-form" hidden>
       <div class="titlebar">
-        <span>✎ submit a tip & trick</span>
-        <span class="window-controls"><b>_</b><b>□</b><b>×</b></span>
+        <span>✎ add a tip &amp; trick</span>
       </div>
 
       <div class="window-body">
@@ -363,15 +193,27 @@
             <select id="tips-category" name="category" required>
               <option value="">choose a category</option>
               <option>Home</option>
-              <option>Beauty & personal care</option>
-              <option>Health & wellness</option>
-              <option>Shopping & products</option>
-              <option>Clothing & style</option>
-              <option>Food & cooking</option>
+              <option>Beauty &amp; personal care</option>
+              <option>Health &amp; wellness</option>
+              <option>Shopping &amp; products</option>
+              <option>Clothing &amp; style</option>
+              <option>Food &amp; cooking</option>
               <option>Travel</option>
               <option>Life advice</option>
               <option>Other</option>
+              <option value="__custom__">+ create your own category...</option>
             </select>
+          </div>
+
+          <div class="submission-field custom-category-field" id="tips-custom-category-wrap" hidden>
+            <label for="tips-custom-category">new category name *</label>
+            <input
+              id="tips-custom-category"
+              name="customCategory"
+              maxlength="60"
+              placeholder="e.g., cleaning, pets, gardening..."
+            >
+            <small>this will create a new category filter in tips &amp; tricks</small>
           </div>
 
           <div class="submission-field">
@@ -379,7 +221,7 @@
             <textarea id="tips-description" name="description" required></textarea>
           </div>
 
-          <button class="submit-button" type="submit">send tip ♡</button>
+          <button class="submit-button classic-button" type="submit">send tip ♡</button>
           <p class="submit-message" aria-live="polite"></p>
 
         </form>
@@ -387,16 +229,15 @@
     </section>
 
 
-    <!-- SOMETHING ELSE FORM -->
+    <!-- SOMETHING ELSE FORM (posts to Tips & Tricks) -->
 
     <section class="window submit-form-panel" id="other-form" hidden>
       <div class="titlebar">
-        <span>♡ something else</span>
-        <span class="window-controls"><b>_</b><b>□</b><b>×</b></span>
+        <span>♡ something else (tips &amp; tricks)</span>
       </div>
 
       <div class="window-body">
-        <p class="required-note">* required fields</p>
+        <p class="required-note">* required fields · shared to tips &amp; tricks</p>
 
         <form class="submission-form" id="other-submission-form">
 
@@ -411,19 +252,32 @@
           </div>
 
           <div class="submission-field">
-            <label for="other-category">what kind of thing is it? *</label>
+            <label for="other-category">category *</label>
             <select id="other-category" name="category" required>
               <option value="">choose a category</option>
-              <option>Brands & products</option>
-              <option>Clothing & vintage finds</option>
+              <option>Brands &amp; products</option>
+              <option>Clothing &amp; vintage finds</option>
               <option>Beauty</option>
               <option>Travel</option>
-              <option>Books & movies</option>
+              <option>Books &amp; movies</option>
               <option>Music</option>
               <option>Life advice</option>
-              <option>Websites & internet</option>
+              <option>Websites &amp; internet</option>
               <option>Other</option>
+              <option value="__custom__">+ create your own category...</option>
             </select>
+            <small>pick one above, or choose “+ create your own category...” to add a new one</small>
+          </div>
+
+          <div class="submission-field custom-category-field" id="other-custom-category-wrap" hidden>
+            <label for="other-custom-category">new category name *</label>
+            <input
+              id="other-custom-category"
+              name="customCategory"
+              maxlength="60"
+              placeholder="e.g., podcasts, stationery, coffee shops..."
+            >
+            <small>this will appear as its own category in tips &amp; tricks</small>
           </div>
 
           <div class="submission-field">
@@ -431,13 +285,12 @@
             <textarea id="other-description" name="description" required></textarea>
           </div>
 
-          <button class="submit-button" type="submit">send it in ♡</button>
+          <button class="submit-button classic-button" type="submit">add to tips &amp; tricks ♡</button>
           <p class="submit-message" aria-live="polite"></p>
 
         </form>
       </div>
     </section>
-
 
     <footer class="site-footer">
       <a href="index.html">back to go-to's</a>
@@ -454,7 +307,7 @@
         const selectedFormId = button.dataset.form;
         const selectedPanel = document.getElementById(selectedFormId);
 
-        formPanels.forEach(panel => panel.hidden = true);
+        formPanels.forEach(panel => { panel.hidden = true; });
 
         choiceButtons.forEach(choice => {
           choice.classList.remove("active");

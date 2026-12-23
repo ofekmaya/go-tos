@@ -1,5 +1,5 @@
-
 import { auth, db } from "./firebase.js";
+import { getItemTitle, getRecipeId, loadPublishedItems } from "./content.js";
 
 import {
   onAuthStateChanged
@@ -35,49 +35,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   let savedIds = new Set();
 
   // =========================================
-  // RECIPE IDS
-  // =========================================
-
-  function getRecipeId(recipe) {
-    if (recipe.id) return recipe.id;
-
-    const original = [
-      recipe.name || "",
-      recipe.category || "",
-      recipe.submittedBy || ""
-    ].join("|").toLowerCase();
-
-    let hash = 0;
-
-    for (let i = 0; i < original.length; i++) {
-      hash = ((hash << 5) - hash) + original.charCodeAt(i);
-      hash |= 0;
-    }
-
-    const slug = original
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "")
-      .slice(0, 70);
-
-    return `${slug}-${Math.abs(hash).toString(36)}`;
-  }
-
-  // =========================================
-  // LOAD PUBLISHED RECIPES
+  // LOAD PUBLISHED & APPROVED RECIPES
   // =========================================
 
   async function loadRecipes() {
-    const snapshot = await getDocs(collection(db, "publishedItems"));
+    const allItems = await loadPublishedItems(db);
+    const publishedRecipes = allItems.filter(item => item.displayType === "recipe");
 
-    const publishedRecipes = snapshot.docs
-      .map(document => ({
-        id: document.id,
-        ...document.data()
-      }))
-      .filter(recipe => recipe.type === "recipe");
-
-    // Avoid duplicating existing recipes if one is
-    // subsequently published from a submission.
     const existingKeys = new Set(
       existingRecipes.map(recipe =>
         [
@@ -90,7 +54,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const newRecipes = publishedRecipes.filter(recipe => {
       const key = [
-        recipe.name || "",
+        getItemTitle(recipe, ""),
         recipe.category || "",
         recipe.submittedBy || ""
       ].join("|").toLowerCase();
@@ -98,15 +62,17 @@ document.addEventListener("DOMContentLoaded", async () => {
       return !existingKeys.has(key);
     });
 
+    // Show newly approved/published recipes first
     recipes = [
+      ...newRecipes.map(recipe => ({
+        ...recipe,
+        name: getItemTitle(recipe, "Untitled recipe"),
+        source: recipe.source || "published"
+      })),
       ...existingRecipes.map(recipe => ({
         ...recipe,
         id: getRecipeId(recipe),
         source: "existing"
-      })),
-      ...newRecipes.map(recipe => ({
-        ...recipe,
-        source: "published"
       }))
     ];
   }
@@ -158,7 +124,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   async function toggleFavorite(recipe, button) {
     if (!authReady) return;
 
-    if (!currentUser) {
+    if (!currentUser || currentUser.isAnonymous) {
       window.location.href = "account.html";
       return;
     }
@@ -179,10 +145,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (savedIds.has(id)) {
         await deleteDoc(favoriteRef);
         savedIds.delete(id);
-
       } else {
         await setDoc(favoriteRef, {
-          title: recipe.name || "Untitled recipe",
+          title: getItemTitle(recipe, "Untitled recipe"),
           category: recipe.category || "Recipe",
           type: "recipe",
           itemId: id,
@@ -208,9 +173,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     } catch (error) {
       console.error("Could not update favorite:", error);
-
       alert("Sorry, we couldn't update your favorites. Please try again.");
-
     } finally {
       button.disabled = false;
     }
@@ -224,13 +187,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     const term = search.value.trim().toLowerCase();
 
     const visible = recipes.filter(recipe => {
-
       const categoryMatch =
         activeCategory === "All" ||
         recipe.category === activeCategory;
 
       const searchable = [
-        recipe.name,
+        getItemTitle(recipe, ""),
         recipe.description,
         recipe.submittedBy,
         recipe.category,
@@ -250,39 +212,39 @@ document.addEventListener("DOMContentLoaded", async () => {
     empty.hidden = visible.length > 0;
 
     visible.forEach(recipe => {
-
       const entry = document.createElement("article");
       entry.className = "recipe-entry";
 
       const heading = document.createElement("div");
       heading.className = "recipe-entry-heading";
 
-      const titleLink = document.createElement("a");
-      titleLink.className = "recipe-title-link";
-
-      titleLink.href =
-        `recipe.html?id=${encodeURIComponent(getRecipeId(recipe))}`;
-
-      titleLink.textContent =
-        recipe.name || "Untitled recipe";
-
-      const favoriteButton = document.createElement("button");
-
-      favoriteButton.type = "button";
-      favoriteButton.className = "recipe-favorite";
+      const titleWrap = document.createElement("div");
+      titleWrap.className = "recipe-entry-title-wrap";
 
       const id = getRecipeId(recipe);
 
-      favoriteButton.textContent =
-        savedIds.has(id) ? "♥" : "♡";
+      const titleLink = document.createElement("a");
+      titleLink.className = "recipe-title-link";
+      titleLink.href = `recipe.html?id=${encodeURIComponent(id)}`;
+      titleLink.textContent = getItemTitle(recipe, "Untitled recipe");
+      titleWrap.appendChild(titleLink);
 
-      favoriteButton.classList.toggle(
-        "is-saved",
-        savedIds.has(id)
-      );
+      if (recipe.category || recipe.submittedBy) {
+        const meta = document.createElement("span");
+        meta.className = "recipe-meta recipe-entry-meta";
+        const parts = [];
+        if (recipe.category) parts.push(recipe.category);
+        if (recipe.submittedBy) parts.push(`by ${recipe.submittedBy}`);
+        meta.textContent = parts.join(" · ");
+        titleWrap.appendChild(meta);
+      }
 
+      const favoriteButton = document.createElement("button");
+      favoriteButton.type = "button";
+      favoriteButton.className = "recipe-favorite";
+      favoriteButton.textContent = savedIds.has(id) ? "♥" : "♡";
+      favoriteButton.classList.toggle("is-saved", savedIds.has(id));
       favoriteButton.disabled = !authReady;
-
       favoriteButton.setAttribute(
         "aria-label",
         savedIds.has(id)
@@ -293,11 +255,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       favoriteButton.addEventListener("click", event => {
         event.preventDefault();
         event.stopPropagation();
-
         toggleFavorite(recipe, favoriteButton);
       });
 
-      heading.appendChild(titleLink);
+      heading.appendChild(titleWrap);
       heading.appendChild(favoriteButton);
 
       entry.appendChild(heading);
@@ -317,15 +278,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   try {
     await loadRecipes();
-
     renderCategories();
     render();
-
   } catch (error) {
     console.error("Could not load recipes:", error);
-
     count.textContent = "couldn't load the recipes";
-
     list.textContent =
       "Something went wrong loading the recipes. Please try again later.";
   }
@@ -335,24 +292,20 @@ document.addEventListener("DOMContentLoaded", async () => {
   // =========================================
 
   onAuthStateChanged(auth, async user => {
-    currentUser = user;
+    currentUser = user && !user.isAnonymous ? user : null;
     savedIds = new Set();
 
-    if (user) {
+    if (currentUser) {
       try {
         const favoritesRef = collection(
           db,
           "users",
-          user.uid,
+          currentUser.uid,
           "favorites"
         );
 
         const snapshot = await getDocs(favoritesRef);
-
-        savedIds = new Set(
-          snapshot.docs.map(item => item.id)
-        );
-
+        savedIds = new Set(snapshot.docs.map(item => item.id));
       } catch (error) {
         console.error("Could not load favorites:", error);
       }
