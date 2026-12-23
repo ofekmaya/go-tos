@@ -3,14 +3,16 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebas
 
 import {
   getAuth,
-  GoogleAuthProvider
+  GoogleAuthProvider,
+  onAuthStateChanged,
+  signInAnonymously
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 import {
   getFirestore
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-// Your Firebase project configuration
+// Firebase project configuration
 const firebaseConfig = {
   apiKey: "AIzaSyB7Jijc54gOf4tUwRQoMtpFTG22QD7Ilc4",
   authDomain: "go-tos-b7ab9.firebaseapp.com",
@@ -23,11 +25,46 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
-// Initialize authentication
+// Authentication
 export const auth = getAuth(app);
 
-// Set up Google sign-in
+// Google sign-in
 export const googleProvider = new GoogleAuthProvider();
 
-// Initialize database
+// Firestore database
 export const db = getFirestore(app);
+
+
+// =========================================
+// ANONYMOUS USER SESSION
+// =========================================
+
+// Reuse an existing signed-in user.
+// If nobody is signed in, create an anonymous user.
+export function ensureUserSession() {
+  return new Promise((resolve, reject) => {
+    const unsubscribe = onAuthStateChanged(
+      auth,
+      async (user) => {
+        unsubscribe();
+
+        try {
+          if (user) {
+            resolve(user);
+            return;
+          }
+
+          const credential = await signInAnonymously(auth);
+          resolve(credential.user);
+
+        } catch (error) {
+          reject(error);
+        }
+      },
+      (error) => {
+        unsubscribe();
+        reject(error);
+      }
+    );
+  });
+}
