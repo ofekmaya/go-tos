@@ -6,16 +6,17 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 import {
-  doc,
-  getDocs,
   collection,
+  getDocs,
+  doc,
   setDoc,
   deleteDoc,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-document.addEventListener("DOMContentLoaded", () => {
-  const recipes = Array.isArray(window.GOTO_RECIPES)
+document.addEventListener("DOMContentLoaded", async () => {
+
+  const existingRecipes = Array.isArray(window.GOTO_RECIPES)
     ? window.GOTO_RECIPES
     : [];
 
@@ -27,13 +28,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!list || !search || !filters || !count || !empty) return;
 
+  let recipes = [];
   let activeCategory = "All";
   let currentUser = null;
   let authReady = false;
   let savedIds = new Set();
 
-  // Give each recipe a consistent ID.
+  // =========================================
+  // RECIPE IDS
+  // =========================================
+
   function getRecipeId(recipe) {
+    if (recipe.id) return recipe.id;
+
     const original = [
       recipe.name || "",
       recipe.category || "",
@@ -55,35 +62,99 @@ document.addEventListener("DOMContentLoaded", () => {
     return `${slug}-${Math.abs(hash).toString(36)}`;
   }
 
-  // Create category filter buttons.
-  const categories = [
-    "All",
-    ...new Set(recipes.map(recipe => recipe.category).filter(Boolean))
-  ];
+  // =========================================
+  // LOAD PUBLISHED RECIPES
+  // =========================================
 
-  categories.forEach(category => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = category;
+  async function loadRecipes() {
+    const snapshot = await getDocs(collection(db, "publishedItems"));
 
-    if (category === "All") {
-      button.classList.add("active");
-    }
+    const publishedRecipes = snapshot.docs
+      .map(document => ({
+        id: document.id,
+        ...document.data()
+      }))
+      .filter(recipe => recipe.type === "recipe");
 
-    button.addEventListener("click", () => {
-      activeCategory = category;
+    // Avoid duplicating existing recipes if one is
+    // subsequently published from a submission.
+    const existingKeys = new Set(
+      existingRecipes.map(recipe =>
+        [
+          recipe.name || "",
+          recipe.category || "",
+          recipe.submittedBy || ""
+        ].join("|").toLowerCase()
+      )
+    );
 
-      filters.querySelectorAll("button").forEach(item => {
-        item.classList.toggle("active", item === button);
-      });
+    const newRecipes = publishedRecipes.filter(recipe => {
+      const key = [
+        recipe.name || "",
+        recipe.category || "",
+        recipe.submittedBy || ""
+      ].join("|").toLowerCase();
 
-      render();
+      return !existingKeys.has(key);
     });
 
-    filters.appendChild(button);
-  });
+    recipes = [
+      ...existingRecipes.map(recipe => ({
+        ...recipe,
+        id: getRecipeId(recipe),
+        source: "existing"
+      })),
+      ...newRecipes.map(recipe => ({
+        ...recipe,
+        source: "published"
+      }))
+    ];
+  }
 
-  // Save or remove a recipe from favorites.
+  // =========================================
+  // CATEGORIES
+  // =========================================
+
+  function renderCategories() {
+    filters.innerHTML = "";
+
+    const categories = [
+      "All",
+      ...new Set(
+        recipes
+          .map(recipe => recipe.category)
+          .filter(Boolean)
+      )
+    ];
+
+    categories.forEach(category => {
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.textContent = category;
+
+      if (category === activeCategory) {
+        button.classList.add("active");
+      }
+
+      button.addEventListener("click", () => {
+        activeCategory = category;
+
+        filters.querySelectorAll("button").forEach(item => {
+          item.classList.toggle("active", item === button);
+        });
+
+        render();
+      });
+
+      filters.appendChild(button);
+    });
+  }
+
+  // =========================================
+  // FAVORITES
+  // =========================================
+
   async function toggleFavorite(recipe, button) {
     if (!authReady) return;
 
@@ -108,6 +179,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (savedIds.has(id)) {
         await deleteDoc(favoriteRef);
         savedIds.delete(id);
+
       } else {
         await setDoc(favoriteRef, {
           title: recipe.name || "Untitled recipe",
@@ -136,6 +208,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     } catch (error) {
       console.error("Could not update favorite:", error);
+
       alert("Sorry, we couldn't update your favorites. Please try again.");
 
     } finally {
@@ -143,11 +216,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Display matching recipes.
+  // =========================================
+  // DISPLAY RECIPES
+  // =========================================
+
   function render() {
     const term = search.value.trim().toLowerCase();
 
     const visible = recipes.filter(recipe => {
+
       const categoryMatch =
         activeCategory === "All" ||
         recipe.category === activeCategory;
@@ -173,29 +250,31 @@ document.addEventListener("DOMContentLoaded", () => {
     empty.hidden = visible.length > 0;
 
     visible.forEach(recipe => {
+
       const entry = document.createElement("article");
       entry.className = "recipe-entry";
 
       const heading = document.createElement("div");
       heading.className = "recipe-entry-heading";
 
-      // Recipe title links to its individual page.
       const titleLink = document.createElement("a");
       titleLink.className = "recipe-title-link";
 
       titleLink.href =
         `recipe.html?id=${encodeURIComponent(getRecipeId(recipe))}`;
 
-      titleLink.textContent = recipe.name || "Untitled recipe";
+      titleLink.textContent =
+        recipe.name || "Untitled recipe";
 
-      // Favorite heart.
       const favoriteButton = document.createElement("button");
+
       favoriteButton.type = "button";
       favoriteButton.className = "recipe-favorite";
 
       const id = getRecipeId(recipe);
 
-      favoriteButton.textContent = savedIds.has(id) ? "♥" : "♡";
+      favoriteButton.textContent =
+        savedIds.has(id) ? "♥" : "♡";
 
       favoriteButton.classList.toggle(
         "is-saved",
@@ -214,6 +293,7 @@ document.addEventListener("DOMContentLoaded", () => {
       favoriteButton.addEventListener("click", event => {
         event.preventDefault();
         event.stopPropagation();
+
         toggleFavorite(recipe, favoriteButton);
       });
 
@@ -225,10 +305,35 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Update results as someone types.
+  // =========================================
+  // SEARCH
+  // =========================================
+
   search.addEventListener("input", render);
 
-  // Check whether someone is signed in and load their saved recipes.
+  // =========================================
+  // INITIALIZE
+  // =========================================
+
+  try {
+    await loadRecipes();
+
+    renderCategories();
+    render();
+
+  } catch (error) {
+    console.error("Could not load recipes:", error);
+
+    count.textContent = "couldn't load the recipes";
+
+    list.textContent =
+      "Something went wrong loading the recipes. Please try again later.";
+  }
+
+  // =========================================
+  // AUTHENTICATION AND FAVORITES
+  // =========================================
+
   onAuthStateChanged(auth, async user => {
     currentUser = user;
     savedIds = new Set();
@@ -257,5 +362,4 @@ document.addEventListener("DOMContentLoaded", () => {
     render();
   });
 
-  render();
 });
