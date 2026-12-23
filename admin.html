@@ -1,0 +1,173 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>admin — go-to's</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .admin-content {
+      max-width: 900px;
+      margin: 25px auto;
+    }
+
+    .admin-intro {
+      margin-bottom: 18px;
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 15px 0;
+    }
+
+    .admin-tabs button,
+    .admin-card button {
+      font: inherit;
+      cursor: pointer;
+      padding: 6px 12px;
+    }
+
+    .admin-card {
+      margin: 15px 0;
+      border: 1px solid #999;
+      background: #fff;
+    }
+
+    .admin-card-body {
+      padding: 15px;
+    }
+
+    .admin-field {
+      margin: 12px 0;
+    }
+
+    .admin-field label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .admin-field input,
+    .admin-field textarea {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 7px;
+      font: inherit;
+    }
+
+    .admin-field textarea {
+      min-height: 100px;
+    }
+
+    .admin-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+
+    .admin-status {
+      font-size: 0.9em;
+      margin-top: 10px;
+    }
+
+    .admin-meta {
+      font-size: 0.85em;
+      color: #555;
+      margin-bottom: 12px;
+    }
+
+    #admin-message {
+      padding: 10px;
+      margin: 12px 0;
+    }
+
+    .admin-hidden {
+      display: none;
+    }
+  </style>
+
+  <script type="module" src="admin.js"></script>
+</head>
+
+<body class="inner-page">
+  <main class="inner-desktop">
+
+    <header class="window inner-header">
+      <div class="titlebar">
+        <span>go-to's / admin</span>
+        <span class="window-controls">
+          <b>_</b><b>□</b><b>×</b>
+        </span>
+      </div>
+
+      <div class="window-body">
+        <h1>admin dashboard</h1>
+
+        <nav>
+          <a href="index.html">home</a> |
+          <a href="recipes.html">recipes</a> |
+          <a href="tips.html">tips & tricks</a> |
+          <a href="go-tos.html">the good stuff</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="window admin-content">
+      <div class="titlebar">
+        <span>submission manager</span>
+      </div>
+
+      <div class="window-body">
+
+        <div id="admin-login-message">
+          <p>checking administrator access...</p>
+          <p>
+            <a href="account.html">sign in to your account</a>
+          </p>
+        </div>
+
+        <div id="admin-dashboard" class="admin-hidden">
+
+          <div class="admin-intro">
+            <p>
+              welcome! review submissions, make any edits,
+              and publish the good stuff.
+            </p>
+            <p>
+              signed in as <strong id="admin-email"></strong>
+              <button id="admin-logout" type="button">sign out</button>
+            </p>
+          </div>
+
+          <div id="admin-message" aria-live="polite"></div>
+
+          <div class="admin-tabs">
+            <button type="button" data-tab="pending">
+              pending <span id="pending-count">0</span>
+            </button>
+
+            <button type="button" data-tab="published">
+              published <span id="published-count">0</span>
+            </button>
+
+            <button type="button" data-tab="rejected">
+              rejected <span id="rejected-count">0</span>
+            </button>
+          </div>
+
+          <div id="admin-submissions-list">
+            <p>loading submissions...</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
