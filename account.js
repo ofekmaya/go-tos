@@ -193,15 +193,29 @@ async function loadFavorites(user) {
 
       if (item.type === "recipe" && item.itemId) {
         link.href = `recipe.html?id=${encodeURIComponent(item.itemId)}`;
+
       } else if (item.type === "tip" && item.itemId) {
         link.href = `tip.html?id=${encodeURIComponent(item.itemId)}`;
+
+      } else if (item.type === "other" && item.itemId) {
+        link.href = `go-to.html?id=${encodeURIComponent(item.itemId)}`;
+
       } else {
         link.href = "#";
       }
 
       const details = document.createElement("p");
+
+      let typeLabel = "GO-TO";
+
+      if (item.type === "recipe") {
+        typeLabel = "RECIPE";
+      } else if (item.type === "tip") {
+        typeLabel = "TIP";
+      }
+
       details.textContent =
-        `${item.type || "GO-TO"} / ${item.category || ""}`;
+        `${typeLabel} / ${item.category || ""}`;
 
       entry.appendChild(link);
       entry.appendChild(details);
@@ -225,7 +239,6 @@ loginForm.addEventListener("submit", async event => {
     const email = emailInput.value.trim();
     const password = passwordInput.value;
 
-    // End any anonymous session before signing into an existing account.
     if (auth.currentUser?.isAnonymous) {
       await signOut(auth);
     }
@@ -258,8 +271,6 @@ signupButton.addEventListener("click", async () => {
 
     showMessage("Creating your account...");
 
-    // Create a separate, permanent account.
-    // Anonymous submissions remain separate.
     if (auth.currentUser?.isAnonymous) {
       await signOut(auth);
     }
@@ -317,7 +328,6 @@ googleButton.addEventListener("click", async () => {
   try {
     showMessage("Opening Google sign-in...");
 
-    // End anonymous session before Google sign-in.
     if (auth.currentUser?.isAnonymous) {
       await signOut(auth);
     }
@@ -405,7 +415,6 @@ onAuthStateChanged(auth, async user => {
     }
 
   } else {
-    // Anonymous visitors see the account options, not a personal dashboard.
     loginForm.hidden = false;
     googleButton.hidden = false;
     signedInSection.hidden = true;
