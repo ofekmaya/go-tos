@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>go-to's — go-to's</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="go-tos.js"></script>
+</head>
+
+<body class="inner-page tips-page">
+  <main class="inner-desktop">
+
+    <header class="window inner-header">
+      <div class="titlebar">
+        <span>go-to's / the good stuff</span>
+        <span class="window-controls"><b>_</b><b>□</b><b>×</b></span>
+      </div>
+
+      <div class="masthead-inner">
+        <h1><a href="index.html">go-to's</a> / the good stuff</h1>
+      </div>
+
+      <nav class="inner-nav">
+        <a href="index.html">home</a>
+        <a href="recipes.html">recipes</a>
+        <a href="tips.html">tips & tricks</a>
+        <a href="go-tos.html">go-to's</a>
+        <a href="submit.html">submit</a>
+      </nav>
+    </header>
+
+    <section class="tips-intro">
+      <h2 class="page-heading">the good stuff</h2>
+      <p class="page-subtitle">
+        things we love, use, recommend, and can't stop talking about.
+      </p>
+    </section>
+
+    <div class="tips-search-window">
+      <label for="go-tos-search">SEARCH THE ARCHIVE</label>
+      <div class="tips-search-row">
+        <input
+          id="go-tos-search"
+          type="search"
+          placeholder="what are you looking for?"
+        >
+        <button id="go-tos-search-button" type="button">search</button>
+      </div>
+    </div>
+
+    <div class="tips-layout">
+
+      <aside class="window tips-sidebar">
+        <div class="titlebar">
+          <span>browse</span>
+          <span class="window-controls"><b>_</b><b>□</b><b>×</b></span>
+        </div>
+
+        <div class="tips-sidebar-body">
+          <div class="tips-sidebar-heading">BROWSE BY CATEGORY</div>
+
+          <div id="go-tos-categories">
+            <button class="active" data-category="all">all go-to's</button>
+          </div>
+
+          <div class="tips-sidebar-note">
+            <p>have a recommendation?</p>
+            <a href="submit.html">send it our way →</a>
+          </div>
+        </div>
+      </aside>
+
+      <div class="tips-main">
+
+        <div class="tips-results-heading">
+          <span id="go-tos-count">loading...</span>
+          <span>✳</span>
+        </div>
+
+        <div id="go-tos-list" class="tips-grid">
+          <p>loading go-to's...</p>
+        </div>
+
+        <p id="go-tos-empty" class="no-results" hidden>
+          nothing yet! try another search or category.
+        </p>
+
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <a href="index.html">back to go-to's</a>
+    </footer>
+
+  </main>
+</body>
+</html>
