@@ -9,8 +9,6 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
-    /* SUBMISSION CHOICES */
-
     .submit-choice-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -32,12 +30,10 @@
       font-family: inherit;
       cursor: pointer;
       box-shadow: 2px 2px 0 #ccc;
-      transition: transform 0.15s, box-shadow 0.15s;
     }
 
     .submit-choice:hover {
-      transform: translateY(-2px);
-      box-shadow: 3px 4px 0 #bbb;
+      background: #f5f3ef;
     }
 
     .submit-choice.active {
@@ -77,8 +73,6 @@
       text-decoration: underline;
     }
 
-    /* SELECTED FORM */
-
     .submit-form-panel {
       margin-top: 24px;
     }
@@ -88,23 +82,88 @@
     }
 
     .submit-form-panel .window-body {
-      padding: 15px;
+      padding: 16px;
     }
 
-    .submit-form-panel iframe {
-      display: block;
+    .submission-form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .submission-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .submission-field label {
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .submission-field input,
+    .submission-field textarea,
+    .submission-field select {
       width: 100%;
-      min-height: 1150px;
-      border: none;
-      background: white;
+      box-sizing: border-box;
+      padding: 9px;
+      border: 1px solid #999;
+      border-radius: 0;
+      background: #fff;
+      color: #222;
+      font-family: inherit;
+      font-size: 14px;
     }
 
-    .submit-form-note {
-      margin-bottom: 14px;
-      font-size: 12px;
+    .submission-field textarea {
+      min-height: 115px;
+      resize: vertical;
+      line-height: 1.5;
     }
 
-    /* SMALLER SCREENS */
+    .submission-field small {
+      font-size: 11px;
+      color: #666;
+      font-weight: normal;
+    }
+
+    .submit-button {
+      align-self: flex-start;
+      padding: 9px 16px;
+      border: 1px solid #888;
+      border-radius: 0;
+      background: #e5e5e5;
+      color: #222;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 #bbb;
+    }
+
+    .submit-button:hover {
+      background: #d8d8d8;
+    }
+
+    .submit-button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .submit-message {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .submit-message:empty {
+      display: none;
+    }
+
+    .required-note {
+      font-size: 11px;
+      color: #666;
+    }
 
     @media (max-width: 650px) {
       .submit-choice-grid {
@@ -115,10 +174,6 @@
       .submit-choice-body {
         padding: 12px;
       }
-
-      .submit-form-panel iframe {
-        min-height: 1250px;
-      }
     }
   </style>
 </head>
@@ -126,14 +181,10 @@
 <body class="inner-page">
   <main class="inner-desktop">
 
-    <!-- HEADER -->
-
     <header class="window inner-header">
       <div class="titlebar">
         <span>go-to's / submit</span>
-        <span class="window-controls">
-          <b>_</b><b>□</b><b>×</b>
-        </span>
+        <span class="window-controls"><b>_</b><b>□</b><b>×</b></span>
       </div>
 
       <div class="masthead-inner">
@@ -149,123 +200,61 @@
     </header>
 
 
-    <!-- INTRODUCTION -->
-
     <section class="window content-window">
       <div class="titlebar">
         <span>got something to share?</span>
-        <span class="window-controls">
-          <b>_</b><b>□</b><b>×</b>
-        </span>
+        <span class="window-controls"><b>_</b><b>□</b><b>×</b></span>
       </div>
 
       <div class="window-body">
         <h2>add to the archive</h2>
 
         <p>
-          have something you love to make, swear by using, exciting recommendation, or something
-          everyone should know about?
+          have something you love to make, swear by using, an
+          exciting recommendation, or something everyone should know about?
         </p>
 
-        <p class="tiny-note">
-          choose what you'd like to share:
-        </p>
-
-
-        <!-- THREE SUBMISSION CHOICES -->
+        <p class="tiny-note">choose what you'd like to share:</p>
 
         <div class="submit-choice-grid">
 
-          <!-- RECIPE -->
-
-          <button
-            type="button"
-            class="submit-choice"
-            data-form="recipe-form"
-            aria-expanded="false"
-          >
-            <span class="submit-choice-title">
-              ✿ add a recipe
-            </span>
-
+          <button type="button" class="submit-choice" data-form="recipe-form">
+            <span class="submit-choice-title">✿ add a recipe</span>
             <span class="submit-choice-body">
               <span class="submit-choice-description">
-               the tried-and-true ones. the dish you always bring
-               to potlucks. the thing you
-               make four times a week and somehow never get sick of.
-                the recipe you swear by, that's been handed down in your family,
-                something sentimental, sweet, luxurious, a treat.
-
-                <br><br>
-
-                maybe it's an elaborate sunday dinner, or maybe
-                it's how you zhuzh up a box of mac 'n' cheese or a
-                frozen trader joe's meal. it's a go-to for a
-                reason.
+                the tried-and-true ones. the dish you always bring
+                to potlucks. the thing you make four times a week
+                and somehow never get sick of. maybe it's an
+                elaborate sunday dinner, or maybe it's how you
+                zhuzh up a box of mac 'n' cheese.
               </span>
-
-              <span class="submit-choice-link">
-                submit a recipe →
-              </span>
+              <span class="submit-choice-link">submit a recipe →</span>
             </span>
           </button>
 
-
-          <!-- TIPS & TRICKS -->
-
-          <button
-            type="button"
-            class="submit-choice"
-            data-form="tips-form"
-            aria-expanded="false"
-          >
-            <span class="submit-choice-title">
-              ✎ tips & tricks
-            </span>
-
+          <button type="button" class="submit-choice" data-form="tips-form">
+            <span class="submit-choice-title">✎ tips & tricks</span>
             <span class="submit-choice-body">
               <span class="submit-choice-description">
-                things everyone should know but somehow maybe they dont.
-                how to store fresh herbs so they actually last. how to
-                get an oil stain out in a pinch. a supplement,
-                product, or household trick that changed your life. words of wisdom that changed your thinking.
-                the one trick for breaking a habit. 
-
-                <br><br>
-
-                big, small, practical or oddly specific.
+                things everyone should know but somehow maybe they
+                don't. how to store fresh herbs, get an oil stain
+                out, a product that changed your life, or a little
+                piece of wisdom.
               </span>
-
-              <span class="submit-choice-link">
-                submit a tip & trick →
-              </span>
+              <span class="submit-choice-link">submit a tip & trick →</span>
             </span>
           </button>
 
-
-          <!-- SOMETHING ELSE -->
-
-          <button
-            type="button"
-            class="submit-choice"
-            data-form="other-form"
-            aria-expanded="false"
-          >
-            <span class="submit-choice-title">
-              ♡ something else?
-            </span>
-
+          <button type="button" class="submit-choice" data-form="other-form">
+            <span class="submit-choice-title">♡ something else?</span>
             <span class="submit-choice-body">
               <span class="submit-choice-description">
                 favorite brands, clothing finds, beauty products,
-                travel recommendations, life advice, movies, books, music, weird website
-                or anything else you think your friends should know about
-
+                travel recommendations, life advice, movies, books,
+                music, weird websites, or anything else your friends
+                should know about.
               </span>
-
-              <span class="submit-choice-link">
-                submit something else →
-              </span>
+              <span class="submit-choice-link">submit something else →</span>
             </span>
           </button>
 
@@ -276,96 +265,180 @@
 
     <!-- RECIPE FORM -->
 
-    <section
-      class="window submit-form-panel"
-      id="recipe-form"
-      hidden
-    >
+    <section class="window submit-form-panel" id="recipe-form" hidden>
       <div class="titlebar">
         <span>✿ add a recipe</span>
-        <span class="window-controls">
-          <b>_</b><b>□</b><b>×</b>
-        </span>
+        <span class="window-controls"><b>_</b><b>□</b><b>×</b></span>
       </div>
 
       <div class="window-body">
+        <p class="required-note">* required fields</p>
 
-        <iframe
-          class="form-frame"
-          title="Submit a recipe"
-          loading="lazy"
-          data-src="https://docs.google.com/forms/d/e/1FAIpQLScTqsDBIbA0Kc9SJNQHy3f1_By5i_gQ-WoOoKYivf41hM2ZTA/viewform?usp=pp_url&entry.453921786=recipe&embedded=true">
-          Loading...
-        </iframe>
+        <form class="submission-form" id="recipe-submission-form">
+
+          <div class="submission-field">
+            <label for="recipe-submitter">your name *</label>
+            <input id="recipe-submitter" name="submittedBy" required maxlength="80">
+          </div>
+
+          <div class="submission-field">
+            <label for="recipe-name">recipe name *</label>
+            <input id="recipe-name" name="name" required maxlength="150">
+          </div>
+
+          <div class="submission-field">
+            <label for="recipe-category">what kind of recipe is it? *</label>
+            <select id="recipe-category" name="category" required>
+              <option value="">choose a category</option>
+              <option>Breakfast</option>
+              <option>Lunch</option>
+              <option>Dinner</option>
+              <option>Appetizer & snacks</option>
+              <option>Dessert</option>
+              <option>Drinks</option>
+              <option>Sauces & condiments</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="submission-field">
+            <label for="recipe-ingredients">ingredients *</label>
+            <small>one ingredient per line works best</small>
+            <textarea id="recipe-ingredients" name="ingredients" required></textarea>
+          </div>
+
+          <div class="submission-field">
+            <label for="recipe-instructions">instructions *</label>
+            <textarea id="recipe-instructions" name="instructions" required></textarea>
+          </div>
+
+          <div class="submission-field">
+            <label for="recipe-servings">servings</label>
+            <input id="recipe-servings" name="servings" maxlength="80">
+          </div>
+
+          <div class="submission-field">
+            <label for="recipe-notes">additional notes</label>
+            <textarea id="recipe-notes" name="notes"></textarea>
+          </div>
+
+          <button class="submit-button" type="submit">send recipe ♡</button>
+          <p class="submit-message" aria-live="polite"></p>
+
+        </form>
       </div>
     </section>
 
 
-    <!-- TIPS & TRICKS FORM -->
+    <!-- TIPS FORM -->
 
-    <section
-      class="window submit-form-panel"
-      id="tips-form"
-      hidden
-    >
+    <section class="window submit-form-panel" id="tips-form" hidden>
       <div class="titlebar">
         <span>✎ submit a tip & trick</span>
-        <span class="window-controls">
-          <b>_</b><b>□</b><b>×</b>
-        </span>
+        <span class="window-controls"><b>_</b><b>□</b><b>×</b></span>
       </div>
 
       <div class="window-body">
-        
+        <p class="required-note">* required fields</p>
 
-        <iframe
-          class="form-frame"
-          title="Submit a tip or trick"
-          loading="lazy"
-          data-src="https://docs.google.com/forms/d/e/1FAIpQLScTqsDBIbA0Kc9SJNQHy3f1_By5i_gQ-WoOoKYivf41hM2ZTA/viewform?usp=pp_url&entry.453921786=tips+%26+tricks&embedded=true">
-          Loading...
-        </iframe>
+        <form class="submission-form" id="tips-submission-form">
+
+          <div class="submission-field">
+            <label for="tips-submitter">your name *</label>
+            <input id="tips-submitter" name="submittedBy" required maxlength="80">
+          </div>
+
+          <div class="submission-field">
+            <label for="tips-name">what's your tip or trick? *</label>
+            <input id="tips-name" name="name" required maxlength="150">
+          </div>
+
+          <div class="submission-field">
+            <label for="tips-category">what kind of tip is it? *</label>
+            <select id="tips-category" name="category" required>
+              <option value="">choose a category</option>
+              <option>Home</option>
+              <option>Beauty & personal care</option>
+              <option>Health & wellness</option>
+              <option>Shopping & products</option>
+              <option>Clothing & style</option>
+              <option>Food & cooking</option>
+              <option>Travel</option>
+              <option>Life advice</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="submission-field">
+            <label for="tips-description">tell us about it *</label>
+            <textarea id="tips-description" name="description" required></textarea>
+          </div>
+
+          <button class="submit-button" type="submit">send tip ♡</button>
+          <p class="submit-message" aria-live="polite"></p>
+
+        </form>
       </div>
     </section>
 
 
     <!-- SOMETHING ELSE FORM -->
 
-    <section
-      class="window submit-form-panel"
-      id="other-form"
-      hidden
-    >
+    <section class="window submit-form-panel" id="other-form" hidden>
       <div class="titlebar">
-        <span>♡ something else?</span>
-        <span class="window-controls">
-          <b>_</b><b>□</b><b>×</b>
-        </span>
+        <span>♡ something else</span>
+        <span class="window-controls"><b>_</b><b>□</b><b>×</b></span>
       </div>
 
       <div class="window-body">
+        <p class="required-note">* required fields</p>
 
-        <iframe
-          class="form-frame"
-          title="Submit something else"
-          loading="lazy"
-          data-src="https://docs.google.com/forms/d/e/1FAIpQLScTqsDBIbA0Kc9SJNQHy3f1_By5i_gQ-WoOoKYivf41hM2ZTA/viewform?usp=pp_url&entry.453921786=something+else&embedded=true">
-          Loading...
-        </iframe>
+        <form class="submission-form" id="other-submission-form">
+
+          <div class="submission-field">
+            <label for="other-submitter">your name *</label>
+            <input id="other-submitter" name="submittedBy" required maxlength="80">
+          </div>
+
+          <div class="submission-field">
+            <label for="other-name">what are you sharing? *</label>
+            <input id="other-name" name="name" required maxlength="150">
+          </div>
+
+          <div class="submission-field">
+            <label for="other-category">what kind of thing is it? *</label>
+            <select id="other-category" name="category" required>
+              <option value="">choose a category</option>
+              <option>Brands & products</option>
+              <option>Clothing & vintage finds</option>
+              <option>Beauty</option>
+              <option>Travel</option>
+              <option>Books & movies</option>
+              <option>Music</option>
+              <option>Life advice</option>
+              <option>Websites & internet</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="submission-field">
+            <label for="other-description">tell us about it *</label>
+            <textarea id="other-description" name="description" required></textarea>
+          </div>
+
+          <button class="submit-button" type="submit">send it in ♡</button>
+          <p class="submit-message" aria-live="polite"></p>
+
+        </form>
       </div>
     </section>
 
-
-    <!-- FOOTER -->
 
     <footer class="site-footer">
       <a href="index.html">back to go-to's</a>
     </footer>
 
   </main>
-
-
-  <!-- FORM SELECTION SCRIPT -->
 
   <script>
     const choiceButtons = document.querySelectorAll(".submit-choice");
@@ -376,33 +449,16 @@
         const selectedFormId = button.dataset.form;
         const selectedPanel = document.getElementById(selectedFormId);
 
-        // Hide all forms and reset all buttons.
+        formPanels.forEach(panel => panel.hidden = true);
 
-        formPanels.forEach((panel) => {
-          panel.hidden = true;
-        });
-
-        choiceButtons.forEach((choice) => {
+        choiceButtons.forEach(choice => {
           choice.classList.remove("active");
           choice.setAttribute("aria-expanded", "false");
         });
 
-        // Show the selected form.
-
         selectedPanel.hidden = false;
-
         button.classList.add("active");
         button.setAttribute("aria-expanded", "true");
-
-        // Load the Google Form only when it is selected.
-
-        const iframe = selectedPanel.querySelector("iframe");
-
-        if (!iframe.src) {
-          iframe.src = iframe.dataset.src;
-        }
-
-        // Bring the selected form into view.
 
         selectedPanel.scrollIntoView({
           behavior: "smooth",
@@ -411,6 +467,8 @@
       });
     });
   </script>
+
+  <script type="module" src="submit.js"></script>
 
 </body>
 </html>
