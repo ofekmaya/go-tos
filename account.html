@@ -6,7 +6,90 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>my go-to's</title>
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    .account-dashboard {
+      margin-top: 22px;
+    }
+
+    .account-section {
+      margin-top: 22px;
+      padding-top: 15px;
+      border-top: 1px solid #ccc;
+    }
+
+    .account-section h2 {
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .account-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .account-entry {
+      padding: 12px;
+      border: 1px solid #ccc;
+      background: #fff;
+    }
+
+    .account-entry a {
+      font-weight: bold;
+    }
+
+    .account-entry p {
+      margin: 5px 0 0;
+      font-size: 12px;
+    }
+
+    .account-status {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 7px;
+      border: 1px solid #bbb;
+      font-size: 11px;
+      text-transform: lowercase;
+    }
+
+    .account-empty {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .account-divider {
+      margin: 18px 0;
+      text-align: center;
+    }
+
+    #account-message {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    #logout-button {
+      margin-top: 15px;
+    }
+
+    .account-content input {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      margin: 6px 0 14px;
+      padding: 8px;
+    }
+
+    .account-content label {
+      font-size: 13px;
+    }
+
+    .account-content button {
+      cursor: pointer;
+    }
+  </style>
 </head>
+
 <body>
 
   <header class="site-header">
@@ -15,47 +98,116 @@
 
   <main class="account-page">
     <section class="account-window">
+
       <div class="window-titlebar">
         my go-to's
       </div>
 
       <div class="account-content">
-        <h1>hi</h1>
-        <p>sign in or create an account to save your fave go-to's</p>
 
-        <form id="login-form">
-          <label for="email">email address</label>
-          <input type="email" id="email" required>
+        <h1>hi ♡</h1>
 
-          <label for="password">password</label>
-          <input type="password" id="password" required minlength="6">
+        <p>sign in or create an account to keep track of your fave go-to's and submissions.</p>
 
-          <button type="submit" id="login-button">sign in</button>
-          <button type="button" id="signup-button">create account</button>
-        </form>
-        
-        <button type="button" id="reset-button">forgot password? no problem.</button>
+        <!-- SIGN IN / CREATE ACCOUNT -->
 
-        <div class="account-divider">— or —</div>
+        <div id="auth-section">
 
-        <button type="button" id="google-button">
-          continue with google
-        </button>
+          <form id="login-form">
+
+            <label for="email">email address</label>
+            <input type="email" id="email" required>
+
+            <label for="password">password</label>
+            <input type="password" id="password" required minlength="6">
+
+            <button type="submit" id="login-button">sign in</button>
+
+            <button type="button" id="signup-button">
+              create account
+            </button>
+
+          </form>
+
+          <button type="button" id="reset-button">
+            forgot password? no problem.
+          </button>
+
+          <div class="account-divider">— or —</div>
+
+          <button type="button" id="google-button">
+            continue with google
+          </button>
+
+        </div>
+
+
+        <!-- ACCOUNT MESSAGE -->
 
         <p id="account-message" role="status"></p>
 
+
+        <!-- SIGNED-IN ACCOUNT -->
+
         <div id="signed-in-section" hidden>
-  <p id="user-email"></p>
 
-  <p id="verification-status"></p>
+          <p id="user-email"></p>
 
-  <button type="button" id="resend-verification-button" hidden>
-    resend verification email
-  </button>
+          <p id="verification-status"></p>
 
-  <button type="button" id="logout-button">sign out</button>
-</div>
+          <button
+            type="button"
+            id="resend-verification-button"
+            hidden
+          >
+            resend verification email
+          </button>
+
+
+          <!-- MY SUBMISSIONS -->
+
+          <section class="account-section">
+
+            <h2>my submissions ✎</h2>
+
+            <p class="account-empty">
+              everything you've shared with go-to's.
+            </p>
+
+            <div
+              id="my-submissions-list"
+              class="account-list"
+            ></div>
+
+          </section>
+
+
+          <!-- MY FAVORITES -->
+
+          <section class="account-section">
+
+            <h2>my favorites ♥</h2>
+
+            <p class="account-empty">
+              all your saved go-to's in one place.
+            </p>
+
+            <div
+              id="my-favorites-list"
+              class="account-list"
+            ></div>
+
+          </section>
+
+
+          <button type="button" id="logout-button">
+            sign out
+          </button>
+
+        </div>
+
       </div>
+
     </section>
   </main>
 
