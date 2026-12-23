@@ -2,17 +2,13 @@ import {
   collection,
   doc,
   getDoc,
-  getDocs,
-  query,
-  where
+  getDocs
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-// =========================================
-// SHARED HELPERS FOR ARCHIVE ITEMS
-// =========================================
+// shared helpers for recipes, tips & tricks, and recs
 
 export function escapeHTML(value) {
-  return String(value || "").replace(/[&<>"']/g, (character) => ({
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
@@ -21,16 +17,13 @@ export function escapeHTML(value) {
   })[character]);
 }
 
-export function getItemTitle(item, fallback = "Untitled") {
+export function getItemTitle(item, fallback = "untitled") {
   return item?.name || item?.title || fallback;
 }
 
 export function getItemDate(item) {
-  const candidate =
-    item?.publishedAt ||
-    item?.approvedAt ||
-    item?.submittedAt ||
-    item?.createdAt;
+  const candidate = item?.publishedAt || item?.approvedAt ||
+    item?.submittedAt || item?.createdAt;
 
   if (!candidate) return 0;
   if (typeof candidate.toMillis === "function") return candidate.toMillis();
@@ -51,125 +44,56 @@ export function getRecipeId(recipe) {
   ].join("|").toLowerCase();
 
   let hash = 0;
-
   for (let i = 0; i < original.length; i++) {
     hash = ((hash << 5) - hash) + original.charCodeAt(i);
     hash |= 0;
   }
 
-  const slug = original
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "")
-    .slice(0, 70);
+  const slug = original.replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "").slice(0, 70);
 
   return `${slug}-${Math.abs(hash).toString(36)}`;
 }
 
-// "other" items now live inside tips & tricks
+// keep the Firestore type "other" for compatibility; display it as "rec"
 export function normalizeType(type) {
-  return type === "recipe" ? "recipe" : "tip";
+  if (type === "recipe") return "recipe";
+  if (type === "tip") return "tip";
+  if (type === "other" || type === "rec") return "rec";
+  return "tip";
 }
 
-export function getItemKey(item) {
-  return [
-    normalizeType(item?.type),
-    getItemTitle(item, "").trim(),
-    (item?.category || "").trim(),
-    (item?.submittedBy || "").trim()
-  ].join("|").toLowerCase();
+export function getCategories(item) {
+  return String(item?.category || "")
+    .split(",")
+    .map(category => category.trim().toLowerCase())
+    .filter(Boolean);
 }
 
-function normalizeDoc(docSnap, source) {
+function normalizeDoc(docSnap) {
   const data = docSnap.data();
   return {
     ...data,
     id: docSnap.id,
-    source,
     displayType: normalizeType(data.type)
   };
 }
 
-// Load all live archive items from BOTH:
-// 1. `publishedItems` (legacy / manually copied / Cloud Function items)
-// 2. `submissions` where `status == "approved"` (direct approval in Firebase)
-// Deduplicates by doc id, submissionId, and normalized content key.
+// Public archive content is read from publishedItems.
+// Submissions remain private until an administrator publishes them.
 export async function loadPublishedItems(db) {
-  let publishedDocs = [];
-  let approvedSubmissionDocs = [];
+  const snapshot = await getDocs(collection(db, "publishedItems"));
+  const items = snapshot.docs.map(normalizeDoc);
 
-  try {
-    const publishedSnap = await getDocs(collection(db, "publishedItems"));
-    publishedDocs = publishedSnap.docs.map((snap) => normalizeDoc(snap, "published"));
-  } catch (error) {
-    console.warn("Could not read publishedItems:", error);
-  }
-
-  try {
-    const approvedQuery = query(
-      collection(db, "submissions"),
-      where("status", "==", "approved")
-    );
-    const approvedSnap = await getDocs(approvedQuery);
-    approvedSubmissionDocs = approvedSnap.docs.map((snap) =>
-      normalizeDoc(snap, "submission")
-    );
-  } catch (error) {
-    console.warn(
-      "Could not read approved submissions (check Firestore security rules for submissions where status == 'approved'):",
-      error
-    );
-  }
-
-  const combined = [];
-  const seenIds = new Set();
-  const seenSubmissionIds = new Set();
-  const seenKeys = new Set();
-
-  for (const item of [...publishedDocs, ...approvedSubmissionDocs]) {
-    const key = getItemKey(item);
-    const submissionId = item.submissionId || (item.source === "submission" ? item.id : null);
-
-    if (seenIds.has(item.id)) continue;
-    if (submissionId && seenSubmissionIds.has(submissionId)) continue;
-    if (key && seenKeys.has(key)) continue;
-
-    seenIds.add(item.id);
-    if (submissionId) seenSubmissionIds.add(submissionId);
-    if (key) seenKeys.add(key);
-
-    combined.push(item);
-  }
-
-  combined.sort((a, b) => getItemDate(b) - getItemDate(a));
-  return combined;
+  items.sort((a, b) => getItemDate(b) - getItemDate(a));
+  return items;
 }
 
-// Load a single live item by ID from `publishedItems` or approved `submissions`.
 export async function loadPublishedItemById(db, id) {
   if (!id) return null;
 
-  try {
-    const publishedSnap = await getDoc(doc(db, "publishedItems", id));
-    if (publishedSnap.exists()) {
-      return normalizeDoc(publishedSnap, "published");
-    }
-  } catch (error) {
-    console.warn("Could not check publishedItems for", id, error);
-  }
+  const snapshot = await getDoc(doc(db, "publishedItems", id));
+  if (!snapshot.exists()) return null;
 
-  try {
-    const submissionSnap = await getDoc(doc(db, "submissions", id));
-    if (submissionSnap.exists() && submissionSnap.data().status === "approved") {
-      return normalizeDoc(submissionSnap, "submission");
-    }
-  } catch (error) {
-    console.warn(
-      "Could not check approved submission for",
-      id,
-      "(check Firestore security rules):",
-      error
-    );
-  }
-
-  return null;
+  return normalizeDoc(snapshot);
 }

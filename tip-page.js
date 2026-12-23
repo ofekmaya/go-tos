@@ -84,7 +84,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       renderFavoriteButton();
     } catch (error) {
       console.error("Could not update favorite:", error);
-      alert("Sorry, we couldn't update your favorites. Please try again.");
+      alert("sorry, we couldn't update your favorites. please try again.");
     }
   }
 

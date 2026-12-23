@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   function getTitle(item) {
-    return item.name || item.title || "Untitled go-to";
+    return item.name || item.title || "untitled rec";
   }
 
   // =========================================
@@ -49,13 +49,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     if (!currentUser) {
       button.textContent = "♡ sign in to save";
-      button.title = "Sign in to save this go-to";
+      button.title = "sign in to save this rec";
       return;
     }
 
     button.textContent = isFavorite
       ? "♥ saved"
-      : "♡ save this go-to";
+      : "♡ save this rec";
 
     button.title = isFavorite
       ? "Remove from favorites"
@@ -99,7 +99,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     } catch (error) {
       console.error("Could not update favorite:", error);
 
-      alert("Sorry, we couldn't update your favorites. Please try again.");
+      alert("sorry, we couldn't update your favorites. please try again.");
     }
   }
 
@@ -109,6 +109,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   function renderItem() {
     if (!item) return;
+
+    document.title = `${getTitle(item)} — go-to's`;
 
     const categories = String(item.category || "")
       .split(",")
@@ -136,7 +138,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         <div class="tip-full-actions">
           <button type="button" id="go-to-favorite">
-            ♡ save this go-to
+            ♡ save this rec
           </button>
         </div>
 
@@ -154,7 +156,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   // =========================================
 
   if (!itemId) {
-    container.innerHTML = "<p>We couldn't find that go-to.</p>";
+    container.innerHTML = "<p>We couldn't find that rec.</p>";
     return;
   }
 
@@ -170,9 +172,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     if (
       !itemSnapshot.exists() ||
-      itemSnapshot.data().type !== "other"
+      !["other", "rec"].includes(itemSnapshot.data().type)
     ) {
-      container.innerHTML = "<p>This go-to couldn't be found.</p>";
+      container.innerHTML = "<p>this rec couldn't be found.</p>";
       return;
     }
 
@@ -188,10 +190,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     // =========================================
 
     onAuthStateChanged(auth, async user => {
-      currentUser = user;
+      currentUser = user && !user.isAnonymous ? user : null;
       isFavorite = false;
 
-      if (user) {
+      if (currentUser) {
         try {
           const favoriteRef = doc(
             db,
@@ -217,7 +219,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     console.error("Could not load go-to:", error);
 
     container.innerHTML = `
-      <p>Something went wrong loading this go-to. Please try again later.</p>
+      <p>something went wrong loading this rec. please try again later.</p>
     `;
   }
 

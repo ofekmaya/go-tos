@@ -3,21 +3,75 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=tips.html">
-  <title>redirecting — go-to's</title>
+  <title>recs — go-to's</title>
   <link rel="stylesheet" href="style.css">
-  <script>
-    window.location.replace("tips.html");
-  </script>
+  <script type="module" src="nav.js"></script>
+  <script type="module" src="go-tos.js"></script>
 </head>
-<body class="inner-page">
+<body class="inner-page tips-page">
   <main class="inner-desktop">
-    <section class="window">
-      <div class="titlebar"><span>go-to's</span></div>
+    <header class="window site-header">
+      <div class="titlebar"><span>go-to's / recs</span></div>
+      <div class="masthead-inner">
+        <h1><a href="index.html">go-to's</a></h1>
+        <p class="masthead-tagline">recs</p>
+      </div>
+      <nav class="inner-nav" aria-label="main navigation">
+        <a href="index.html">home</a>
+        <a href="recipes.html">recipes</a>
+        <a href="tips.html">tips &amp; tricks</a>
+        <a href="go-tos.html">recs</a>
+        <a href="submit.html">add your go-to</a>
+        <a href="account.html" id="account-nav">my account</a>
+        <a href="favorites.html" id="favorites-nav" hidden>favorites ♥</a>
+      </nav>
+    </header>
+
+    <section class="window content-window">
+      <div class="titlebar"><span>the rec shelf</span></div>
       <div class="window-body">
-        <p>this section has moved to <a href="tips.html">tips &amp; tricks</a>.</p>
+        <h2 class="page-heading">recs</h2>
+        <p class="page-subtitle">things worth knowing, trying, watching, reading, visiting, and sharing.</p>
+        <div class="tips-search-bar">
+          <label for="go-tos-search">search recs</label>
+          <div class="tips-search-row">
+            <input id="go-tos-search" type="search" placeholder="what are you looking for?">
+            <button id="go-tos-search-button" type="button" class="classic-button">search</button>
+          </div>
+        </div>
       </div>
     </section>
+
+    <div class="tips-layout">
+      <aside class="window tips-sidebar">
+        <div class="titlebar"><span>browse</span></div>
+        <div class="tips-sidebar-body">
+          <div class="tips-sidebar-heading">browse by category</div>
+          <div id="go-tos-categories">
+            <button type="button" class="active" data-category="all">all recs</button>
+          </div>
+          <div class="tips-sidebar-note">
+            <p>have a recommendation?</p>
+            <a href="submit.html">add a rec →</a>
+          </div>
+        </div>
+      </aside>
+
+      <div class="tips-main">
+        <div class="tips-results-heading">
+          <span id="go-tos-count">loading...</span>
+          <span>♡</span>
+        </div>
+        <div id="go-tos-list" class="tips-grid">
+          <p>loading recs...</p>
+        </div>
+        <p id="go-tos-empty" class="no-results" hidden>
+          nothing yet! try another search or category.
+        </p>
+      </div>
+    </div>
+
+    <footer class="site-footer"><a href="index.html">back to go-to's</a></footer>
   </main>
 </body>
 </html>

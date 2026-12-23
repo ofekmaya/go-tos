@@ -39,6 +39,7 @@ html {
 
 body {
   margin: 0;
+  text-transform: lowercase;
   color: var(--ink);
   font-family: Tahoma, Verdana, Arial, sans-serif;
   font-size: 13px;
@@ -432,7 +433,7 @@ textarea:focus {
 
 .home-tip-category {
   color: #77779b;
-  text-transform: uppercase;
+  text-transform: lowercase;
   letter-spacing: 0.5px;
   text-align: right;
 }
@@ -692,7 +693,7 @@ textarea:focus {
 .tip-window-category {
   color: #77779b;
   font-size: 10px;
-  text-transform: uppercase;
+  text-transform: lowercase;
   letter-spacing: 0.6px;
 }
 
@@ -824,7 +825,7 @@ textarea:focus {
   margin-bottom: 8px;
   color: #77779b;
   font-size: 10px;
-  text-transform: uppercase;
+  text-transform: lowercase;
   letter-spacing: 0.6px;
 }
 
@@ -1155,4 +1156,61 @@ textarea:focus {
   .recipe-page-heading .page-heading {
     font-size: 24px;
   }
+}
+
+
+/* item titles display in uppercase; interface labels stay lowercase */
+.recipe-title-link,
+.tip-window h3,
+.home-tip-card h3,
+.page-heading,
+.admin-card .titlebar {
+  text-transform: uppercase;
+}
+
+/* custom category fields */
+.custom-category-field {
+  padding: 10px;
+  border: 1px dotted #aaa;
+  background: #f7f6fb;
+}
+
+.custom-category-field small {
+  display: block;
+  margin-top: 5px;
+  color: #666;
+  font-size: 11px;
+}
+
+#go-tos-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#go-tos-categories button {
+  width: 100%;
+  text-align: left;
+  padding: 6px 9px;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid #c5c5d2;
+  border-radius: 0;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#go-tos-categories button:hover {
+  background: #e6ecf7;
+}
+
+#go-tos-categories button.active {
+  background: #d5e1f4;
+  border-color: #45618b;
+  font-weight: bold;
+}
+
+.recent-list a,
+.account-entry > a {
+  text-transform: uppercase;
 }

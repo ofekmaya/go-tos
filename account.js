@@ -86,9 +86,11 @@ function createSubmissionEntry(item) {
 
   if (item.status === "approved" && item.id) {
     const link = document.createElement("a");
-    link.href = isRecipe
+    link.href = item.type === "recipe"
       ? `recipe.html?id=${encodeURIComponent(item.id)}`
-      : `tip.html?id=${encodeURIComponent(item.id)}`;
+      : item.type === "tip"
+        ? `tip.html?id=${encodeURIComponent(item.id)}`
+        : `go-to.html?id=${encodeURIComponent(item.id)}`;
     link.textContent = titleText;
     entry.appendChild(link);
   } else {
@@ -97,7 +99,9 @@ function createSubmissionEntry(item) {
     entry.appendChild(heading);
   }
 
-  const typeLabel = isRecipe ? "RECIPE" : "TIP & TRICK";
+  const typeLabel = item.type === "recipe"
+    ? "recipe"
+    : item.type === "tip" ? "tip & trick" : "rec";
   const description = document.createElement("p");
   description.textContent =
     `${typeLabel} / ${item.category || "uncategorized"} · submitted by ${item.submittedBy || "anonymous"}`;
@@ -194,14 +198,18 @@ async function loadFavorites(user) {
 
       if (item.type === "recipe" && item.itemId) {
         link.href = `recipe.html?id=${encodeURIComponent(item.itemId)}`;
-      } else if (item.itemId) {
+      } else if (item.type === "tip" && item.itemId) {
         link.href = `tip.html?id=${encodeURIComponent(item.itemId)}`;
+      } else if (item.itemId) {
+        link.href = `go-to.html?id=${encodeURIComponent(item.itemId)}`;
       } else {
         link.href = "#";
       }
 
       const details = document.createElement("p");
-      const typeLabel = item.type === "recipe" ? "RECIPE" : "TIP & TRICK";
+      const typeLabel = item.type === "recipe"
+        ? "recipe"
+        : item.type === "tip" ? "tip & trick" : "rec";
       details.textContent = item.category
         ? `${typeLabel} / ${item.category}`
         : typeLabel;

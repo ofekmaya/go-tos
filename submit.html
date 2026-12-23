@@ -26,6 +26,7 @@
         <a href="index.html">home</a>
         <a href="recipes.html">recipes</a>
         <a href="tips.html">tips &amp; tricks</a>
+        <a href="go-tos.html">recs</a>
         <a href="submit.html">add your go-to</a>
         <a href="account.html" id="account-nav">my account</a>
         <a href="favorites.html" id="favorites-nav" hidden>favorites ♥</a>
@@ -83,15 +84,14 @@
           </button>
 
           <button type="button" class="submit-choice" data-form="other-form" aria-expanded="false">
-            <span class="submit-choice-title">♡ something else?</span>
+            <span class="submit-choice-title">♡ recs</span>
             <span class="submit-choice-body">
               <span class="submit-choice-description">
-                favorite brands, clothing finds, beauty products,
-                travel recommendations, books, movies, music, weird
-                websites, or anything else. these go in tips &amp; tricks
-                — and you can create your own category!
+                beauty and skincare favorites, travel recommendations,
+                clothing finds, books, movies, music, restaurants,
+                or anything else worth recommending.
               </span>
-              <span class="submit-choice-link">add to tips &amp; tricks →</span>
+              <span class="submit-choice-link">add a rec →</span>
             </span>
           </button>
 
@@ -126,15 +126,22 @@
             <label for="recipe-category">what kind of recipe is it? *</label>
             <select id="recipe-category" name="category" required>
               <option value="">choose a category</option>
-              <option>Breakfast</option>
-              <option>Lunch</option>
-              <option>Dinner</option>
-              <option>Appetizer &amp; snacks</option>
-              <option>Dessert</option>
-              <option>Drinks</option>
-              <option>Sauces &amp; condiments</option>
-              <option>Other</option>
+              <option value="entree">entree</option>
+              <option value="breakfast">breakfast</option>
+              <option value="salad">salad</option>
+              <option value="snack">snack</option>
+              <option value="drink">drink</option>
+              <option value="side dish">side dish</option>
+              <option value="dessert">dessert</option>
+              <option value="__custom__">+ create your own category...</option>
             </select>
+          </div>
+
+          <div class="submission-field custom-category-field" id="recipe-custom-category-wrap" hidden>
+            <label for="recipe-custom-category">new category name *</label>
+            <input id="recipe-custom-category" name="customCategory" maxlength="60"
+              placeholder="enter a category">
+            <small>your category will appear in the recipe filters</small>
           </div>
 
           <div class="submission-field">
@@ -192,15 +199,12 @@
             <label for="tips-category">what kind of tip is it? *</label>
             <select id="tips-category" name="category" required>
               <option value="">choose a category</option>
-              <option>Home</option>
-              <option>Beauty &amp; personal care</option>
-              <option>Health &amp; wellness</option>
-              <option>Shopping &amp; products</option>
-              <option>Clothing &amp; style</option>
-              <option>Food &amp; cooking</option>
-              <option>Travel</option>
-              <option>Life advice</option>
-              <option>Other</option>
+              <option value="kitchen wisdom">kitchen wisdom</option>
+              <option value="life hacks">life hacks</option>
+              <option value="diy">diy</option>
+              <option value="advice">advice</option>
+              <option value="personal care">personal care</option>
+              <option value="household things">household things</option>
               <option value="__custom__">+ create your own category...</option>
             </select>
           </div>
@@ -229,15 +233,15 @@
     </section>
 
 
-    <!-- SOMETHING ELSE FORM (posts to Tips & Tricks) -->
+    <!-- RECS FORM -->
 
     <section class="window submit-form-panel" id="other-form" hidden>
       <div class="titlebar">
-        <span>♡ something else (tips &amp; tricks)</span>
+        <span>♡ add a rec</span>
       </div>
 
       <div class="window-body">
-        <p class="required-note">* required fields · shared to tips &amp; tricks</p>
+        <p class="required-note">* required fields · shared to recs</p>
 
         <form class="submission-form" id="other-submission-form">
 
@@ -255,15 +259,19 @@
             <label for="other-category">category *</label>
             <select id="other-category" name="category" required>
               <option value="">choose a category</option>
-              <option>Brands &amp; products</option>
-              <option>Clothing &amp; vintage finds</option>
-              <option>Beauty</option>
-              <option>Travel</option>
-              <option>Books &amp; movies</option>
-              <option>Music</option>
-              <option>Life advice</option>
-              <option>Websites &amp; internet</option>
-              <option>Other</option>
+              <option value="beauty / skincare">beauty / skincare</option>
+              <option value="travel">travel</option>
+              <option value="fashion">fashion</option>
+              <option value="health">health</option>
+              <option value="websites">websites</option>
+              <option value="movies">movies</option>
+              <option value="music">music</option>
+              <option value="books">books</option>
+              <option value="tv shows">tv shows</option>
+              <option value="podcasts">podcasts</option>
+              <option value="activities">activities</option>
+              <option value="places">places</option>
+              <option value="restaurants">restaurants</option>
               <option value="__custom__">+ create your own category...</option>
             </select>
             <small>pick one above, or choose “+ create your own category...” to add a new one</small>
@@ -277,7 +285,7 @@
               maxlength="60"
               placeholder="e.g., podcasts, stationery, coffee shops..."
             >
-            <small>this will appear as its own category in tips &amp; tricks</small>
+            <small>this will appear as its own category in recs</small>
           </div>
 
           <div class="submission-field">
@@ -285,7 +293,7 @@
             <textarea id="other-description" name="description" required></textarea>
           </div>
 
-          <button class="submit-button classic-button" type="submit">add to tips &amp; tricks ♡</button>
+          <button class="submit-button classic-button" type="submit">send rec ♡</button>
           <p class="submit-message" aria-live="polite"></p>
 
         </form>

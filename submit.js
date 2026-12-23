@@ -9,99 +9,82 @@ import {
 
 const CUSTOM_CATEGORY_VALUE = "__custom__";
 
-// =========================================
-// CUSTOM CATEGORY TOGGLE & POPULATE
-// =========================================
-
 function setupCustomCategory(selectId, wrapperId, inputId) {
   const select = document.getElementById(selectId);
   const wrapper = document.getElementById(wrapperId);
   const input = document.getElementById(inputId);
-
   if (!select || !wrapper || !input) return;
 
-  const updateVisibility = () => {
+  const update = () => {
     const isCustom = select.value === CUSTOM_CATEGORY_VALUE;
     wrapper.hidden = !isCustom;
     input.required = isCustom;
-    if (!isCustom) {
-      input.value = "";
-    }
+    if (!isCustom) input.value = "";
   };
 
-  select.addEventListener("change", updateVisibility);
-  updateVisibility();
+  select.addEventListener("change", update);
+  update();
 }
 
 function getSelectedCategory(form, customInputId) {
-  const selectValue = form.querySelector("select[name='category']")?.value || "";
-  if (selectValue === CUSTOM_CATEGORY_VALUE) {
-    return (document.getElementById(customInputId)?.value || "").trim();
+  const value = form.querySelector("select[name='category']")?.value || "";
+  if (value === CUSTOM_CATEGORY_VALUE) {
+    return (document.getElementById(customInputId)?.value || "")
+      .trim().toLowerCase();
   }
-  return selectValue.trim();
+  return value.trim().toLowerCase();
 }
 
-async function populateExistingCategories() {
-  const selects = [
-    document.getElementById("tips-category"),
-    document.getElementById("other-category")
-  ].filter(Boolean);
-
-  if (!selects.length) return;
+async function addExistingCustomCategories(selectId, displayType, defaults) {
+  const select = document.getElementById(selectId);
+  if (!select) return;
 
   try {
     const items = await loadPublishedItems(db);
-    const tipCategories = new Set();
+    const categories = new Set(
+      items.filter(item => item.displayType === displayType)
+        .map(item => String(item.category || "").trim().toLowerCase())
+        .filter(category => category && !defaults.includes(category))
+    );
 
-    items
-      .filter((item) => item.displayType === "tip")
-      .forEach((item) => {
-        String(item.category || "")
-          .split(",")
-          .map((cat) => cat.trim())
-          .filter(Boolean)
-          .forEach((cat) => tipCategories.add(cat));
-      });
+    const customOption = Array.from(select.options)
+      .find(option => option.value === CUSTOM_CATEGORY_VALUE);
 
-    selects.forEach((select) => {
-      const existingValues = new Set(
-        Array.from(select.options).map((opt) => opt.value.toLowerCase())
-      );
-
-      const customOption = Array.from(select.options).find(
-        (opt) => opt.value === CUSTOM_CATEGORY_VALUE
-      );
-
-      Array.from(tipCategories)
-        .sort((a, b) => a.localeCompare(b))
-        .forEach((cat) => {
-          if (existingValues.has(cat.toLowerCase())) return;
-          const option = document.createElement("option");
-          option.value = cat;
-          option.textContent = cat;
-          if (customOption) {
-            select.insertBefore(option, customOption);
-          } else {
-            select.appendChild(option);
-          }
-          existingValues.add(cat.toLowerCase());
-        });
+    [...categories].sort().forEach(category => {
+      if (Array.from(select.options).some(option => option.value === category)) return;
+      const option = document.createElement("option");
+      option.value = category;
+      option.textContent = category;
+      if (customOption) select.insertBefore(option, customOption);
+      else select.appendChild(option);
     });
   } catch (error) {
-    console.warn("Could not load existing categories:", error);
+    console.warn("could not load existing categories:", error);
   }
 }
 
+const recipeCategories = [
+  "entree", "breakfast", "salad", "snack", "drink", "side dish", "dessert"
+];
+const tipCategories = [
+  "kitchen wisdom", "life hacks", "diy", "advice", "personal care", "household things"
+];
+const recCategories = [
+  "beauty / skincare", "travel", "fashion", "health", "websites", "movies",
+  "music", "books", "tv shows", "podcasts", "activities", "places", "restaurants"
+];
+
+setupCustomCategory("recipe-category", "recipe-custom-category-wrap", "recipe-custom-category");
 setupCustomCategory("tips-category", "tips-custom-category-wrap", "tips-custom-category");
 setupCustomCategory("other-category", "other-custom-category-wrap", "other-custom-category");
-populateExistingCategories();
+
+addExistingCustomCategories("recipe-category", "recipe", recipeCategories);
+addExistingCustomCategories("tips-category", "tip", tipCategories);
+addExistingCustomCategories("other-category", "rec", recCategories);
 
 
-// =========================================
-// SAVE SUBMISSION TO FIRESTORE
-// =========================================
-
-async function saveSubmission(type, data, form, defaultButtonText) {
+// save a submission to the private submissions collection
+async function saveSubmission(type, data, form, buttonText) {
   const button = form.querySelector(".submit-button");
   const message = form.querySelector(".submit-message");
 
@@ -110,12 +93,10 @@ async function saveSubmission(type, data, form, defaultButtonText) {
   message.textContent = "";
 
   try {
-    // Get the existing user or create an anonymous user.
     const user = await ensureUserSession();
 
-    // Save the submission to Firestore.
     await addDoc(collection(db, "submissions"), {
-      type: type,
+      type,
       ...data,
       userId: user.uid,
       status: "pending",
@@ -123,106 +104,89 @@ async function saveSubmission(type, data, form, defaultButtonText) {
     });
 
     message.textContent =
-      "thank you!! your go-to has been received and is awaiting approval ♡";
+      "thank you!! your submission has been received and is awaiting approval ♡";
 
     form.reset();
-
-    // Hide custom category field after reset
-    form.querySelectorAll(".custom-category-field").forEach((wrap) => {
-      wrap.hidden = true;
-      const input = wrap.querySelector("input");
+    form.querySelectorAll(".custom-category-field").forEach(wrapper => {
+      wrapper.hidden = true;
+      const input = wrapper.querySelector("input");
       if (input) input.required = false;
     });
-
   } catch (error) {
-    console.error("Submission error:", error);
+    console.error("submission error:", error);
     message.textContent =
       "oh no! something went wrong. please try again in a moment.";
   } finally {
     button.disabled = false;
-    button.textContent = defaultButtonText;
+    button.textContent = buttonText;
   }
 }
 
 
-// =========================================
-// RECIPE SUBMISSIONS
-// =========================================
-
+// recipes
 const recipeForm = document.getElementById("recipe-submission-form");
-
-recipeForm.addEventListener("submit", async (event) => {
+recipeForm?.addEventListener("submit", async event => {
   event.preventDefault();
-
   const formData = new FormData(recipeForm);
+  const category = getSelectedCategory(recipeForm, "recipe-custom-category");
 
-  const data = {
-    submittedBy: formData.get("submittedBy").trim(),
-    name: formData.get("name").trim(),
-    category: formData.get("category"),
-    ingredients: formData.get("ingredients").trim(),
-    instructions: formData.get("instructions").trim(),
-    servings: formData.get("servings").trim(),
-    notes: formData.get("notes").trim()
-  };
+  if (!category) {
+    recipeForm.querySelector(".submit-message").textContent =
+      "please choose or enter a category.";
+    return;
+  }
 
-  await saveSubmission("recipe", data, recipeForm, "send recipe ♡");
+  await saveSubmission("recipe", {
+    submittedBy: String(formData.get("submittedBy") || "").trim(),
+    name: String(formData.get("name") || "").trim(),
+    category,
+    ingredients: String(formData.get("ingredients") || "").trim(),
+    instructions: String(formData.get("instructions") || "").trim(),
+    servings: String(formData.get("servings") || "").trim(),
+    notes: String(formData.get("notes") || "").trim()
+  }, recipeForm, "send recipe ♡");
 });
 
 
-// =========================================
-// TIPS & TRICKS SUBMISSIONS
-// =========================================
-
+// tips & tricks
 const tipsForm = document.getElementById("tips-submission-form");
-
-tipsForm.addEventListener("submit", async (event) => {
+tipsForm?.addEventListener("submit", async event => {
   event.preventDefault();
-
   const formData = new FormData(tipsForm);
   const category = getSelectedCategory(tipsForm, "tips-custom-category");
 
   if (!category) {
-    const message = tipsForm.querySelector(".submit-message");
-    message.textContent = "please choose or enter a category.";
+    tipsForm.querySelector(".submit-message").textContent =
+      "please choose or enter a category.";
     return;
   }
 
-  const data = {
-    submittedBy: formData.get("submittedBy").trim(),
-    name: formData.get("name").trim(),
+  await saveSubmission("tip", {
+    submittedBy: String(formData.get("submittedBy") || "").trim(),
+    name: String(formData.get("name") || "").trim(),
     category,
-    description: formData.get("description").trim()
-  };
-
-  await saveSubmission("tip", data, tipsForm, "send tip ♡");
+    description: String(formData.get("description") || "").trim()
+  }, tipsForm, "send tip ♡");
 });
 
 
-// =========================================
-// SOMETHING ELSE -> TIPS & TRICKS (WITH CUSTOM CATEGORIES)
-// =========================================
-
+// recs (stored as type "other" for compatibility with existing Firestore content)
 const otherForm = document.getElementById("other-submission-form");
-
-otherForm.addEventListener("submit", async (event) => {
+otherForm?.addEventListener("submit", async event => {
   event.preventDefault();
-
   const formData = new FormData(otherForm);
   const category = getSelectedCategory(otherForm, "other-custom-category");
 
   if (!category) {
-    const message = otherForm.querySelector(".submit-message");
-    message.textContent = "please choose or create a category.";
+    otherForm.querySelector(".submit-message").textContent =
+      "please choose or create a category.";
     return;
   }
 
-  const data = {
-    submittedBy: formData.get("submittedBy").trim(),
-    name: formData.get("name").trim(),
+  await saveSubmission("other", {
+    submittedBy: String(formData.get("submittedBy") || "").trim(),
+    name: String(formData.get("name") || "").trim(),
     category,
-    description: formData.get("description").trim()
-  };
-
-  await saveSubmission("tip", data, otherForm, "add to tips & tricks ♡");
+    description: String(formData.get("description") || "").trim()
+  }, otherForm, "send rec ♡");
 });

@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (!list || !search || !filters || !count || !empty) return;
 
   let recipes = [];
-  let activeCategory = "All";
+  let activeCategory = "all";
   let currentUser = null;
   let authReady = false;
   let savedIds = new Set();
@@ -84,32 +84,28 @@ document.addEventListener("DOMContentLoaded", async () => {
   function renderCategories() {
     filters.innerHTML = "";
 
-    const categories = [
-      "All",
-      ...new Set(
-        recipes
-          .map(recipe => recipe.category)
-          .filter(Boolean)
-      )
+    const standardCategories = [
+      "entree", "breakfast", "salad", "snack",
+      "drink", "side dish", "dessert"
     ];
+
+    const customCategories = recipes
+      .map(recipe => String(recipe.category || "").trim().toLowerCase())
+      .filter(category => category && !standardCategories.includes(category));
+
+    const categories = ["all", ...standardCategories, ...new Set(customCategories)];
 
     categories.forEach(category => {
       const button = document.createElement("button");
-
       button.type = "button";
       button.textContent = category;
-
-      if (category === activeCategory) {
-        button.classList.add("active");
-      }
+      if (category === activeCategory) button.classList.add("active");
 
       button.addEventListener("click", () => {
         activeCategory = category;
-
         filters.querySelectorAll("button").forEach(item => {
           item.classList.toggle("active", item === button);
         });
-
         render();
       });
 
@@ -173,7 +169,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     } catch (error) {
       console.error("Could not update favorite:", error);
-      alert("Sorry, we couldn't update your favorites. Please try again.");
+      alert("sorry, we couldn't update your favorites. please try again.");
     } finally {
       button.disabled = false;
     }
@@ -188,8 +184,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const visible = recipes.filter(recipe => {
       const categoryMatch =
-        activeCategory === "All" ||
-        recipe.category === activeCategory;
+        activeCategory === "all" ||
+        String(recipe.category || "").trim().toLowerCase() === activeCategory;
 
       const searchable = [
         getItemTitle(recipe, ""),

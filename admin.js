@@ -45,12 +45,14 @@ onAuthStateChanged(auth, async (user) => {
     return;
   }
 
-  if ((user.email || "").toLowerCase() !== ADMIN_EMAIL) {
+  if ((user.email || "").toLowerCase() !== ADMIN_EMAIL || !user.emailVerified) {
     loginMessage.classList.remove("admin-hidden");
     dashboard.classList.add("admin-hidden");
 
     loginMessage.textContent =
-      "Sorry, this account does not have administrator access.";
+      (user.email || "").toLowerCase() === ADMIN_EMAIL
+        ? "please verify your administrator email address, then sign in again."
+        : "sorry, this account does not have administrator access.";
 
     return;
   }
@@ -181,7 +183,8 @@ function createSubmissionCard(item) {
 
   const titlebar = document.createElement("div");
   titlebar.className = "titlebar";
-  titlebar.textContent = `${item.type || "submission"} / ${item.name || "untitled"}`;
+  const typeLabel = item.type === "recipe" ? "recipe" : item.type === "tip" ? "tip" : "rec";
+  titlebar.textContent = `${typeLabel} / ${item.name || "untitled"}`;
 
   const body = document.createElement("div");
   body.className = "admin-card-body";
@@ -329,6 +332,7 @@ async function publishSubmission(submissionId, card) {
   }
 
   const edited = getEditedData(card, original);
+  edited.category = String(edited.category || "").trim().toLowerCase();
 
   if (!edited.name || !edited.category || !edited.submittedBy) {
     showMessage("please fill in the name, category, and submitter.", true);
@@ -420,7 +424,7 @@ async function publishSubmission(submissionId, card) {
 
 async function rejectSubmission(submissionId, card) {
   const confirmed = window.confirm(
-    "Are you sure you want to reject this submission?"
+    "are you sure you want to reject this submission?"
   );
 
   if (!confirmed) return;

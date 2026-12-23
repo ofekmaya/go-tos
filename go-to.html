@@ -3,23 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>redirecting — go-to's</title>
+  <title>rec — go-to's</title>
   <link rel="stylesheet" href="style.css">
-  <script>
-    const params = new URLSearchParams(window.location.search);
-    const id = params.get("id");
-    const target = id ? `tip.html?id=${encodeURIComponent(id)}` : "tips.html";
-    window.location.replace(target);
-  </script>
+  <script type="module" src="nav.js"></script>
+  <script type="module" src="go-to-page.js"></script>
 </head>
 <body class="inner-page">
   <main class="inner-desktop">
-    <section class="window">
-      <div class="titlebar"><span>go-to's</span></div>
+    <header class="window site-header">
+      <div class="titlebar"><span>go-to's / recs</span></div>
+      <div class="masthead-inner">
+        <h1><a href="index.html">go-to's</a></h1>
+        <p class="masthead-tagline">recs</p>
+      </div>
+      <nav class="inner-nav" aria-label="main navigation">
+        <a href="index.html">home</a>
+        <a href="recipes.html">recipes</a>
+        <a href="tips.html">tips &amp; tricks</a>
+        <a href="go-tos.html">recs</a>
+        <a href="submit.html">add your go-to</a>
+        <a href="account.html" id="account-nav">my account</a>
+        <a href="favorites.html" id="favorites-nav" hidden>favorites ♥</a>
+      </nav>
+    </header>
+
+    <section class="window content-window">
+      <div class="titlebar"><span>from the rec shelf</span></div>
       <div class="window-body">
-        <p>this item has moved to <a href="tips.html">tips &amp; tricks</a>.</p>
+        <p class="back-link"><a href="go-tos.html">← back to all recs</a></p>
+        <div id="go-to-page"><p>loading rec...</p></div>
       </div>
     </section>
+
+    <footer class="site-footer"><a href="index.html">back to go-to's</a></footer>
   </main>
 </body>
 </html>

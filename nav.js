@@ -10,6 +10,8 @@ const activeMap = {
   "recipe.html": "recipes.html",
   "tips.html": "tips.html",
   "tip.html": "tips.html",
+  "go-tos.html": "go-tos.html",
+  "go-to.html": "go-tos.html",
   "submit.html": "submit.html",
   "account.html": "account.html",
   "favorites.html": "favorites.html"
