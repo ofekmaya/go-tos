@@ -1665,3 +1665,19 @@ textarea:focus {
   }
 }
 
+.home-page .home-tips-window,
+.home-page .home-recs-window {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.home-page .home-tips-window {
+  grid-column: 1;
+}
+
+.home-page .home-recs-window {
+  grid-column: 2;
+}
+
