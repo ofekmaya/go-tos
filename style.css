@@ -1680,4 +1680,94 @@ textarea:focus {
 .home-page .home-recs-window {
   grid-column: 2;
 }
+/* Homepage layout */
+.home-page .home-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
 
+.home-page .home-main-grid {
+  display: contents;
+}
+
+/* Recently added recipes: wider left column */
+.home-page .home-recipes-window {
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+}
+
+/* What is this: narrower right column */
+.home-page .what-is-window {
+  grid-column: 2;
+  grid-row: 1;
+  width: 78%;
+  justify-self: end;
+  align-self: start;
+}
+
+/* Tips and recs: equal-width columns underneath */
+.home-page .home-tips-window {
+  grid-column: 1;
+  grid-row: 2;
+  width: 100%;
+  margin: 0;
+}
+
+.home-page .home-recs-window {
+  grid-column: 2;
+  grid-row: 2;
+  width: 100%;
+  margin: 28px 0 0;
+}
+
+/* Individual tips and recs: standalone cards */
+.home-page .home-tip-card {
+  display: block;
+  background: #fff;
+  border: 1px solid #c8c8c8;
+  border-left: 3px solid #8ba5bd;
+  box-shadow: none;
+  margin: 10px 0;
+  padding: 0;
+}
+
+.home-page .home-tip-card .titlebar {
+  background: transparent;
+  color: #333;
+  border: 0;
+  border-bottom: 1px dotted #ccc;
+  padding: 7px 10px;
+  min-height: 0;
+}
+
+.home-page .home-tip-card .window-body {
+  padding: 9px 10px;
+}
+
+.home-page .home-tip-card:nth-child(even) {
+  background: #f8f8f5;
+}
+
+/* Keep the layout responsive */
+@media (max-width: 650px) {
+  .home-page .home-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .home-page .home-recipes-window,
+  .home-page .what-is-window,
+  .home-page .home-tips-window,
+  .home-page .home-recs-window {
+    grid-column: 1;
+    grid-row: auto;
+    width: 100%;
+    margin: 0;
+  }
+
+  .home-page .what-is-window {
+    order: 0;
+  }
+}
