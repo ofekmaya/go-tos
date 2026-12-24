@@ -40,6 +40,17 @@ const resendVerificationButton = document.getElementById("resend-verification-bu
 const submissionsList = document.getElementById("my-submissions-list");
 const favoritesList = document.getElementById("my-favorites-list");
 
+// Normalize older content type labels when matching submissions to published items.
+function normalizeContentType(type) {
+  const value = String(type || "").trim().toLowerCase();
+  if (["recipe", "recipes"].includes(value)) return "recipe";
+  if (["tip", "tips", "trick", "tips & tricks"].includes(value)) return "tip";
+  if (["other", "rec", "recs", "go-to", "go-tos", "go-to's", "recommendation"].includes(value)) {
+    return "other";
+  }
+  return value;
+}
+
 // Display messages
 function showMessage(text) {
   message.textContent = text;
@@ -76,21 +87,21 @@ async function saveUserProfile(user) {
   );
 }
 
-// Create a submission entry
+// Create a submission entry. Approved items only link to a public page
+// when a matching publishedItems document actually exists.
 function createSubmissionEntry(item) {
   const entry = document.createElement("div");
   entry.className = "account-entry";
 
-  const titleText = item.name || item.title || "Untitled submission";
-  const isRecipe = item.type === "recipe";
+  const titleText = item.name || item.title || "untitled submission";
 
-  if (item.status === "approved" && item.id) {
+  if (item.status === "approved" && item.isPublished && item.publishedItemId) {
     const link = document.createElement("a");
     link.href = item.type === "recipe"
-      ? `recipe.html?id=${encodeURIComponent(item.id)}`
+      ? `recipe.html?id=${encodeURIComponent(item.publishedItemId)}`
       : item.type === "tip"
-        ? `tip.html?id=${encodeURIComponent(item.id)}`
-        : `go-to.html?id=${encodeURIComponent(item.id)}`;
+        ? `tip.html?id=${encodeURIComponent(item.publishedItemId)}`
+        : `go-to.html?id=${encodeURIComponent(item.publishedItemId)}`;
     link.textContent = titleText;
     entry.appendChild(link);
   } else {
@@ -102,14 +113,17 @@ function createSubmissionEntry(item) {
   const typeLabel = item.type === "recipe"
     ? "recipe"
     : item.type === "tip" ? "tip & trick" : "rec";
+
   const description = document.createElement("p");
   description.textContent =
     `${typeLabel} / ${item.category || "uncategorized"} · submitted by ${item.submittedBy || "anonymous"}`;
   entry.appendChild(description);
 
   let status = "awaiting approval";
-  if (item.status === "approved") {
-    status = "✓ approved";
+  if (item.status === "approved" && item.isPublished) {
+    status = "✓ published";
+  } else if (item.status === "approved") {
+    status = "approved · awaiting publication";
   } else if (item.status === "rejected") {
     status = "not published";
   }
@@ -132,7 +146,23 @@ async function loadSubmissions(user) {
       where("userId", "==", user.uid)
     );
 
-    const snapshot = await getDocs(submissionsQuery);
+    const [snapshot, publishedSnapshot] = await Promise.all([
+      getDocs(submissionsQuery),
+      getDocs(collection(db, "publishedItems"))
+    ]);
+
+    const publishedIds = new Map();
+    const publishedRecords = publishedSnapshot.docs.map(publishedDoc => ({
+      id: publishedDoc.id,
+      ...publishedDoc.data()
+    }));
+
+    publishedRecords.forEach(publishedItem => {
+      publishedIds.set(publishedItem.id, publishedItem.id);
+      if (publishedItem.submissionId) {
+        publishedIds.set(publishedItem.submissionId, publishedItem.id);
+      }
+    });
 
     submissionsList.innerHTML = "";
 
@@ -142,10 +172,40 @@ async function loadSubmissions(user) {
       return;
     }
 
-    const submissions = snapshot.docs.map(item => ({
-      id: item.id,
-      ...item.data()
-    }));
+    const submissions = snapshot.docs.map(item => {
+      const data = item.data();
+      let publishedItemId = publishedIds.get(item.id) || null;
+
+      // Support older published records that predate submissionId.
+      if (!publishedItemId && data.status === "approved") {
+        const signature = [
+          normalizeContentType(data.type),
+          data.name || data.title || "",
+          data.category || "",
+          data.submittedBy || ""
+        ].map(value => String(value).trim().toLowerCase()).join("|");
+
+        const match = publishedRecords.find(publishedItem => {
+          const publishedSignature = [
+            normalizeContentType(publishedItem.type),
+            publishedItem.name || publishedItem.title || "",
+            publishedItem.category || "",
+            publishedItem.submittedBy || ""
+          ].map(value => String(value).trim().toLowerCase()).join("|");
+
+          return publishedSignature === signature;
+        });
+
+        if (match) publishedItemId = match.id;
+      }
+
+      return {
+        id: item.id,
+        ...data,
+        isPublished: Boolean(publishedItemId),
+        publishedItemId
+      };
+    });
 
     submissions.sort((a, b) => {
       const dateA = a.submittedAt?.toMillis?.() || 0;

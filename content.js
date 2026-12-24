@@ -57,10 +57,16 @@ export function getRecipeId(recipe) {
 
 // keep the Firestore type "other" for compatibility; display it as "rec"
 export function normalizeType(type) {
-  if (type === "recipe") return "recipe";
-  if (type === "tip") return "tip";
-  if (type === "other" || type === "rec") return "rec";
-  return "tip";
+  const value = String(type || "").trim().toLowerCase();
+
+  if (["recipe", "recipes"].includes(value)) return "recipe";
+  if (["tip", "tips", "trick", "tips & tricks"].includes(value)) return "tip";
+  if (["other", "rec", "recs", "go-to", "go-tos", "go-to's", "recommendation"].includes(value)) {
+    return "rec";
+  }
+
+  // Unknown types should not silently appear in the tips directory.
+  return null;
 }
 
 export function getCategories(item) {

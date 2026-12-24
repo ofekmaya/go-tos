@@ -39,8 +39,15 @@ document.addEventListener("DOMContentLoaded", async () => {
   // =========================================
 
   async function loadRecipes() {
-    const allItems = await loadPublishedItems(db);
-    const publishedRecipes = allItems.filter(item => item.displayType === "recipe");
+    let publishedRecipes = [];
+
+    try {
+      const allItems = await loadPublishedItems(db);
+      publishedRecipes = allItems.filter(item => item.displayType === "recipe");
+    } catch (error) {
+      // Keep the 57 locally bundled recipes available even if Firestore is unavailable.
+      console.error("Could not load newly published recipes; showing the local recipe archive:", error);
+    }
 
     const existingKeys = new Set(
       existingRecipes.map(recipe =>
