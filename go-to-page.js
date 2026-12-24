@@ -132,6 +132,20 @@ document.addEventListener("DOMContentLoaded", async () => {
           shared by ${escapeHTML(item.submittedBy || "a friend")}
         </p>
 
+        ${item.photoURL
+          ? `
+            <div class="rec-photo-section">
+              <img
+                class="rec-submitted-photo"
+                src="${escapeHTML(item.photoURL)}"
+                alt="${escapeHTML(getTitle(item))}"
+                loading="lazy"
+              >
+            </div>
+          `
+          : ""
+        }
+
         <div class="tip-full-description">
           ${escapeHTML(item.description || "No description provided.")}
         </div>
