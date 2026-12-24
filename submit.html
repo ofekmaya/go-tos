@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -98,7 +99,9 @@
         </div>
       </div>
     </section>
-<!-- RECIPE FORM -->
+
+
+    <!-- RECIPE FORM -->
 
     <section class="window submit-form-panel" id="recipe-form" hidden>
       <div class="titlebar">
@@ -163,6 +166,17 @@
             <textarea id="recipe-notes" name="notes"></textarea>
           </div>
 
+          <div class="submission-field">
+            <label for="recipe-photo">add a photo (optional)</label>
+            <input
+              id="recipe-photo"
+              name="photo"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+            >
+            <small>jpg, png, webp, or gif · max 5 MB</small>
+          </div>
+
           <button class="submit-button classic-button" type="submit">send recipe</button>
           <p class="submit-message" aria-live="polite"></p>
 
@@ -221,6 +235,17 @@
           <div class="submission-field">
             <label for="tips-description">tell us about it (required)</label>
             <textarea id="tips-description" name="description" required></textarea>
+          </div>
+
+          <div class="submission-field">
+            <label for="tips-photo">add a photo (optional)</label>
+            <input
+              id="tips-photo"
+              name="photo"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+            >
+            <small>jpg, png, webp, or gif · max 5 MB</small>
           </div>
 
           <button class="submit-button classic-button" type="submit">send tip</button>
@@ -291,6 +316,17 @@
             <textarea id="other-description" name="description" required></textarea>
           </div>
 
+          <div class="submission-field">
+            <label for="other-photo">add a photo (optional)</label>
+            <input
+              id="other-photo"
+              name="photo"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+            >
+            <small>jpg, png, webp, or gif · max 5 MB</small>
+          </div>
+
           <button class="submit-button classic-button" type="submit">send rec</button>
           <p class="submit-message" aria-live="polite"></p>
 
@@ -313,7 +349,9 @@
         const selectedFormId = button.dataset.form;
         const selectedPanel = document.getElementById(selectedFormId);
 
-        formPanels.forEach(panel => { panel.hidden = true; });
+        formPanels.forEach(panel => {
+          panel.hidden = true;
+        });
 
         choiceButtons.forEach(choice => {
           choice.classList.remove("active");
