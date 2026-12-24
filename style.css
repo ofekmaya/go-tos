@@ -1521,3 +1521,147 @@ textarea:focus {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* =========================================
+   HOMEPAGE — NEW STAGGERED LAYOUT
+========================================= */
+
+/* Give the homepage more room while remaining responsive */
+.home-page .desktop {
+  width: min(1120px, calc(100% - 32px));
+  margin: 24px auto 32px;
+}
+
+/* Use one shared grid for all homepage windows */
+.home-page .home-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "about recipes"
+    "tips recs"
+    "directory .";
+  column-gap: 28px;
+  row-gap: 0;
+  align-items: start;
+}
+
+/* Allow the individual windows to sit in the shared grid */
+.home-page .home-main-grid {
+  display: contents;
+}
+
+/* What is this — upper left */
+.home-page .what-is-window {
+  grid-area: about;
+  width: 92%;
+  justify-self: start;
+  align-self: start;
+  margin-top: 0;
+}
+
+.home-page .what-is-window .window-body {
+  padding: 15px 17px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Recipes — upper right */
+.home-page .home-recipes-window {
+  grid-area: recipes;
+  width: 92%;
+  justify-self: end;
+  margin-top: 0;
+}
+
+/* Tips — second row, left */
+.home-page .home-tips-window {
+  grid-area: tips;
+  width: 100%;
+  justify-self: start;
+  margin-top: 0;
+}
+
+/* Recs — second row, right */
+.home-page .home-recs-window {
+  grid-area: recs;
+  width: 100%;
+  justify-self: end;
+  margin-top: 24px;
+}
+
+/* Check it out — third row, left */
+.home-page .directory-window {
+  grid-area: directory;
+  width: 92%;
+  justify-self: start;
+  margin-top: 0;
+}
+
+/* Keep the recent tip and rec cards individually stacked */
+.home-page .home-tips-grid {
+  grid-template-columns: 1fr;
+}
+
+/* Keep the staggered card effect */
+.home-page .home-tip-card:nth-child(2n) {
+  margin-left: 18px;
+}
+
+.home-page .home-tip-card:nth-child(3n) {
+  margin-right: 12px;
+}
+
+/* Check it out links */
+.home-page .directory-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Keep the admin note exactly as before */
+.home-page .home-feedback-window {
+  width: auto;
+  max-width: 760px;
+  margin: 26px auto 18px;
+}
+
+/* Tablet and mobile */
+@media (max-width: 760px) {
+  .home-page .desktop {
+    width: calc(100% - 28px);
+  }
+
+  .home-page .home-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "about"
+      "recipes"
+      "tips"
+      "recs"
+      "directory";
+    column-gap: 0;
+  }
+
+  .home-page .what-is-window,
+  .home-page .home-recipes-window,
+  .home-page .home-tips-window,
+  .home-page .home-recs-window,
+  .home-page .directory-window {
+    width: 100%;
+    justify-self: stretch;
+    margin-top: 0;
+  }
+
+  .home-page .home-tip-card:nth-child(2n) {
+    margin-left: 0;
+  }
+
+  .home-page .home-tip-card:nth-child(3n) {
+    margin-right: 0;
+  }
+
+  .home-page .directory-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
