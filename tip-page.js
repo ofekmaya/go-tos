@@ -1,3 +1,4 @@
+
 import {
   doc,
   getDoc,
@@ -117,6 +118,20 @@ document.addEventListener("DOMContentLoaded", async () => {
         <p class="tip-full-byline">
           shared by ${escapeHTML(tip.submittedBy || "a friend")}
         </p>
+
+        ${tip.photoURL
+          ? `
+            <div class="tip-photo-section">
+              <img
+                class="tip-submitted-photo"
+                src="${escapeHTML(tip.photoURL)}"
+                alt="${escapeHTML(title)}"
+                loading="lazy"
+              >
+            </div>
+          `
+          : ""
+        }
 
         <div class="tip-full-description">
           ${escapeHTML(tip.description || "No description provided.")}
