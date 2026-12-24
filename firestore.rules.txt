@@ -1,0 +1,103 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == "ofek.maya@gmail.com"
+        && request.auth.token.email_verified == true;
+    }
+
+    // Public website content. Only the verified admin can publish or edit it.
+    match /publishedItems/{itemId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Private user profiles and favorites.
+    match /users/{userId} {
+      allow read, write: if request.auth != null
+                         && request.auth.uid == userId;
+
+      match /favorites/{itemId} {
+        allow read, write: if request.auth != null
+                           && request.auth.uid == userId;
+      }
+    }
+
+    // Submissions are private until published by the admin.
+    match /submissions/{submissionId} {
+      allow read: if isAdmin()
+        || (
+          request.auth != null
+          && resource.data.userId == request.auth.uid
+        );
+
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly([
+          "type", "submittedBy", "name", "category",
+          "ingredients", "instructions", "servings", "notes",
+          "description", "userId", "status", "submittedAt"
+        ])
+        && request.resource.data.keys().hasAll([
+          "type", "submittedBy", "name", "category",
+          "userId", "status", "submittedAt"
+        ])
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == "pending"
+        && request.resource.data.submittedAt == request.time
+        && request.resource.data.submittedBy is string
+        && request.resource.data.name is string
+        && request.resource.data.category is string
+        && (
+          (
+            request.resource.data.type == "recipe"
+            && request.resource.data.keys().hasAll([
+              "ingredients", "instructions"
+            ])
+            && request.resource.data.ingredients is string
+            && request.resource.data.instructions is string
+          )
+          ||
+          (
+            request.resource.data.type == "tip"
+            && request.resource.data.keys().hasAll(["description"])
+            && request.resource.data.description is string
+          )
+          ||
+          (
+            request.resource.data.type == "other"
+            && request.resource.data.keys().hasAll(["description"])
+            && request.resource.data.description is string
+          )
+        );
+
+      allow update: if isAdmin();
+      allow delete: if false;
+    }
+
+    // Private ideas, feedback, and bug reports sent to the site admin.
+    match /siteFeedback/{feedbackId} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly([
+          "submittedBy", "message", "userId", "submittedAt"
+        ])
+        && request.resource.data.keys().hasAll([
+          "message", "userId", "submittedAt"
+        ])
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 5000
+        && request.resource.data.submittedAt == request.time
+        && (!("submittedBy" in request.resource.data)
+          || request.resource.data.submittedBy is string);
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /contributors/{contributorId} {
+      allow read, write: if false;
+    }
+  }
+}

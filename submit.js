@@ -125,50 +125,6 @@ async function saveSubmission(type, data, form, buttonText) {
 
 // recipes
 const recipeForm = document.getElementById("recipe-submission-form");
-
-const instructionsField = document.getElementById("recipe-instructions");
-
-instructionsField?.addEventListener("keydown", event => {
-  if (event.key !== "Enter" || event.shiftKey) return;
-
-  const field = instructionsField;
-  const value = field.value;
-  const cursor = field.selectionStart;
-
-  const lineStart = value.lastIndexOf("\n", cursor - 1) + 1;
-  const lineEnd = value.indexOf("\n", cursor);
-  const currentLineEnd = lineEnd === -1 ? value.length : lineEnd;
-
-  let currentLine = value.slice(lineStart, currentLineEnd);
-
-  // Determine the current step number.
-  const match = currentLine.match(/^\s*(\d+)\.\s*/);
-  let currentNumber;
-
-  if (match) {
-    currentNumber = Number(match[1]);
-  } else {
-    const previousLines = value.slice(0, lineStart)
-      .split("\n")
-      .filter(line => line.trim());
-
-    currentNumber = previousLines.length + 1;
-
-    currentLine = `${currentNumber}. ${currentLine}`;
-  }
-
-  event.preventDefault();
-
-  const prefix = `${currentNumber + 1}. `;
-  const before = value.slice(0, lineStart);
-  const after = value.slice(currentLineEnd);
-
-  field.value = `${before}${currentLine}\n${prefix}${after}`;
-
-  const newCursor = lineStart + currentLine.length + 1 + prefix.length;
-  field.setSelectionRange(newCursor, newCursor);
-});
-
 recipeForm?.addEventListener("submit", async event => {
   event.preventDefault();
   const formData = new FormData(recipeForm);
@@ -233,4 +189,35 @@ otherForm?.addEventListener("submit", async event => {
     category,
     description: String(formData.get("description") || "").trim()
   }, otherForm, "send rec ♡");
+});
+
+
+// private website ideas, feedback, and bug reports
+const feedbackForm = document.getElementById("feedback-submission-form");
+feedbackForm?.addEventListener("submit", async event => {
+  event.preventDefault();
+  const formData = new FormData(feedbackForm);
+  const button = feedbackForm.querySelector(".submit-button");
+  const message = feedbackForm.querySelector(".submit-message");
+  button.disabled = true;
+  button.textContent = "sending... ♡";
+  message.textContent = "";
+
+  try {
+    const user = await ensureUserSession();
+    await addDoc(collection(db, "siteFeedback"), {
+      submittedBy: String(formData.get("submittedBy") || "").trim(),
+      message: String(formData.get("message") || "").trim(),
+      userId: user.uid,
+      submittedAt: serverTimestamp()
+    });
+    message.textContent = "thank you!! your note went straight to the site admin ♡";
+    feedbackForm.reset();
+  } catch (error) {
+    console.error("feedback submission error:", error);
+    message.textContent = "oh no! something went wrong. please try again in a moment.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "send to admin ♡";
+  }
 });

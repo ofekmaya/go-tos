@@ -353,6 +353,41 @@ textarea:focus {
   line-height: 1;
 }
 
+/* Homepage: staggered archive windows with a small about column */
+.home-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(190px, 0.9fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.home-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.home-recipes-window { grid-column: 1 / -1; }
+.home-tips-window { grid-column: 1; }
+.home-recs-window { grid-column: 2; margin-top: 26px; }
+.directory-window { grid-column: 1; }
+
+.what-is-window {
+  position: sticky;
+  top: 16px;
+  margin-top: 0;
+}
+
+.what-is-window .window-body {
+  padding: 13px 14px;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.what-is-window p { margin: 0 0 12px; }
+.what-is-window p:last-child { margin-bottom: 0; }
+
 /* Homepage: recently added tips */
 
 .home-tips-grid {
@@ -1109,6 +1144,21 @@ textarea:focus {
 -------------------------------------------------- */
 
 @media (max-width: 720px) {
+  .home-layout,
+  .home-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-recipes-window,
+  .home-tips-window,
+  .home-recs-window,
+  .directory-window {
+    grid-column: 1;
+    margin-top: 0;
+  }
+
+  .what-is-window { position: static; }
+
   .submit-choice-grid {
     grid-template-columns: 1fr;
   }

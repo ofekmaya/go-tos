@@ -35,74 +35,54 @@
       </nav>
     </header>
 
-    <section class="window recent-window">
-      <div class="titlebar">
-        <span>recently added recipes</span>
+    <div class="home-layout">
+      <div class="home-main-grid">
+        <section class="window recent-window home-recipes-window">
+          <div class="titlebar"><span>recently added recipes</span></div>
+          <div class="window-body">
+            <ul id="recent-list" class="recent-list"><li>loading...</li></ul>
+            <p class="tiny-note">[ <a href="recipes.html">see all recipes</a> ]</p>
+          </div>
+        </section>
+
+        <section class="window home-tips-window">
+          <div class="titlebar"><span>recently added tips &amp; tricks</span></div>
+          <div class="window-body">
+            <div id="home-tips-list" class="home-tips-grid"><p>loading...</p></div>
+            <p class="tiny-note">[ <a href="tips.html">see all tips &amp; tricks</a> ]</p>
+          </div>
+        </section>
+
+        <section class="window home-recs-window">
+          <div class="titlebar"><span>recently added recs</span></div>
+          <div class="window-body">
+            <div id="home-recs-list" class="home-tips-grid"><p>loading...</p></div>
+            <p class="tiny-note">[ <a href="go-tos.html">see all recs</a> ]</p>
+          </div>
+        </section>
+
+        <nav class="window directory-window" aria-label="browse go-to's">
+          <div class="titlebar"><span>check it out</span></div>
+          <div class="window-body directory-grid">
+            <a href="recipes.html"><span class="link-icon">✿</span> recipes</a>
+            <a href="tips.html"><span class="link-icon">✎</span> tips &amp; tricks</a>
+            <a href="go-tos.html"><span class="link-icon">♡</span> recs</a>
+            <a href="submit.html"><span class="link-icon">＋</span> add your go-to</a>
+          </div>
+        </nav>
       </div>
 
-      <div class="window-body">
-        <ul id="recent-list" class="recent-list">
-          <li>loading...</li>
-        </ul>
-
-        <p class="tiny-note">
-          [ <a href="recipes.html">see all recipes</a> ]
-        </p>
-      </div>
-    </section>
-
-    <section class="window home-tips-window">
-      <div class="titlebar">
-        <span>recently added tips &amp; tricks</span>
-      </div>
-
-      <div class="window-body">
-        <div id="home-tips-list" class="home-tips-grid">
-          <p>loading...</p>
+      <aside class="window what-is-window">
+        <div class="titlebar"><span>what is this</span></div>
+        <div class="window-body">
+          <p>though we have at our fingertips search engines, instagram, ads, tv, whatever, the best knowledge and growth i've accumulated has been from my friends.</p>
+          <p>in an effort to continue to collect and share this knowledge, go-to's was born.</p>
+          <p>sure, there are other similar websites like perfectly imperfect and rec leagues, but the purpose of go-to's is to stay small in our community: vetted tips and recs, tried-and-true recipes.</p>
+          <p>a place to “gate-open” without targeted ads, sponsored posts, ai overviews, algorithms, what-have-you.</p>
+          <p>so please flip through. share everything you've got. share with your trusted community.</p>
         </div>
-
-        <p class="tiny-note">
-          [ <a href="tips.html">see all tips &amp; tricks</a> ]
-        </p>
-      </div>
-    </section>
-
-
-    <section class="window home-recs-window">
-      <div class="titlebar">
-        <span>recently added recs</span>
-      </div>
-      <div class="window-body">
-        <div id="home-recs-list" class="home-tips-grid">
-          <p>loading...</p>
-        </div>
-        <p class="tiny-note">[ <a href="go-tos.html">see all recs</a> ]</p>
-      </div>
-    </section>
-
-    <nav class="window directory-window" aria-label="browse go-to's">
-      <div class="titlebar">
-        <span>check it out</span>
-      </div>
-
-      <div class="window-body directory-grid">
-        <a href="recipes.html">
-          <span class="link-icon">✿</span> recipes
-        </a>
-
-        <a href="tips.html">
-          <span class="link-icon">✎</span> tips &amp; tricks
-        </a>
-
-        <a href="go-tos.html">
-          <span class="link-icon">♡</span> recs
-        </a>
-
-        <a href="submit.html">
-          <span class="link-icon">＋</span> add your go-to
-        </a>
-      </div>
-    </nav>
+      </aside>
+    </div>
 
     <footer class="home-footer">
       no algos, no ads, no sponsors. just sharing our go-to's

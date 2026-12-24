@@ -26,9 +26,11 @@ const pendingCount = document.getElementById("pending-count");
 const publishedCount = document.getElementById("published-count");
 const rejectedCount = document.getElementById("rejected-count");
 const unpublishedCount = document.getElementById("unpublished-count");
+const feedbackCount = document.getElementById("feedback-count");
 
 let allSubmissions = [];
 let publishedItems = [];
+let allFeedback = [];
 let activeTab = "pending";
 
 function getDate(timestamp) {
@@ -94,15 +96,17 @@ function updateCounts() {
   publishedCount.textContent = approved.length;
   rejectedCount.textContent = rejected;
   if (unpublishedCount) unpublishedCount.textContent = notYetPublished;
+  if (feedbackCount) feedbackCount.textContent = allFeedback.length;
 }
 
 async function loadSubmissions() {
   submissionsList.textContent = "loading submissions...";
 
   try {
-    const [submissionSnapshot, publishedSnapshot] = await Promise.all([
+    const [submissionSnapshot, publishedSnapshot, feedbackSnapshot] = await Promise.all([
       getDocs(collection(db, "submissions")),
-      getDocs(collection(db, "publishedItems"))
+      getDocs(collection(db, "publishedItems")),
+      getDocs(collection(db, "siteFeedback"))
     ]);
 
     allSubmissions = submissionSnapshot.docs.map(document => ({
@@ -114,6 +118,12 @@ async function loadSubmissions() {
       id: document.id,
       ...document.data()
     }));
+
+    allFeedback = feedbackSnapshot.docs.map(document => ({
+      id: document.id,
+      ...document.data()
+    }));
+    allFeedback.sort((a, b) => getDate(b.submittedAt) - getDate(a.submittedAt));
 
     allSubmissions.sort((a, b) => getDate(b.submittedAt) - getDate(a.submittedAt));
 
@@ -128,6 +138,34 @@ async function loadSubmissions() {
 
 function renderSubmissions() {
   submissionsList.replaceChildren();
+
+  if (activeTab === "feedback") {
+    if (!allFeedback.length) {
+      submissionsList.textContent = "no ideas or feedback yet.";
+      return;
+    }
+    allFeedback.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "admin-card";
+      const titlebar = document.createElement("div");
+      titlebar.className = "titlebar";
+      titlebar.textContent = "site feedback / private note";
+      const body = document.createElement("div");
+      body.className = "admin-card-body";
+      const meta = document.createElement("p");
+      meta.className = "admin-meta";
+      const date = getDate(item.submittedAt);
+      meta.textContent = `from ${item.submittedBy || "anonymous"}` +
+        (date ? ` · ${new Date(date).toLocaleDateString()}` : "");
+      const message = document.createElement("p");
+      message.style.whiteSpace = "pre-wrap";
+      message.textContent = item.message || "(empty note)";
+      body.append(meta, message);
+      card.append(titlebar, body);
+      submissionsList.appendChild(card);
+    });
+    return;
+  }
 
   const wantedStatus = activeTab === "published" ? "approved" : activeTab;
   const items = allSubmissions.filter(item => item.status === wantedStatus);
