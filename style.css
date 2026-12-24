@@ -1383,3 +1383,16 @@ textarea:focus {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+.recipe-photo-section {
+  margin: 20px 0;
+}
+
+.recipe-submitted-photo {
+  display: block;
+  max-width: 100%;
+  max-height: 500px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid #aaa;
+}
