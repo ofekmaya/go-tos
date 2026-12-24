@@ -12,6 +12,10 @@ import {
   getFirestore
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
+import {
+  getStorage
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-storage.js";
+
 // Firebase project configuration
 const firebaseConfig = {
   apiKey: "AIzaSyB7Jijc54gOf4tUwRQoMtpFTG22QD7Ilc4",
@@ -27,12 +31,11 @@ const app = initializeApp(firebaseConfig);
 
 // Authentication
 export const auth = getAuth(app);
-
-// Google sign-in
 export const googleProvider = new GoogleAuthProvider();
 
-// Firestore database
+// Databases and storage
 export const db = getFirestore(app);
+export const storage = getStorage(app);
 
 
 // =========================================
