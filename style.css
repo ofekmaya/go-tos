@@ -356,7 +356,7 @@ textarea:focus {
 /* Homepage: staggered archive windows with a small about column */
 .home-layout {
   display: grid;
-  grid-template-columns: minmax(0, 2.1fr) minmax(190px, 0.9fr);
+  grid-template-columns: minmax(0, 1fr) 230px;
   gap: 16px;
   align-items: start;
 }
@@ -371,11 +371,11 @@ textarea:focus {
 .home-recipes-window { grid-column: 1 / -1; }
 .home-tips-window { grid-column: 1; }
 .home-recs-window { grid-column: 2; margin-top: 26px; }
-.directory-window { grid-column: 1; }
+.directory-window { grid-column: 2; margin-top: 8px; }
 
 .what-is-window {
-  position: sticky;
-  top: 16px;
+  position: static;
+  align-self: start;
   margin-top: 0;
 }
 
@@ -1263,4 +1263,123 @@ textarea:focus {
 .recent-list a,
 .account-entry > a {
   text-transform: uppercase;
+}
+
+
+/* Homepage layout refinements */
+.home-recipes-window .window-body {
+  min-height: 110px;
+}
+
+.home-tips-window {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.home-recs-window {
+  grid-column: 2;
+  grid-row: 2;
+  margin-top: 34px;
+}
+
+.directory-window {
+  grid-column: 2;
+  grid-row: 3;
+  margin-top: -2px;
+}
+
+.home-tips-grid {
+  grid-template-columns: 1fr;
+}
+
+.home-tip-card:nth-child(2n) {
+  margin-left: 18px;
+}
+
+.home-tip-card:nth-child(3n) {
+  margin-right: 12px;
+}
+
+.home-feedback-window {
+  max-width: 760px;
+  margin: 26px auto 18px;
+}
+
+.home-feedback-window .window-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 0.9fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.home-feedback-copy p:first-child {
+  margin-top: 0;
+}
+
+.home-feedback-form {
+  display: grid;
+  gap: 9px;
+}
+
+.home-feedback-form label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+.home-feedback-form input,
+.home-feedback-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+  padding: 7px;
+}
+
+.home-feedback-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.home-feedback-message {
+  margin: 0;
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .home-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .home-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-recipes-window,
+  .home-tips-window,
+  .home-recs-window,
+  .directory-window {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 0;
+  }
+
+  .what-is-window {
+    grid-row: auto;
+  }
+
+  .home-tip-card:nth-child(2n) {
+    margin-left: 0;
+  }
+
+  .home-feedback-window .window-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Preserve intentional line breaks in community-submitted content */
+.tip-full-description,
+.recipe-page-text,
+.recipe-instruction-note {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }

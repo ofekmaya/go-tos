@@ -60,7 +60,22 @@
     }
 
     .admin-field textarea {
-      min-height: 100px;
+      min-height: 120px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    .admin-field small {
+      display: block;
+      color: #666;
+      font-weight: normal;
+      margin-top: 4px;
+    }
+
+    .admin-card-body .admin-field textarea:focus,
+    .admin-card-body .admin-field input:focus {
+      outline: 2px solid #a7a7d0;
+      outline-offset: 1px;
     }
 
     .admin-actions {
@@ -135,8 +150,8 @@
 
           <div class="admin-intro">
             <p>
-              welcome! review submissions, make any edits,
-              and publish recipes, tips, and recs.
+              welcome! review new submissions, edit anything already published,
+              and keep the archive looking its best.
             </p>
             <p>
               signed in as <strong id="admin-email"></strong>

@@ -29,7 +29,7 @@
         <a href="go-tos.html">recs</a>
         <a href="submit.html">add your go-to</a>
         <a href="account.html" id="account-nav">my account</a>
-        <a href="favorites.html" id="favorites-nav" hidden>favorites ♥</a>
+        <a href="favorites.html" id="favorites-nav" hidden>favorites</a>
       </nav>
     </header>
 
@@ -62,10 +62,10 @@
         <nav class="window directory-window" aria-label="browse go-to's">
           <div class="titlebar"><span>check it out</span></div>
           <div class="window-body directory-grid">
-            <a href="recipes.html"><span class="link-icon">✿</span> recipes</a>
-            <a href="tips.html"><span class="link-icon">✎</span> tips &amp; tricks</a>
-            <a href="go-tos.html"><span class="link-icon">♡</span> recs</a>
-            <a href="submit.html"><span class="link-icon">＋</span> add your go-to</a>
+            <a href="recipes.html"><span class="link-icon">+</span> recipes</a>
+            <a href="tips.html"><span class="link-icon">/</span> tips &amp; tricks</a>
+            <a href="go-tos.html"><span class="link-icon">></span> recs</a>
+            <a href="submit.html"><span class="link-icon">+</span> add your go-to</a>
           </div>
         </nav>
       </div>
@@ -74,13 +74,37 @@
         <div class="titlebar"><span>what is this</span></div>
         <div class="window-body">
           <p>for all the search engines, feeds, and algorithms out there, the best recommendations still come from friends</p>
-<p>go-to's is a community archive for vetted tips, trusted recs, and tried-and-true recipes. unlike bigger rec sites (not naming names), this is inteded to stay real and small</p>
+<p>go-to's is a community archive for vetted tips, trusted recs, and tried-and-true recipes. unlike bigger rec sites (not naming names), this is intended to stay real and small</p>
 <p>with no ads, sponsored posts, or ai overviews</p>
 <p>flip through, share your faves, and pass it along to your circle</p>
 
         </div>
       </aside>
     </div>
+
+
+    <section class="window home-feedback-window">
+      <div class="titlebar"><span>a note to the admin</span></div>
+      <div class="window-body">
+        <div class="home-feedback-copy">
+          <p><strong>got an idea on how to improve go-to's?</strong></p>
+          <p>notice any bugs? have a feature suggestion? something not working quite right?</p>
+          <p>send a note to the admin.</p>
+        </div>
+        <form id="home-feedback-form" class="home-feedback-form">
+          <div>
+            <label for="home-feedback-name">your name (optional)</label>
+            <input id="home-feedback-name" name="submittedBy" maxlength="80" placeholder="leave blank to send anonymously">
+          </div>
+          <div>
+            <label for="home-feedback-message">your note</label>
+            <textarea id="home-feedback-message" name="message" required maxlength="5000" placeholder="tell me what's on your mind..."></textarea>
+          </div>
+          <button class="classic-button" type="submit">send note</button>
+          <p class="home-feedback-message" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
 
   </main>
 </body>

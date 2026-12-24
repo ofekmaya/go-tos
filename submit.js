@@ -89,7 +89,7 @@ async function saveSubmission(type, data, form, buttonText) {
   const message = form.querySelector(".submit-message");
 
   button.disabled = true;
-  button.textContent = "sending... ♡";
+  button.textContent = "sending...";
   message.textContent = "";
 
   try {
@@ -104,7 +104,7 @@ async function saveSubmission(type, data, form, buttonText) {
     });
 
     message.textContent =
-      "thank you!! your submission has been received and is awaiting approval ♡";
+      "thank you!! your submission has been received and is awaiting approval.";
 
     form.reset();
     form.querySelectorAll(".custom-category-field").forEach(wrapper => {
@@ -144,7 +144,7 @@ recipeForm?.addEventListener("submit", async event => {
     instructions: String(formData.get("instructions") || "").trim(),
     servings: String(formData.get("servings") || "").trim(),
     notes: String(formData.get("notes") || "").trim()
-  }, recipeForm, "send recipe ♡");
+  }, recipeForm, "send recipe");
 });
 
 
@@ -166,7 +166,7 @@ tipsForm?.addEventListener("submit", async event => {
     name: String(formData.get("name") || "").trim(),
     category,
     description: String(formData.get("description") || "").trim()
-  }, tipsForm, "send tip ♡");
+  }, tipsForm, "send tip");
 });
 
 
@@ -188,36 +188,7 @@ otherForm?.addEventListener("submit", async event => {
     name: String(formData.get("name") || "").trim(),
     category,
     description: String(formData.get("description") || "").trim()
-  }, otherForm, "send rec ♡");
+  }, otherForm, "send rec");
 });
 
 
-// private website ideas, feedback, and bug reports
-const feedbackForm = document.getElementById("feedback-submission-form");
-feedbackForm?.addEventListener("submit", async event => {
-  event.preventDefault();
-  const formData = new FormData(feedbackForm);
-  const button = feedbackForm.querySelector(".submit-button");
-  const message = feedbackForm.querySelector(".submit-message");
-  button.disabled = true;
-  button.textContent = "sending... ♡";
-  message.textContent = "";
-
-  try {
-    const user = await ensureUserSession();
-    await addDoc(collection(db, "siteFeedback"), {
-      submittedBy: String(formData.get("submittedBy") || "").trim(),
-      message: String(formData.get("message") || "").trim(),
-      userId: user.uid,
-      submittedAt: serverTimestamp()
-    });
-    message.textContent = "thank you!! your note went straight to the site admin ♡";
-    feedbackForm.reset();
-  } catch (error) {
-    console.error("feedback submission error:", error);
-    message.textContent = "oh no! something went wrong. please try again in a moment.";
-  } finally {
-    button.disabled = false;
-    button.textContent = "send to admin ♡";
-  }
-});

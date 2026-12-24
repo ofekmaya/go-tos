@@ -247,23 +247,26 @@ function createSubmissionCard(item) {
   body.appendChild(meta);
 
   const published = getPublishedForSubmission(item);
+  const editorSource = activeTab === "published" && published ? published : item;
   const canEditAndPublish =
     activeTab === "pending" ||
     (activeTab === "published" && !published);
 
-  if (canEditAndPublish) {
-    addEditableField(body, "name / title", "name", item.name || item.title || "");
-    addEditableField(body, "category", "category", item.category || "");
-    addEditableField(body, "submitted by", "submittedBy", item.submittedBy || "");
+  const canEditPublished = activeTab === "published" && Boolean(published);
+
+  if (canEditAndPublish || canEditPublished) {
+    addEditableField(body, "name / title", "name", editorSource.name || editorSource.title || "");
+    addEditableField(body, "category", "category", editorSource.category || "");
+    addEditableField(body, "submitted by", "submittedBy", editorSource.submittedBy || "");
 
     if (canonicalType === "recipe") {
-      addEditableField(body, "description", "description", item.description || "");
-      addEditableField(body, "ingredients", "ingredients", item.ingredients || "", true);
-      addEditableField(body, "instructions", "instructions", item.instructions || "", true);
-      addEditableField(body, "servings", "servings", item.servings || "");
-      addEditableField(body, "notes", "notes", item.notes || "", true);
+      addEditableField(body, "description", "description", editorSource.description || "", true);
+      addEditableField(body, "ingredients (one per line)", "ingredients", editorSource.ingredients || "", true);
+      addEditableField(body, "instructions (one step per line; start a line with 1. / 2. to control numbering)", "instructions", editorSource.instructions || "", true);
+      addEditableField(body, "servings", "servings", editorSource.servings || "");
+      addEditableField(body, "notes", "notes", editorSource.notes || "", true);
     } else {
-      addEditableField(body, "description", "description", item.description || "", true);
+      addEditableField(body, "description (line breaks are preserved)", "description", editorSource.description || "", true);
     }
 
     const actions = document.createElement("div");
@@ -271,10 +274,15 @@ function createSubmissionCard(item) {
 
     const publishButton = document.createElement("button");
     publishButton.type = "button";
-    publishButton.textContent = activeTab === "published"
-      ? "publish now ✓"
-      : "publish ✓";
-    publishButton.addEventListener("click", () => publishSubmission(item.id, card));
+    publishButton.textContent = canEditPublished ? "save changes" :
+      (activeTab === "published" ? "publish now" : "publish");
+    publishButton.addEventListener("click", () => {
+      if (canEditPublished) {
+        savePublishedEdits(item, published, card);
+      } else {
+        publishSubmission(item.id, card);
+      }
+    });
 
     actions.appendChild(publishButton);
 
@@ -417,6 +425,65 @@ async function publishSubmission(submissionId, card) {
     card.querySelectorAll("button").forEach(button => {
       button.disabled = false;
     });
+  }
+}
+
+async function savePublishedEdits(submission, published, card) {
+  const edited = getEditedData(card, published);
+
+  if (!edited.name || !edited.category || !edited.submittedBy) {
+    showMessage("please fill in the name, category, and submitter.", true);
+    return;
+  }
+
+  if (edited.type === "recipe") {
+    if (!edited.ingredients || !edited.instructions) {
+      showMessage("recipes need both ingredients and instructions.", true);
+      return;
+    }
+  } else if (!edited.description) {
+    showMessage("please add a description before saving.", true);
+    return;
+  }
+
+  const content = {
+    type: getSubmissionType(published.type),
+    name: edited.name,
+    category: edited.category,
+    submittedBy: edited.submittedBy,
+    description: edited.description || ""
+  };
+
+  if (content.type === "recipe") {
+    content.ingredients = edited.ingredients || "";
+    content.instructions = edited.instructions || "";
+    content.servings = edited.servings || "";
+    content.notes = edited.notes || "";
+  }
+
+  try {
+    card.querySelectorAll("button").forEach(button => button.disabled = true);
+
+    const batch = writeBatch(db);
+    batch.set(doc(db, "publishedItems", published.id), {
+      ...content,
+      editedAt: serverTimestamp()
+    }, { merge: true });
+
+    // Keep the private submission record in sync where it exists.
+    batch.set(doc(db, "submissions", submission.id), {
+      ...content,
+      status: "approved",
+      editedAt: serverTimestamp()
+    }, { merge: true });
+
+    await batch.commit();
+    showMessage(`"${edited.name}" has been updated on the website.`);
+    await loadSubmissions();
+  } catch (error) {
+    console.error("Could not save published item:", error);
+    showMessage("couldn't save these changes. please try again.", true);
+    card.querySelectorAll("button").forEach(button => button.disabled = false);
   }
 }
 

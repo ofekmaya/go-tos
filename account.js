@@ -168,7 +168,7 @@ async function loadSubmissions(user) {
 
     if (snapshot.empty) {
       submissionsList.textContent =
-        "you haven't added anything yet. send us something good! ♡";
+        "you haven't added anything yet. send us something good.";
       return;
     }
 
@@ -242,7 +242,7 @@ async function loadFavorites(user) {
 
     if (snapshot.empty) {
       favoritesList.textContent =
-        "you haven't saved anything yet. go explore and give some hearts! ♡";
+        "you haven't saved anything yet. go explore and save your favorites as you browse.";
       return;
     }
 
@@ -307,7 +307,7 @@ loginForm.addEventListener("submit", async event => {
     );
 
     await saveUserProfile(result.user);
-    showMessage("you're signed in! ♡");
+    showMessage("you're signed in.");
 
   } catch (error) {
     console.error("Sign-in error:", error);
@@ -342,7 +342,7 @@ signupButton.addEventListener("click", async () => {
     await sendEmailVerification(result.user);
 
     showMessage(
-      "your account has been created! check your inbox for a verification email. ♡"
+      "your account has been created! check your inbox for a verification email."
     );
 
   } catch (error) {
@@ -394,7 +394,7 @@ googleButton.addEventListener("click", async () => {
     );
 
     await saveUserProfile(result.user);
-    showMessage("you're signed in! ♡");
+    showMessage("you're signed in.");
 
   } catch (error) {
     console.error("Google sign-in error:", error);

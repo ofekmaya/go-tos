@@ -57,7 +57,7 @@
         <div class="submit-choice-grid">
 
           <button type="button" class="submit-choice" data-form="recipe-form" aria-expanded="false">
-            <span class="submit-choice-title">✿ add a recipe</span>
+            <span class="submit-choice-title">+ add a recipe</span>
             <span class="submit-choice-body">
               <span class="submit-choice-description">
                 the tried-and-true ones. the dish you always bring
@@ -71,7 +71,7 @@
           </button>
 
           <button type="button" class="submit-choice" data-form="tips-form" aria-expanded="false">
-            <span class="submit-choice-title">✎ tips &amp; tricks</span>
+            <span class="submit-choice-title">/ tips &amp; tricks</span>
             <span class="submit-choice-body">
               <span class="submit-choice-description">
                 things everyone should know but somehow maybe they
@@ -84,7 +84,7 @@
           </button>
 
           <button type="button" class="submit-choice" data-form="other-form" aria-expanded="false">
-            <span class="submit-choice-title">♡ recs</span>
+            <span class="submit-choice-title">recs</span>
             <span class="submit-choice-body">
               <span class="submit-choice-description">
                 beauty and skincare favorites, travel recommendations,
@@ -95,65 +95,33 @@
             </span>
           </button>
 
-          <button type="button" class="submit-choice feedback-choice" data-form="feedback-form" aria-expanded="false">
-            <span class="submit-choice-title">✉ ideas, feedback &amp; bugs</span>
-            <span class="submit-choice-body">
-              <span class="submit-choice-description">
-                have advice or ideas for go-to's? notice any bugs or functionality problems?
-                what features or add-ons would you like to see? share it here.
-              </span>
-              <span class="submit-choice-link">send a note to the admin →</span>
-            </span>
-          </button>
-
         </div>
       </div>
     </section>
-
-    <section class="window submit-form-panel" id="feedback-form" hidden>
-      <div class="titlebar"><span>✉ ideas, feedback &amp; bugs</span></div>
-      <div class="window-body">
-        <p>this goes directly to the site admin and will not appear in the public archive.</p>
-        <form class="submission-form" id="feedback-submission-form">
-          <div class="submission-field">
-            <label for="feedback-name">your name (optional)</label>
-            <input id="feedback-name" name="submittedBy" maxlength="80" placeholder="leave blank to send anonymously">
-          </div>
-          <div class="submission-field">
-            <label for="feedback-message">your ideas, feedback, or bug report *</label>
-            <textarea id="feedback-message" name="message" required maxlength="5000" placeholder="tell me what's on your mind..."></textarea>
-          </div>
-          <button class="submit-button classic-button" type="submit">send to admin ♡</button>
-          <p class="submit-message" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
-
-
-    <!-- RECIPE FORM -->
+<!-- RECIPE FORM -->
 
     <section class="window submit-form-panel" id="recipe-form" hidden>
       <div class="titlebar">
-        <span>✿ add a recipe</span>
+        <span>+ add a recipe</span>
       </div>
 
       <div class="window-body">
-        <p class="required-note">* required fields</p>
+        <p class="required-note">required fields</p>
 
         <form class="submission-form" id="recipe-submission-form">
 
           <div class="submission-field">
-            <label for="recipe-submitter">your name *</label>
+            <label for="recipe-submitter">your name (required)</label>
             <input id="recipe-submitter" name="submittedBy" required maxlength="80">
           </div>
 
           <div class="submission-field">
-            <label for="recipe-name">recipe name *</label>
+            <label for="recipe-name">recipe name (required)</label>
             <input id="recipe-name" name="name" required maxlength="150">
           </div>
 
           <div class="submission-field">
-            <label for="recipe-category">what kind of recipe is it? *</label>
+            <label for="recipe-category">what kind of recipe is it? (required)</label>
             <select id="recipe-category" name="category" required>
               <option value="">choose a category</option>
               <option value="entree">entree</option>
@@ -168,20 +136,20 @@
           </div>
 
           <div class="submission-field custom-category-field" id="recipe-custom-category-wrap" hidden>
-            <label for="recipe-custom-category">new category name *</label>
+            <label for="recipe-custom-category">new category name (required)</label>
             <input id="recipe-custom-category" name="customCategory" maxlength="60"
               placeholder="enter a category">
             <small>your category will appear in the recipe filters</small>
           </div>
 
           <div class="submission-field">
-            <label for="recipe-ingredients">ingredients *</label>
+            <label for="recipe-ingredients">ingredients (required)</label>
             <small>one ingredient per line works best</small>
             <textarea id="recipe-ingredients" name="ingredients" required></textarea>
           </div>
 
           <div class="submission-field">
-            <label for="recipe-instructions">instructions *</label>
+            <label for="recipe-instructions">instructions (required)</label>
             <textarea id="recipe-instructions" name="instructions" required></textarea>
           </div>
 
@@ -195,7 +163,7 @@
             <textarea id="recipe-notes" name="notes"></textarea>
           </div>
 
-          <button class="submit-button classic-button" type="submit">send recipe ♡</button>
+          <button class="submit-button classic-button" type="submit">send recipe</button>
           <p class="submit-message" aria-live="polite"></p>
 
         </form>
@@ -207,26 +175,26 @@
 
     <section class="window submit-form-panel" id="tips-form" hidden>
       <div class="titlebar">
-        <span>✎ add a tip &amp; trick</span>
+        <span>/ add a tip &amp; trick</span>
       </div>
 
       <div class="window-body">
-        <p class="required-note">* required fields</p>
+        <p class="required-note">required fields</p>
 
         <form class="submission-form" id="tips-submission-form">
 
           <div class="submission-field">
-            <label for="tips-submitter">your name *</label>
+            <label for="tips-submitter">your name (required)</label>
             <input id="tips-submitter" name="submittedBy" required maxlength="80">
           </div>
 
           <div class="submission-field">
-            <label for="tips-name">what's your tip or trick? *</label>
+            <label for="tips-name">what's your tip or trick? (required)</label>
             <input id="tips-name" name="name" required maxlength="150">
           </div>
 
           <div class="submission-field">
-            <label for="tips-category">what kind of tip is it? *</label>
+            <label for="tips-category">what kind of tip is it? (required)</label>
             <select id="tips-category" name="category" required>
               <option value="">choose a category</option>
               <option value="kitchen wisdom">kitchen wisdom</option>
@@ -240,7 +208,7 @@
           </div>
 
           <div class="submission-field custom-category-field" id="tips-custom-category-wrap" hidden>
-            <label for="tips-custom-category">new category name *</label>
+            <label for="tips-custom-category">new category name (required)</label>
             <input
               id="tips-custom-category"
               name="customCategory"
@@ -251,11 +219,11 @@
           </div>
 
           <div class="submission-field">
-            <label for="tips-description">tell us about it *</label>
+            <label for="tips-description">tell us about it (required)</label>
             <textarea id="tips-description" name="description" required></textarea>
           </div>
 
-          <button class="submit-button classic-button" type="submit">send tip ♡</button>
+          <button class="submit-button classic-button" type="submit">send tip</button>
           <p class="submit-message" aria-live="polite"></p>
 
         </form>
@@ -267,26 +235,26 @@
 
     <section class="window submit-form-panel" id="other-form" hidden>
       <div class="titlebar">
-        <span>♡ add a rec</span>
+        <span>add a rec</span>
       </div>
 
       <div class="window-body">
-        <p class="required-note">* required fields · shared to recs</p>
+        <p class="required-note">required fields · shared to recs</p>
 
         <form class="submission-form" id="other-submission-form">
 
           <div class="submission-field">
-            <label for="other-submitter">your name *</label>
+            <label for="other-submitter">your name (required)</label>
             <input id="other-submitter" name="submittedBy" required maxlength="80">
           </div>
 
           <div class="submission-field">
-            <label for="other-name">what are you sharing? *</label>
+            <label for="other-name">what are you sharing? (required)</label>
             <input id="other-name" name="name" required maxlength="150">
           </div>
 
           <div class="submission-field">
-            <label for="other-category">category *</label>
+            <label for="other-category">category (required)</label>
             <select id="other-category" name="category" required>
               <option value="">choose a category</option>
               <option value="beauty / skincare">beauty / skincare</option>
@@ -308,7 +276,7 @@
           </div>
 
           <div class="submission-field custom-category-field" id="other-custom-category-wrap" hidden>
-            <label for="other-custom-category">new category name *</label>
+            <label for="other-custom-category">new category name (required)</label>
             <input
               id="other-custom-category"
               name="customCategory"
@@ -319,11 +287,11 @@
           </div>
 
           <div class="submission-field">
-            <label for="other-description">tell us about it *</label>
+            <label for="other-description">tell us about it (required)</label>
             <textarea id="other-description" name="description" required></textarea>
           </div>
 
-          <button class="submit-button classic-button" type="submit">send rec ♡</button>
+          <button class="submit-button classic-button" type="submit">send rec</button>
           <p class="submit-message" aria-live="polite"></p>
 
         </form>

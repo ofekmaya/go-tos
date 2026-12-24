@@ -74,7 +74,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           inList = false;
         }
 
-        html += `<p class="recipe-instruction-note">• ${escapeHTML(line.replace(/^[-•*]\s*/, ""))}</p>`;
+        html += `<p class="recipe-instruction-note">${escapeHTML(line.replace(/^[-•*]\s*/, ""))}</p>`;
       } else {
         if (inList) {
           html += "</ol>";

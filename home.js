@@ -1,4 +1,9 @@
-import { db } from "./firebase.js";
+import { db, ensureUserSession } from "./firebase.js";
+import {
+  collection,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import {
   getItemTitle,
   getRecipeId,
@@ -131,3 +136,39 @@ async function loadHomeContent() {
 }
 
 loadHomeContent();
+
+
+/* Private homepage note to the admin */
+const homeFeedbackForm = document.getElementById("home-feedback-form");
+
+homeFeedbackForm?.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = homeFeedbackForm.querySelector("button[type='submit']");
+  const message = homeFeedbackForm.querySelector(".home-feedback-message");
+  const formData = new FormData(homeFeedbackForm);
+
+  button.disabled = true;
+  button.textContent = "sending...";
+  message.textContent = "";
+
+  try {
+    const user = await ensureUserSession();
+
+    await addDoc(collection(db, "siteFeedback"), {
+      submittedBy: String(formData.get("submittedBy") || "").trim(),
+      message: String(formData.get("message") || "").trim(),
+      userId: user.uid,
+      submittedAt: serverTimestamp()
+    });
+
+    message.textContent = "thank you. your note went straight to the site admin.";
+    homeFeedbackForm.reset();
+  } catch (error) {
+    console.error("feedback submission error:", error);
+    message.textContent = "something went wrong. please try again in a moment.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "send note";
+  }
+});

@@ -77,22 +77,22 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // Private ideas, feedback, and bug reports sent to the site admin.
+    // Private notes sent from the homepage. Signed-in and anonymous
+    // visitors may create notes; only the verified admin can read or manage them.
     match /siteFeedback/{feedbackId} {
       allow create: if request.auth != null
         && request.resource.data.keys().hasOnly([
           "submittedBy", "message", "userId", "submittedAt"
         ])
         && request.resource.data.keys().hasAll([
-          "message", "userId", "submittedAt"
+          "submittedBy", "message", "userId", "submittedAt"
         ])
         && request.resource.data.userId == request.auth.uid
+        && request.resource.data.submittedBy is string
         && request.resource.data.message is string
         && request.resource.data.message.size() > 0
         && request.resource.data.message.size() <= 5000
-        && request.resource.data.submittedAt == request.time
-        && (!("submittedBy" in request.resource.data)
-          || request.resource.data.submittedBy is string);
+        && request.resource.data.submittedAt == request.time;
       allow read, update, delete: if isAdmin();
     }
 
