@@ -1,3 +1,4 @@
+
 import { auth, db } from "./firebase.js";
 import {
   escapeHTML,
@@ -96,6 +97,25 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   // =========================================
+  // PHOTO
+  // =========================================
+
+  function renderPhoto() {
+    if (!recipe.photoURL) return "";
+
+    return `
+      <section class="recipe-photo-section">
+        <img
+          class="recipe-submitted-photo"
+          src="${escapeHTML(recipe.photoURL)}"
+          alt="${escapeHTML(getItemTitle(recipe, "Recipe photo"))}"
+          loading="lazy"
+        >
+      </section>
+    `;
+  }
+
+  // =========================================
   // FAVORITES
   // =========================================
 
@@ -177,6 +197,8 @@ document.addEventListener("DOMContentLoaded", async () => {
           : ""
         }
 
+        ${renderPhoto()}
+
         <div class="recipe-meta-group">
           <p class="recipe-meta">
             shared by ${escapeHTML(recipe.submittedBy || "a friend")}
@@ -239,6 +261,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     if (!recipe) {
       const remoteItem = await loadPublishedItemById(db, recipeId);
+
       if (remoteItem && remoteItem.displayType === "recipe") {
         recipe = remoteItem;
       }
