@@ -1,4 +1,3 @@
-
 import { auth, db, storage } from "./firebase.js";
 
 import {
@@ -837,22 +836,41 @@ async function rejectSubmission(submissionId, card) {
     return;
   }
 
+  const original = allSubmissions.find(item => item.id === submissionId);
+
   try {
     card.querySelectorAll("button").forEach(button => {
       button.disabled = true;
     });
 
+    // Mark the submission rejected and remove its pending-photo reference.
+    // The Storage object is deleted only after Firestore saves successfully.
     const batch = writeBatch(db);
+    const update = {
+      status: "rejected",
+      reviewedAt: serverTimestamp()
+    };
 
-    batch.update(
-      doc(db, "submissions", submissionId),
-      {
-        status: "rejected",
-        reviewedAt: serverTimestamp()
-      }
-    );
+    const pendingPhotoPath = original?.photoPath?.startsWith("pending/")
+      ? original.photoPath
+      : null;
 
+    if (pendingPhotoPath) {
+      update.photoPath = null;
+      update.photoURL = null;
+    }
+
+    batch.update(doc(db, "submissions", submissionId), update);
     await batch.commit();
+
+    if (pendingPhotoPath) {
+      try {
+        await deleteObject(storageRef(storage, pendingPhotoPath));
+      } catch (cleanupError) {
+        // Rejection is already saved; report cleanup separately.
+        console.warn("submission rejected, but its pending photo could not be deleted:", cleanupError);
+      }
+    }
 
     showMessage("submission rejected.");
     await loadSubmissions();
