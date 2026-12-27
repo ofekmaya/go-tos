@@ -1387,6 +1387,26 @@ body.admin-page {
 .home-page .what-is-window p:last-child {
   margin-bottom: 0;
 }
+.what-is-button-wrap {
+  margin-top: 14px;
+  text-align: left;
+}
+
+.what-is-button {
+  display: inline-block;
+  padding: 7px 12px;
+  background: #f4f1fa;
+  border: 1px solid #9992ad;
+  color: #30334b;
+  font-size: 11px;
+  text-decoration: none;
+  box-shadow: 1px 1px 0 #c5c1cf;
+}
+
+.what-is-button:hover {
+  background: #e8e3f2;
+  text-decoration: underline;
+}
 
 .home-page .home-tips-window {
   grid-area: tips;
