@@ -1367,9 +1367,9 @@ body.admin-page {
 
 .home-page .what-is-window {
   grid-area: about;
-  width: 78%;
+  width: 88%;
   min-width: 0;
-  justify-self: end;
+  justify-self: start;
   align-self: start;
   margin: 0;
 }
@@ -1518,11 +1518,19 @@ body.admin-page {
       "tips"
       "recs";
     column-gap: 0;
-    row-gap: 10px;
+    row-gap: 7px;
     width: 100%;
   }
 
-  .home-page .what-is-window,
+  /* Keep the intro window full-width on mobile. */
+  .home-page .what-is-window {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    justify-self: stretch;
+    margin: 0;
+  }
+
   .home-page .home-recipes-window,
   .home-page .home-tips-window,
   .home-page .home-recs-window {
