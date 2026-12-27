@@ -1390,7 +1390,7 @@ body.admin-page {
 .what-is-button-wrap {
    display: block;
   margin-top: 14px;
-  text-align: left;
+  text-align: center;
 }
 
 .what-is-button {
@@ -1399,7 +1399,7 @@ body.admin-page {
   background: #f4f1fa;
   border: 1px solid #9992ad;
   color: #30334b;
-  font-size: 11px;
+  font-size: 13px;
   text-decoration: none;
   box-shadow: 1px 1px 0 #c5c1cf;
    cursor: pointer;
