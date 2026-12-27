@@ -72,7 +72,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const itemCategories = getCategories(item);
 
       return `
-        <a class="tip-window window" href="go-to.html?id=${encodeURIComponent(item.id)}">
+       <a class="tip-window window" href="/rec?id=${encodeURIComponent(item.id)}">
           <div class="titlebar">
             <span>${escapeHTML(itemCategories[0] || "a good thing")}</span>
           </div>
