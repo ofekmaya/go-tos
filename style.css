@@ -1892,3 +1892,18 @@ body.admin-page {
     margin-top: 16px;
   }
 }
+
+/* HOMEPAGE — bring the floating windows closer together */
+
+.home-page .home-layout {
+  column-gap: 10px !important;
+  row-gap: 8px !important;
+}
+
+.home-page .home-tips-window {
+  margin-top: -10px !important;
+}
+
+.home-page .home-recs-window {
+  margin-top: 8px !important;
+}
