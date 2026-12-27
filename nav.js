@@ -1,33 +1,64 @@
+
 import { auth } from "./firebase.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-// Highlight current page in the shared header nav
-const currentFile = window.location.pathname.split("/").pop() || "index.html";
+// =========================================
+// HIGHLIGHT CURRENT PAGE IN SHARED HEADER NAV
+// =========================================
+
+// Get current URL and remove trailing slashes
+const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
+
+// Match pages and recipe/tip/rec detail pages
 const activeMap = {
-  "": "index.html",
-  "index.html": "index.html",
-  "recipes.html": "recipes.html",
-  "recipe.html": "recipes.html",
-  "tips.html": "tips.html",
-  "tip.html": "tips.html",
-  "go-tos.html": "go-tos.html",
-  "go-to.html": "go-tos.html",
-  "submit.html": "submit.html",
-  "account.html": "account.html",
-  "favorites.html": "favorites.html"
+  "/": "/",
+
+  // Recipes
+  "/recipes": "/recipes",
+  "/recipes.html": "/recipes",
+  "/recipe.html": "/recipes",
+
+  // Tips & tricks
+  "/tips": "/tips",
+  "/tips.html": "/tips",
+  "/tip.html": "/tips",
+
+  // Recs
+  "/recs": "/recs",
+  "/go-tos.html": "/recs",
+  "/go-to.html": "/recs",
+
+  // Other pages
+  "/submit": "/submit",
+  "/submit.html": "/submit",
+
+  "/account": "/account",
+  "/account.html": "/account",
+
+  "/faves": "/faves",
+  "/favorites.html": "/faves",
+
+  "/admin": "/admin",
+  "/admin.html": "/admin"
 };
 
-const activeHref = activeMap[currentFile] || currentFile;
+const activeHref = activeMap[currentPath] || currentPath;
 
+// Highlight matching navigation link
 document.querySelectorAll(".inner-nav a").forEach((link) => {
   const href = link.getAttribute("href");
+
   if (href === activeHref) {
     link.classList.add("active");
     link.setAttribute("aria-current", "page");
   }
 });
 
-// Show favorites link when signed in with a non-anonymous account
+
+// =========================================
+// SHOW FAVORITES ONLY WHEN SIGNED IN
+// =========================================
+
 const favoritesLink = document.getElementById("favorites-nav");
 const accountLink = document.getElementById("account-nav");
 
