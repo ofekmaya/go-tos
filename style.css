@@ -1771,3 +1771,124 @@ textarea:focus {
     order: 0;
   }
 }
+
+
+/* ==================================================
+   SHARED PAGE DIMENSIONS + PAGE-SPECIFIC BACKGROUNDS
+   Centralized visual settings; existing page layouts retained.
+================================================== */
+
+:root {
+  --page-width: 860px;
+  --standard-window-min-height: 160px;
+}
+
+/* Every page uses the same outer desktop frame as Recipes and Tips. */
+.desktop,
+.inner-desktop,
+.home-page .desktop {
+  width: min(860px, calc(100% - 28px));
+  max-width: 860px;
+  margin: 28px auto 32px;
+}
+
+/* Main content windows share sizing, borders, title bars, and padding.
+   Their height can grow with content so nothing is clipped. */
+.inner-desktop > .content-window {
+  width: 100%;
+  min-height: var(--standard-window-min-height);
+}
+
+.inner-desktop > .content-window > .window-body {
+  padding: 16px 18px;
+}
+
+.titlebar {
+  min-height: 26px;
+  padding: 4px 10px;
+}
+
+.window-body {
+  padding: 16px 18px;
+}
+
+/* Account and Favorites previously had a narrower 560px window.
+   Match the shared 860px page frame instead. */
+.account-window {
+  width: 100%;
+  max-width: none;
+  min-height: 360px;
+  margin: 0 0 18px;
+}
+
+/* Give longer-form pages a consistent primary panel size while allowing
+   the panel to expand naturally when the content needs more room. */
+.submit-page .content-window,
+.admin-page .admin-content,
+.recipe-detail-page .content-window,
+.tip-detail-page .content-window,
+.rec-detail-page .content-window {
+  min-height: 360px;
+}
+
+/* Individual page backgrounds. Image files are expected beside style.css. */
+body.home-page {
+  background-image: url("angelic_marble_white.webp");
+}
+body.recipes-page,
+body.recipe-detail-page {
+  background-image: url("kitchenette_tile_white.jpg");
+}
+body.tips-page,
+body.tip-detail-page {
+  background-image: url("cirrus_cloud_white.webp");
+}
+body.recs-page,
+body.rec-detail-page {
+  background-image: url("raindrops_water_blue.jpg");
+}
+body.favorites-page {
+  background-image: url("leopard_carpet_pink.jpg");
+}
+body.submit-page {
+  background-image: url("dunes_other_white.jpg");
+}
+body.account-page {
+  background-image: url("dustbin_paper_white.jpg");
+}
+body.admin-page {
+  background-image: url("sandy_marble_white.gif");
+}
+
+/* Keep backgrounds consistent and avoid accidental inherited backgrounds. */
+body.home-page,
+body.recipes-page,
+body.recipe-detail-page,
+body.tips-page,
+body.tip-detail-page,
+body.recs-page,
+body.rec-detail-page,
+body.favorites-page,
+body.submit-page,
+body.account-page,
+body.admin-page {
+  background-repeat: repeat;
+  background-position: top left;
+  background-attachment: scroll;
+}
+
+/* Homepage uses the same overall page width; preserve its two-column design
+   on desktop and stack it cleanly on smaller screens. */
+.home-page .home-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 22px;
+}
+
+@media (max-width: 760px) {
+  .desktop,
+  .inner-desktop,
+  .home-page .desktop {
+    width: calc(100% - 28px);
+    margin-top: 16px;
+  }
+}
